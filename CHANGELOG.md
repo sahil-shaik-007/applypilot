@@ -2,6 +2,11 @@
 
 All notable changes to ApplyPilot. Format based on [Keep a Changelog](https://keepachangelog.com/).
 
+## [Unreleased]
+
+### Added
+- **One-step launcher:** `start.command` (macOS/Linux) and `start.cmd` (Windows). It identifies the machine, installs Node.js 24 if needed (checksum-verified, per user), installs dependencies and rebuilds the interface only when something changed or the folder was set up on another OS or processor, then starts ApplyPilot in the background. It never opens a second copy: a running app is brought to the front, and simultaneous launches start one app. Options: `--status`, `--stop`, `--foreground`, `--rebuild`.
+
 ## [1.10.1] — 2026-11-30
 
 A safety and reliability release from a full audit of the desktop app, UI, extension, cloud server and docs. It also runs from source on macOS.

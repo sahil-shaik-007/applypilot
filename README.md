@@ -75,6 +75,23 @@ More phone screens are in [docs/screenshots/](docs/screenshots/).
 
 ## Run from source
 
+**One step:** double-click `start.command` (macOS/Linux) or `start.cmd` (Windows), or run it from a terminal:
+
+```bash
+./start.command
+```
+
+The launcher:
+- names the machine it's on (computer name, model, OS, processor);
+- installs Node.js 24 for your user account if it's missing (official build, checksum-verified, no admin rights);
+- installs dependencies only on the first run, when `package-lock.json` changes, or when the folder was last set up on a different OS or processor (for example a folder synced between two laptops);
+- rebuilds the interface only when its source changed;
+- starts ApplyPilot in the background. If it's already running, it brings the window to the front instead of opening a second copy, and two launches at the same moment still start only one app.
+
+Options: `--status` (machine, install state, whether the app is running) · `--stop` · `--foreground` (show the app's output) · `--rebuild` (reinstall and rebuild). Logs are in `.launcher/`.
+
+**Manually:**
+
 ```bash
 npm install
 ```
@@ -137,7 +154,8 @@ See [docs/SELLING.md](docs/SELLING.md). In short:
 | `electron/license.js` | Plans, trial, offline Ed25519 keys, Dodo Payments activation |
 | `electron/data/` | Profile schema, 729 verified company boards, 252 job platforms |
 | `src/` | React UI (Vite) — design inspired by trustmrr.com |
-| `scripts/` | Connector tests, company-board verifier, license tool |
+| `start.command`, `start.cmd` | One-step launchers (macOS/Linux, Windows); the shared logic is `scripts/launch.js` |
+| `scripts/` | Launcher, connector tests, company-board verifier, license tool |
 | `docs/` | Market research, job platform directory, selling guide |
 
 ## Documentation

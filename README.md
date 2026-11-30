@@ -69,6 +69,8 @@ npm start
 
 `npm start` builds the UI and launches Electron. For hot-reload UI development use `npm run dev`.
 
+The cloud server in [`web/`](web/README.md) requires Node.js 24 or newer.
+
 > npm 11 blocks install scripts by default. If Electron didn't download, run `node node_modules/electron/install.js` once.
 
 ## Build the Windows installer

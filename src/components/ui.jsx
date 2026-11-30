@@ -7,11 +7,19 @@ export const stagger = (i) => ({ initial: { opacity: 0, y: 12 }, animate: { opac
 
 export function Button({ variant = 'outline', size, icon: Icon, loading, children, className = '', ...rest }) {
   return (
-    <button className={`btn btn-${variant} ${size ? `btn-${size}` : ''} ${!children ? 'btn-icon' : ''} ${className}`} disabled={loading || rest.disabled} {...rest}>
+    <button className={`btn btn-${variant} ${size ? `btn-${size}` : ''} ${!children ? 'btn-icon' : ''} ${className}`} aria-label={!children ? rest['aria-label'] || rest.title : undefined} {...rest} disabled={loading || rest.disabled}>
       {loading ? <Loader2 size={15} className="spin" /> : Icon ? <Icon size={15} /> : null}
       {children}
     </button>
   );
+}
+
+// Props that make a non-button element reachable and operable from the keyboard (Enter / Space).
+export function clickable(fn, role = 'button') {
+  return {
+    role, tabIndex: 0, onClick: fn,
+    onKeyDown: (e) => { if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); fn(e); } },
+  };
 }
 
 export function Modal({ open, onClose, title, children, footer, wide }) {
@@ -26,7 +34,7 @@ export function Modal({ open, onClose, title, children, footer, wide }) {
       {open && (
         <motion.div className="overlay" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onMouseDown={(e) => e.target === e.currentTarget && onClose && onClose()}>
           <motion.div className={`modal ${wide ? 'wide' : ''}`} initial={{ opacity: 0, scale: 0.96, y: 10 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: 0.97 }} transition={{ type: 'spring', stiffness: 380, damping: 30 }}>
-            <div className="modal-head"><h2>{title}</h2><Button variant="ghost" icon={X} onClick={onClose} /></div>
+            <div className="modal-head"><h2>{title}</h2><Button variant="ghost" icon={X} title="Close" onClick={onClose} /></div>
             <div className="modal-body">{children}</div>
             {footer && <div className="modal-foot">{footer}</div>}
           </motion.div>
@@ -50,7 +58,7 @@ export function Drawer({ open, onClose, header, children }) {
           <motion.div className="drawer-bg" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose} />
           <motion.div className="drawer" initial={{ x: '100%' }} animate={{ x: 0 }} exit={{ x: '100%' }} transition={{ type: 'spring', stiffness: 320, damping: 34 }}>
             <div className="drawer-head">
-              <div style={{ position: 'absolute', right: 14, top: 44 }}><Button variant="ghost" icon={X} onClick={onClose} /></div>
+              <div style={{ position: 'absolute', right: 14, top: 44 }}><Button variant="ghost" icon={X} title="Close" onClick={onClose} /></div>
               {header}
             </div>
             <div className="drawer-body">{children}</div>
@@ -133,7 +141,7 @@ export function TagInput({ value = [], onChange, placeholder, suggestions }) {
       </div>
       {suggestions && suggestions.length > 0 && (
         <div className="chips" style={{ marginTop: 8 }}>
-          {suggestions.filter((s) => !value.includes(s)).slice(0, 10).map((s) => <span key={s} className="chip" onClick={() => onChange([...value, s])}>+ {s}</span>)}
+          {suggestions.filter((s) => !value.includes(s)).slice(0, 10).map((s) => <span key={s} className="chip" {...clickable(() => onChange([...value, s]))}>+ {s}</span>)}
         </div>
       )}
     </div>
@@ -145,7 +153,7 @@ export function MultiChips({ value = [], options, onChange }) {
     <div className="chips">
       {options.map((o) => {
         const on = value.includes(o);
-        return <span key={o} className={`chip ${on ? 'on' : ''}`} onClick={() => onChange(on ? value.filter((x) => x !== o) : [...value, o])}>{on && <Check size={12} />}{o}</span>;
+        return <span key={o} className={`chip ${on ? 'on' : ''}`} aria-pressed={on} {...clickable(() => onChange(on ? value.filter((x) => x !== o) : [...value, o]))}>{on && <Check size={12} />}{o}</span>;
       })}
     </div>
   );

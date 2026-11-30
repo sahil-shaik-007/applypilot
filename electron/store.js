@@ -48,7 +48,7 @@ class Collection {
 const DEFAULT_SETTINGS = {
   onboarded: false,
   theme: 'dark',
-  browserChannel: 'msedge',
+  browserChannel: process.platform === 'darwin' ? 'chrome' : 'msedge',
   browserPath: '',
   headless: false,
   humanDelays: true,

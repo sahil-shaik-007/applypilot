@@ -94,9 +94,9 @@ android {
 
 repositories {
     flatDir{
+        // The background-runner line is tab-indented to match the text its postinstall hook checks for; otherwise every npm install adds it again.
         dirs '../capacitor-cordova-android-plugins/src/main/libs', 'libs'
-        // Required by @capacitor/background-runner (ships its JS engine as an .aar)
-        dirs '../../node_modules/@capacitor/background-runner/android/src/main/libs', 'libs'
+		dirs '../../node_modules/@capacitor/background-runner/android/src/main/libs', 'libs'
     }
 }
 

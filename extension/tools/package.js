@@ -84,17 +84,29 @@ function checks(files) {
   return { problems, manifest: m };
 }
 
-function main() {
+// Release zips drop the static web-app bridge on localhost dev ports, so an unrelated local server can't drive the
+// extension; the real web app's address is registered from the options page (docs/WEB-BRIDGE.md).
+function releaseManifest(m) {
+  const { content_scripts: _devOnly, ...rest } = m;
+  return rest;
+}
+
+function main({ release = true } = {}) {
   const files = walk(EXT);
   const { problems, manifest } = checks(files);
-  if (problems.length) { console.error(`Package checks failed:\n - ${problems.join('\n - ')}`); process.exit(1); }
-  const entries = files.map((name) => ({ name, data: fs.readFileSync(path.join(EXT, name)) }));
+  if (problems.length) throw new Error(`Package checks failed:\n - ${problems.join('\n - ')}`);
+  const entries = files.map((name) => ({
+    name,
+    data: release && name === 'manifest.json' ? Buffer.from(`${JSON.stringify(releaseManifest(manifest), null, 2)}\n`) : fs.readFileSync(path.join(EXT, name)),
+  }));
   fs.mkdirSync(DIST, { recursive: true });
-  const out = path.join(DIST, 'applypilot-extension.zip');
+  const out = path.join(DIST, release ? 'applypilot-extension.zip' : 'applypilot-extension-dev.zip');
   fs.writeFileSync(out, zip(entries));
-  console.log(`ApplyPilot extension v${manifest.version}: ${entries.length} files -> ${path.relative(process.cwd(), out)} (${(fs.statSync(out).size / 1024).toFixed(1)} KB)`);
+  console.log(`ApplyPilot extension v${manifest.version}${release ? '' : ' (dev)'}: ${entries.length} files -> ${path.relative(process.cwd(), out)} (${(fs.statSync(out).size / 1024).toFixed(1)} KB)`);
   return out;
 }
 
-if (require.main === module) main();
-module.exports = { main, zip, walk, checks };
+if (require.main === module) {
+  try { main({ release: !process.argv.includes('--dev') }); } catch (e) { console.error(e.message); process.exit(1); }
+}
+module.exports = { main, zip, walk, checks, releaseManifest };

@@ -150,14 +150,18 @@
 
   // Blocks every form submission (and clicks on submit controls) while ApplyPilot is filling.
   function withSubmitGuard(fn) {
-    const onSubmit = (e) => { e.preventDefault(); e.stopImmediatePropagation(); };
-    const onClick = (e) => { const t = e.target && e.target.closest && e.target.closest('button,input[type=submit],input[type=image],[role=button]'); if (t && isSubmitControl(t) && !t.hasAttribute('aria-pressed')) { e.preventDefault(); e.stopImmediatePropagation(); } };
+    let filled = false;
+    // Once filling is done, the user's own (trusted) click or submit always goes through: the release
+    // timer can be throttled for minutes in a background tab, and must never block the user.
+    const userAfterFill = (e) => { if (filled && e.isTrusted) { release(); return true; } return false; };
+    const onSubmit = (e) => { if (userAfterFill(e)) return; e.preventDefault(); e.stopImmediatePropagation(); };
+    const onClick = (e) => { if (userAfterFill(e)) return; const t = e.target && e.target.closest && e.target.closest('button,input[type=submit],input[type=image],[role=button]'); if (t && isSubmitControl(t) && !t.hasAttribute('aria-pressed')) { e.preventDefault(); e.stopImmediatePropagation(); } };
     const onKey = (e) => { if (e.key === 'Enter' && e.isTrusted === false) { e.preventDefault(); e.stopImmediatePropagation(); } };
     window.addEventListener('submit', onSubmit, true);
     window.addEventListener('click', onClick, true);
     window.addEventListener('keydown', onKey, true);
     const release = () => { window.removeEventListener('submit', onSubmit, true); window.removeEventListener('click', onClick, true); window.removeEventListener('keydown', onKey, true); };
-    return Promise.resolve().then(fn).finally(() => setTimeout(release, 400)); // late async submits from our events are blocked too
+    return Promise.resolve().then(fn).finally(() => { filled = true; setTimeout(release, 400); }); // late async submits from our events are blocked too
   }
 
   function mark(el, kind) {
@@ -544,7 +548,8 @@
       try { chrome.runtime.sendMessage({ type: 'learnAnswers', items }); } catch { /* extension reloaded */ }
     };
     // Passive listeners: they never block or alter your submission.
-    window.addEventListener('submit', () => send(), true);
+    // Only real user submissions teach the answer bank: page scripts can dispatch synthetic submit events.
+    window.addEventListener('submit', (e) => { if (e.isTrusted) send(); }, true);
     window.addEventListener('click', (e) => { const t = e.isTrusted && e.target && e.target.closest && e.target.closest('button,input[type=submit],[role=button]'); if (t && isSubmitControl(t)) send(); }, true);
   }
 

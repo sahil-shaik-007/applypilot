@@ -5,6 +5,7 @@
 
 const dom = require('../dom');
 const { fillForm } = require('./generic');
+const { hostOnAts } = require('../../connectors/_util');
 
 function parseGh(url, job) {
   const meta = (job && job.atsMeta) || {};
@@ -70,7 +71,7 @@ module.exports = {
   id: 'greenhouse',
   autoSubmit: true,
   match(job, url) {
-    return (job && job.ats === 'greenhouse') || /greenhouse\.io/.test(url || '') || /[?&]gh_jid=/.test(url || '');
+    return (job && job.ats === 'greenhouse') || hostOnAts('greenhouse', url) || /[?&]gh_jid=/.test(url || '');
   },
   resolveUrl(job) {
     const url = job.applyUrl || job.url || '';

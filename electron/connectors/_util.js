@@ -90,8 +90,17 @@ function matchesLocation(job, location, remote) {
     (job.remote && /anywhere|worldwide|global/.test(jl));
 }
 
+function httpUrl(u) {
+  if (typeof u !== 'string' || !u) return '';
+  try {
+    const p = new URL(u.trim());
+    return p.protocol === 'http:' || p.protocol === 'https:' ? u.trim() : '';
+  } catch { return ''; }
+}
+
 function makeJob(source, j) {
   const externalId = String(j.externalId ?? j.url ?? Math.random());
+  j = { ...j, url: httpUrl(j.url), applyUrl: httpUrl(j.applyUrl) };
   return {
     id: `${source}:${externalId}`,
     source,
@@ -116,17 +125,37 @@ function makeJob(source, j) {
   };
 }
 
+// Matched against the parsed hostname only, so an ATS name in a path or query string never counts.
+const ATS_HOSTS = {
+  greenhouse: ['greenhouse.io'],
+  lever: ['lever.co'],
+  ashby: ['ashbyhq.com'],
+  workable: ['workable.com'],
+  smartrecruiters: ['smartrecruiters.com'],
+  recruitee: ['recruitee.com'],
+  workday: ['myworkdayjobs.com', 'myworkdaysite.com'],
+  linkedin: ['linkedin.com'],
+  naukri: ['naukri.com'],
+};
+
+function hostOf(url) {
+  try {
+    const p = new URL(String(url || ''));
+    return p.protocol === 'http:' || p.protocol === 'https:' ? p.hostname.toLowerCase() : '';
+  } catch { return ''; }
+}
+
+function hostOnAts(ats, url) {
+  const host = hostOf(url);
+  if (!host) return false;
+  if (ats === 'indeed') return /(^|\.)indeed\.(com|co\.[a-z]{2}|com\.[a-z]{2}|[a-z]{2})$/.test(host);
+  return (ATS_HOSTS[ats] || []).some((d) => host === d || host.endsWith('.' + d));
+}
+
 function detectAts(url) {
-  if (/greenhouse\.io/.test(url)) return 'greenhouse';
-  if (/lever\.co/.test(url)) return 'lever';
-  if (/ashbyhq\.com/.test(url)) return 'ashby';
-  if (/workable\.com/.test(url)) return 'workable';
-  if (/smartrecruiters\.com/.test(url)) return 'smartrecruiters';
-  if (/recruitee\.com/.test(url)) return 'recruitee';
-  if (/myworkdayjobs\.com/.test(url)) return 'workday';
-  if (/linkedin\.com/.test(url)) return 'linkedin';
-  if (/indeed\./.test(url)) return 'indeed';
-  if (/naukri\.com/.test(url)) return 'naukri';
+  for (const ats of [...Object.keys(ATS_HOSTS), 'indeed']) {
+    if (hostOnAts(ats, url)) return ats;
+  }
   return null;
 }
 
@@ -144,4 +173,4 @@ async function pool(items, concurrency, fn) {
   return out;
 }
 
-module.exports = { UA, fetchJson, fetchText, htmlToText, matchesQuery, matchesLocation, makeJob, detectAts, pool };
+module.exports = { UA, fetchJson, fetchText, htmlToText, matchesQuery, matchesLocation, makeJob, detectAts, hostOnAts, httpUrl, ATS_HOSTS, pool };

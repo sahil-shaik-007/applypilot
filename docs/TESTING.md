@@ -1,16 +1,22 @@
 # Testing ApplyPilot
 
-ApplyPilot ships with six layers of automated tests. Run them before every release. The release workflow is: test → fix → rebuild → reinstall → commit/push with docs and screenshots.
+ApplyPilot ships with several layers of automated tests, listed below. Run them before every release. The release workflow is: test → fix → rebuild → reinstall → commit/push with docs and screenshots.
+
+All suites need Node.js 24 or newer. They run on Windows and on macOS (from source); the browser-driven suites use Microsoft Edge or Google Chrome, whichever is installed. Branded Chrome can no longer load unpacked extensions, so without Edge the extension suites use Playwright's Chromium: run `npx playwright-core install chromium` once (override with `APPLYPILOT_BROWSER`, or `AP_E2E_CHANNEL` for the `web/client/e2e` suites).
 
 | Layer | Command | What it covers | Network |
 |---|---|---|---|
-| **End-to-end UI** | `node scripts/e2e.js` | 71 checks through the real Electron UI (includes Career pages: inspect, add, toggle, refresh, remove). See the list below. | Live job sources |
-| E2E on the installer build | `node scripts/e2e.js --exe release/win-unpacked/ApplyPilot.exe` | Same 71 checks against the packaged app (asar, unpacked modules, bundled icon) | Live |
-| **Phone ↔ desktop sync** | `node scripts/cloud-sync.e2e.js [--exe …]` | Starts the real cloud server, plays the phone with the shared crypto, drives the desktop app: link, encrypted push/pull, outbox → Review queue, phone edits flowing back, tamper rejection, device revocation, and **"server DB contains no readable personal data"** (10 checks) | Local server |
-| **Cloud server** | `cd web && npm test` | 110 passing tests (1 live test skipped without `LIVE=1`): auth (Google ID token, dev-login gating), sessions, CSRF/Origin, vault, items/versions/tombstones, blobs/quotas, device link/revoke, export, delete account, rate limits, headers, and an E2E crypto test proving only ciphertext is stored | None (`LIVE=1` adds a live search) |
+| **End-to-end UI** | `node scripts/e2e.js` | 73 checks through the real Electron UI (includes Career pages: inspect, add, toggle, refresh, remove). See the list below. | Live job sources |
+| E2E on the installer build | `node scripts/e2e.js --exe release/win-unpacked/ApplyPilot.exe` | The same checks against the packaged Windows app (asar, unpacked modules, bundled icon) | Live |
+| **Phone ↔ desktop sync** | `node scripts/cloud-sync.e2e.js [--exe …]` | Starts the real cloud server, plays the phone with the shared crypto, drives the desktop app: link, encrypted push/pull, outbox → Review queue, phone edits flowing back, tamper rejection, device revocation, and **"server DB contains no readable personal data"** (13 checks) | Local server |
+| **Cloud server** | `cd web && npm test` | 112 tests (1 live test skipped without `LIVE=1`): auth (Google ID token, dev-login gating), sessions, CSRF/Origin, vault, items/versions/tombstones, blobs/quotas, device link/revoke, export, delete account, rate limits, headers, and an E2E crypto test proving only ciphertext is stored | None (`LIVE=1` adds a live search) |
 | Mobile PWA | `node web/client/e2e/mobile.e2e.mjs` | Phone-sized (390×844) walkthrough: sign-in, vault create/lock/unlock, profile, resume upload, search, swipe triage, quick-fill, send to laptop, devices, delete account; no horizontal overflow at 360 px | Local server |
-| **Feature units** | `node scripts/features.test.js` | 18 checks: country, date/month/time windows (hours, custom periods), current-employer rule, plain-English company and role matching, local AI model calls (mock server) | None |
-| Apply engine self-test | `node scripts/apply-selftest.js` | 8 checks against a **local** page: submit path, dry-run guard, review hand-off, abort, missing-answer safety, cancel-window Hold, cancel window elapsing, and the watchdog (a slow fill is never submitted) | None |
+| Browser helper (PWA ↔ extension) | `node web/client/e2e/browser-helper.e2e.mjs` | The web app driving the extension: pairing, apply-in-browser runs, results flowing back | Local server |
+| **Extension** | `node scripts/test-extension.js` · `node scripts/test-extension-web.js` | The unpacked extension in a real browser: popup autofill on local ATS fixtures, desktop bridge, and web-app apply runs | None |
+| **Feature units** | `node scripts/features.test.js` | 30 checks: country, date/month/time windows (hours, custom periods), current-employer rule, plain-English company and role matching, local AI model calls (mock server), and ATS detection by hostname (spoofed URLs, non-web links) | None |
+| **Core safety units** | `node scripts/core.test.js` | 12 checks: per-run company cap and same-title dedupe, double-send guard, cap and daily-limit re-check on approve, interrupted-application recovery, campaign resume over the plan limit, AI allowance persistence, safe external URLs and file paths | None |
+| Phone/in-page autofill | `node web/mobile-autofill/test.mjs --no-live` | 22 checks of the bundled form filler on local ATS fixtures, including auto-submit refused on spoofed hosts and shared-hosting sites | None |
+| Apply engine self-test | `node scripts/apply-selftest.js` | 9 checks against a **local** page: submit path, a spoofed ATS host is never auto-submitted, dry-run guard, review hand-off, abort, missing-answer safety, cancel-window Hold, cancel window elapsing, and the watchdog (a slow fill is never submitted) | None |
 | Apply dry-run on real postings | `node scripts/apply-dryrun.js [greenhouse\|lever\|ashby] [--url=…]` | Fills real application forms and **never submits** | Live |
 | Connectors | `node scripts/test-connectors.js` · `node scripts/test-ats.js` | Every job source returns well-formed jobs | Live |
 
@@ -20,13 +26,13 @@ Useful flags for `e2e.js`:
 
 ## How the E2E suite works
 
-- Launches Electron via Playwright with an **isolated, throwaway profile** (`%TEMP%\applypilot-e2e-<timestamp>`), so it never touches your real data.
-- Builds its own test resumes in `%TEMP%\applypilot-e2e-fixtures`. They need Python with `reportlab` and `python-docx`.
+- Launches Electron via Playwright with an **isolated, throwaway profile** (`applypilot-e2e-<timestamp>` in the system temp folder), so it never touches your real data.
+- Builds its own test resumes in `applypilot-e2e-fixtures` in the system temp folder. They need Python 3 (`python` or `python3`) with `reportlab` and `python-docx`: run `pip3 install reportlab python-docx` once.
 - Uploads resumes by **real drag-and-drop** on the dropzone, which exercises the sandboxed `webUtils.getPathForFile` path. Other actions go through the UI or IPC.
 - Runs the apply browser hidden (`APPLYPILOT_HEADLESS=1`) and **only in review mode**. Every opened form is cancelled at the end, so nothing is ever submitted to an employer.
-- Exits with code 1 if any check fails. Per-check results go to `%TEMP%\applypilot-e2e-results.json`.
+- Exits with code 1 if any check fails. Per-check results go to `applypilot-e2e-results.json` in the system temp folder.
 
-## The 67 desktop checks
+## The desktop checks
 
 **Onboarding & uploads**
 - A 7-day trial is active from first launch.
@@ -111,28 +117,24 @@ Useful flags for `e2e.js`:
 
 **Privacy** — "Delete everything" wipes all data and restarts.
 
-## Latest results (v1.2.0, 6 Oct 2026)
+## Latest results (v1.10.1, macOS 27, Chromium)
+
+Run on 30 Nov 2026 on macOS (Apple silicon, Node 24.22.3), from source. Browser suites used Google Chrome for the apply engine and Playwright's Chromium for the extension (no Edge on that machine). The Windows installer was not rebuilt or tested in this round.
 
 | Suite | Result |
 |---|---|
-| Desktop E2E (dev build) | **71/71** |
-| Phone ↔ desktop sync E2E | **10/10** |
-| Apply engine self-test | **8/8** |
-| Cloud server | **64 pass, 0 fail** (1 live test skipped unless `LIVE=1`; passes with it) |
-| Vault crypto | **9/9** |
+| Desktop E2E (dev build) | 73/73 (the offline-licence check skips without `keys/license-private.pem`) · `--quick` 64/64 |
+| Phone ↔ desktop sync E2E | 13/13 |
+| Core safety units | 12/12 |
+| Apply engine self-test | 9/9 |
+| Cloud server + vault crypto | 112/112 (1 live test skipped) |
+| Mobile PWA E2E | 35/35, no overflow on 30 screens at 360 px |
+| Browser helper E2E | 12/12 |
+| Feature units | 30/30 |
+| Extension | 76/76 (`test-extension.js`) · 44/44 (`test-extension-web.js`) |
+| Phone/in-page autofill | 22/22 |
 
-## Previous results (v1.1.0, 4 Oct 2026)
-
-| Build | Result |
-|---|---|
-| Dev (`electron .`) | **49/49** (before the packaging checks were added) |
-| Packaged `release/win-unpacked/ApplyPilot.exe` | **51/51**, three consecutive green runs |
-| `apply-selftest.js` | **5/5** |
-
-Highlights from the packaged run:
-- Three parallel campaigns queued 50 / 50 / 44 jobs.
-- Six parallel applications filled 17 / 17 / 17 (Greenhouse) and 7 / 6 / 7 (Ashby) fields, with peak concurrency of 6 and 0 submissions.
-- Page render with 3,000 applications: Dashboard 1.3 s, Applications 1.1 s, Review queue 1.8 s.
+Older results are in [CHANGELOG.md](../CHANGELOG.md).
 
 ## Bugs found by this suite and fixed in 1.1.0
 

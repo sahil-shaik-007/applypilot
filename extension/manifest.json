@@ -4,7 +4,7 @@
   "short_name": "ApplyPilot",
   "version": "1.1.0",
   "description": "Save any job posting to the ApplyPilot desktop app, see your match score, and autofill application forms. You always click Submit.",
-  "minimum_chrome_version": "116",
+  "minimum_chrome_version": "127",
   "permissions": ["activeTab", "scripting", "storage"],
   "host_permissions": ["http://127.0.0.1/*", "http://localhost/*", "https://*/*"],
   "content_scripts": [{

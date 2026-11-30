@@ -11,8 +11,9 @@ const { isCurrentEmployer, countryOf, COUNTRIES } = require('./jobFilters');
 const resumeLib = require('./resume');
 const ai = require('./ai');
 const license = require('./license');
-const { CampaignManager } = require('./campaigns');
+const { CampaignManager, localDay } = require('./campaigns');
 const windowFit = require('./windowFit');
+const { isSafeExternalUrl, isInside } = require('./safety');
 const tailored = require('./tailoredResume');
 const csvImport = require('./csvImport');
 const { CloudSync } = require('./cloudSync');
@@ -20,7 +21,7 @@ let cloud = null;
 let bridge = null; // local bridge for the browser extension (127.0.0.1 only)
 const PROFILE_SCHEMA = require('./data/profile-schema.json');
 
-// Allows isolated test profiles: APPLYPILOT_USER_DATA=C:	mpp electron .
+// Allows isolated test profiles: APPLYPILOT_USER_DATA=C:\tmp\ap electron . (macOS: APPLYPILOT_USER_DATA=/tmp/ap)
 if (process.env.APPLYPILOT_USER_DATA) app.setPath('userData', process.env.APPLYPILOT_USER_DATA);
 
 if (!app.requestSingleInstanceLock()) { app.quit(); process.exit(0); }
@@ -42,7 +43,7 @@ const getIcon = () => { if (!appIcon) { appIcon = nativeImage.createFromPath(ico
 function enc(v) {
   if (!v) return '';
   if (safeStorage.isEncryptionAvailable()) return `enc:${safeStorage.encryptString(v).toString('base64')}`;
-  return `b64:${Buffer.from(v).toString('base64')}`;
+  throw new Error('This computer has no secure key storage (OS keychain), so ApplyPilot will not save API keys in plain text. Set up your system keyring and restart ApplyPilot.');
 }
 function dec(v) {
   if (!v) return '';
@@ -67,6 +68,13 @@ function publicSettings() {
   }
   return { ...raw, keys };
 }
+
+// Settings the renderer may change. Internal records (keys, pairing, window state, counters) are main-process only.
+const SETTINGS_EDITABLE = new Set([
+  'onboarded', 'theme', 'browserChannel', 'browserPath', 'humanDelays', 'maxParallelBrowsers', 'defaultApplyMode',
+  'submitDelaySeconds', 'dailyApplyLimit', 'minMatchScore', 'enabledSources', 'aiModel', 'aiProvider', 'localAi',
+  'aiAutoCoverLetter', 'aiAnswerQuestions', 'notifications', 'customCompanies', 'openAtLogin',
+]);
 
 function getPlan() { return license.currentPlan(store.license.get()); }
 
@@ -121,10 +129,20 @@ function logToFile(level, msg) {
 process.on('uncaughtException', (e) => logToFile('error', `uncaught: ${e && e.stack ? e.stack : e}`));
 process.on('unhandledRejection', (e) => logToFile('error', `unhandled: ${e && e.stack ? e.stack : e}`));
 
+function safeOpenExternal(url) {
+  if (!isSafeExternalUrl(url)) throw new Error('Only web (http/https) and email links can be opened.');
+  return shell.openExternal(String(url));
+}
+// Opens a file ApplyPilot itself stored (resumes, screenshots, tailored PDFs, backups) — nothing outside userData.
+function openOwnFile(p) {
+  if (!p || !isInside(app.getPath('userData'), p)) throw new Error('ApplyPilot only opens files in its own data folder.');
+  return shell.openPath(String(p));
+}
+
 function notify(title, body) {
   if (!store.settings.get().notifications || !Notification.isSupported()) return;
   const n = new Notification({ title, body, icon: getIcon(), silent: false });
-  n.on('click', () => windowFit.reveal(win));
+  n.on('click', showWindow);
   n.show();
 }
 
@@ -162,8 +180,12 @@ function createWindow() {
   else win.loadFile(path.join(__dirname, '..', 'dist', 'index.html'));
 
   // External links open in the user's default browser.
-  win.webContents.setWindowOpenHandler(({ url }) => { if (/^https?:/.test(url)) shell.openExternal(url); return { action: 'deny' }; });
-  win.webContents.on('will-navigate', (e, url) => { if (!url.startsWith('file:') && !url.startsWith(process.env.VITE_DEV_SERVER_URL || '§')) { e.preventDefault(); shell.openExternal(url); } });
+  win.webContents.setWindowOpenHandler(({ url }) => { if (isSafeExternalUrl(url)) shell.openExternal(url); return { action: 'deny' }; });
+  win.webContents.on('will-navigate', (e, url) => {
+    if (url.startsWith('file:') || (isDev && url.startsWith(process.env.VITE_DEV_SERVER_URL))) return;
+    e.preventDefault();
+    if (isSafeExternalUrl(url)) shell.openExternal(url);
+  });
 
   win.on('close', (e) => {
     // Keep campaigns running in the tray.
@@ -184,12 +206,12 @@ function createTray() {
   tray = new Tray(icon.resize({ width: 16, height: 16 }));
   tray.setToolTip('ApplyPilot');
   tray.setContextMenu(Menu.buildFromTemplate([
-    { label: 'Open ApplyPilot', click: () => windowFit.reveal(win) },
+    { label: 'Open ApplyPilot', click: showWindow },
     { label: 'Pause all campaigns', click: () => manager.stopAll() },
     { type: 'separator' },
     { label: 'Quit', click: () => { quitting = true; app.quit(); } },
   ]));
-  tray.on('click', () => windowFit.reveal(win));
+  tray.on('click', showWindow);
 }
 
 // ---------- IPC ----------
@@ -239,7 +261,18 @@ function registerIpc() {
 
   // settings
   handle('settings:update', (patch) => {
-    const { keys, ...rest } = patch || {};
+    const rest = {};
+    for (const [k, v] of Object.entries(patch || {})) if (SETTINGS_EDITABLE.has(k)) rest[k] = v;
+    if ('browserChannel' in rest && !['msedge', 'chrome', 'custom'].includes(rest.browserChannel)) throw new Error('Unknown browser.');
+    if ('defaultApplyMode' in rest && !['review', 'auto', 'queue'].includes(rest.defaultApplyMode)) throw new Error('Unknown apply mode.');
+    if (rest.browserPath) {
+      const p = String(rest.browserPath).trim();
+      if (!path.isAbsolute(p) || !fs.existsSync(p) || !fs.statSync(p).isFile()) throw new Error('The browser path must be the full path to a browser program on this computer.');
+      rest.browserPath = p;
+    }
+    for (const k of ['maxParallelBrowsers', 'submitDelaySeconds', 'dailyApplyLimit', 'minMatchScore']) {
+      if (k in rest) { const n = Number(rest[k]); if (!Number.isFinite(n) || n < 0) throw new Error(`Invalid value for ${k}.`); rest[k] = n; }
+    }
     if (rest.aiProvider && !['anthropic', 'local'].includes(rest.aiProvider)) throw new Error('Unknown AI provider.');
     if (rest.localAi) {
       const url = String(rest.localAi.baseUrl || ai.LOCAL_DEFAULT_URL).trim();
@@ -362,22 +395,23 @@ function registerIpc() {
   });
   handle('resumes:importPaths', (paths) => importPaths(paths));
   handle('resumes:update', (id, patch) => {
+    patch = patch || {};
+    if (!store.resumes.get().items.some((x) => x.id === id)) throw new Error('That resume no longer exists.');
+    // Which profile this resume is for: an id ('main' or an extra profile) or null = usable by every profile.
+    const hasScope = Object.prototype.hasOwnProperty.call(patch, 'profileId');
+    const pid = hasScope && patch.profileId ? String(patch.profileId) : null;
+    if (pid && !store.hasProfile(pid)) throw new Error('That profile no longer exists.');
     store.resumes.update((d) => {
-      if (patch.isDefault) d.items.forEach((x) => { x.isDefault = false; });
       const r = d.items.find((x) => x.id === id);
-      if (!r) return;
-      // Which profile this resume is for: an id ('main' or an extra profile) or null = usable by every profile.
-      const hasScope = Object.prototype.hasOwnProperty.call(patch, 'profileId');
-      const pid = hasScope && patch.profileId ? String(patch.profileId) : null;
-      if (pid && !store.hasProfile(pid)) throw new Error('That profile no longer exists.');
-      Object.assign(r, (({ name, roles, isDefault, notes }) => ({ name, roles, isDefault, notes }))({ ...r, ...patch }));
+      if (patch.isDefault) d.items.forEach((x) => { x.isDefault = false; });
+      Object.assign(r,(({ name, roles, isDefault, notes }) => ({ name, roles, isDefault, notes }))({ ...r, ...patch }));
       if (hasScope) r.profileId = pid;
     });
     return store.resumes.get().items.map(resumeOut);
   });
   handle('resumes:delete', (id) => { resumeLib.deleteResume(store, id); return store.resumes.get().items.map(resumeOut); });
   handle('resumes:reparse', async (id) => resumeOut(await resumeLib.reparseResume(store, id)));
-  handle('resumes:open', (id) => { const r = store.resumes.get().items.find((x) => x.id === id); if (r) shell.openPath(r.path); });
+  handle('resumes:open', (id) => { const r = store.resumes.get().items.find((x) => x.id === id); if (r) return openOwnFile(r.path); });
   handle('resumes:text', (id) => (store.resumes.get().items.find((x) => x.id === id) || {}).text || '');
   handle('resumes:list', () => store.resumes.get().items.map(resumeOut));
 
@@ -406,7 +440,7 @@ function registerIpc() {
     const all = store.jobs.get().items;
     const job = all[jobId] || (store.applications.get().items.find((a) => a.jobId === jobId) || {}).job;
     if (!job) return null;
-    const words = (t) => new Set(String(t || '').toLowerCase().replace(/(senior|sr|junior|jr|lead|staff|principal|ii|iii|iv|i)/g, ' ').split(/[^a-z0-9+#]+/).filter((w) => w.length > 1));
+    const words = (t) => new Set(String(t || '').toLowerCase().replace(/\b(?:senior|sr|junior|jr|lead|staff|principal|iii|ii|iv|i)\b/g, ' ').split(/[^a-z0-9+#]+/).filter((w) => w.length > 1));
     const target = words(job.title);
     const cur = job.salaryCurrency || null;
     const mids = [];
@@ -449,7 +483,8 @@ function registerIpc() {
       const match = owner.id === 'main' ? job.match : scoreJob(job, { resumeText: resume.text || '', profile: owner.values || {}, campaign: { roles: [job.title] } });
       app = manager.createApplication({ job, match, resume, campaign: null, status: 'queued', profileId: owner.id });
     } else manager.patchApp(app.id, { resumeId: resume.id, resumeName: resume.name });
-    manager.applyApplication(app.id, { mode: opts.mode || getSettings().defaultApplyMode });
+    manager.applyApplication(app.id, { mode: opts.mode || getSettings().defaultApplyMode })
+      .catch((e) => logToFile('error', `apply ${app.id}: ${e && e.message ? e.message : e}`));
     return app;
   });
 
@@ -488,7 +523,11 @@ function registerIpc() {
   });
   handle('applications:delete', (id) => { store.applications.update((d) => { d.items = d.items.filter((x) => x.id !== id); }); return true; });
   handle('applications:deleteMany', (ids) => { const set = new Set(ids || []); store.applications.update((d) => { d.items = d.items.filter((x) => !set.has(x.id)); }); return true; });
-  handle('applications:approve', (ids, mode) => { (Array.isArray(ids) ? ids : [ids]).forEach((id) => manager.applyApplication(id, { mode })); return true; });
+  handle('applications:approve', (ids, mode) => {
+    (Array.isArray(ids) ? ids : [ids]).forEach((id) => manager.applyApplication(id, { mode })
+      .catch((e) => logToFile('error', `apply ${id}: ${e && e.message ? e.message : e}`)));
+    return true;
+  });
   handle('applications:cancel', (id) => manager.cancelApplication(id));
   handle('applications:hold', (id) => manager.resolvePendingSubmit(id, false));
   handle('applications:submitNow', (id) => manager.resolvePendingSubmit(id, true));
@@ -791,7 +830,7 @@ ${p.linkedin}` : ''}`;
   });
   handle('ai:testKey', async () => {
     const s = getSettings();
-    try { await ai.testKey({ apiKey: s.keys.anthropic, model: 'claude-haiku-4-5' }); return true; } catch (e) { throw new Error(ai.errMessage(e)); }
+    try { await ai.testKey({ apiKey: s.keys.anthropic, model: 'claude-haiku-5-5' }); return true; } catch (e) { throw new Error(ai.errMessage(e)); }
   });
   // Local model: list what the server at this address has installed (also proves it's reachable).
   handle('ai:localModels', async (baseUrl) => {
@@ -852,10 +891,10 @@ ${p.linkedin}` : ''}`;
       if (r && r.warnings && r.warnings.length) notify('Check your application details', r.warnings[0]);
       return true;
     }
-    return shell.openExternal(url);
+    return safeOpenExternal(url);
   });
-  handle('shell:open', (url) => shell.openExternal(url));
-  handle('shell:openPath', (p) => shell.openPath(p));
+  handle('shell:open', (url) => safeOpenExternal(url));
+  handle('shell:openPath', (p) => openOwnFile(p));
 
   handle('data:export', async () => {
     const r = await dialog.showSaveDialog(win, { title: 'Export ApplyPilot backup', defaultPath: `applypilot-backup-${new Date().toISOString().slice(0, 10)}.json`, filters: [{ name: 'JSON', extensions: ['json'] }] });
@@ -873,14 +912,19 @@ ${p.linkedin}` : ''}`;
     fs.writeFileSync(r.filePath, rows.map((row) => row.map(q).join(',')).join('\r\n'));
     return r.filePath;
   });
-  handle('app:setLoginItem', (on) => { app.setLoginItemSettings({ openAtLogin: !!on, args: ['--hidden'] }); store.settings.update((s) => { s.openAtLogin = !!on; }); return true; });
+  handle('app:setLoginItem', (on) => {
+    // Windows passes --hidden to the login launch; macOS uses openAsHidden (read back via wasOpenedAtLogin).
+    app.setLoginItemSettings(process.platform === 'darwin' ? { openAtLogin: !!on, openAsHidden: true } : { openAtLogin: !!on, args: ['--hidden'] });
+    store.settings.update((s) => { s.openAtLogin = !!on; });
+    return true;
+  });
 }
 
 // Daily follow-up reminders for applications that went quiet.
 // Morning digest: one notification a day summarising what needs attention.
 function digestTick() {
   const now = new Date();
-  const today = now.toISOString().slice(0, 10);
+  const today = localDay(now);
   const s = store.settings.get();
   if (now.getHours() < 9 || s.lastDigest === today || !store.settings.get().onboarded) return;
   const apps = store.applications.get().items;
@@ -909,6 +953,9 @@ app.whenReady().then(() => {
   store.license.update((d) => { if (!d.trialStartedAt && !d.key) d.trialStartedAt = new Date().toISOString(); });
   manager = new CampaignManager({ store, getEngine, ai, getPlan, emit, notify, companies, tailoredDir: path.join(app.getPath('userData'), 'resumes', 'tailored') });
   manager.settings = () => getSettings();
+  manager.recoverInterrupted();
+  // Haiku 4.5 was the old "cheapest" choice in Settings; move saved settings to its successor.
+  if (store.settings.get().aiModel === 'claude-haiku-4-5') store.settings.update((x) => { x.aiModel = 'claude-haiku-5-5'; });
   cloud = new CloudSync({ store, manager, emit, notify, encrypt: enc, decrypt: dec, log: (m) => logToFile('info', `[cloud] ${m}`), deviceName: `ApplyPilot desktop — ${os.hostname()}` });
   cloud.start();
   setTimeout(() => cloud.syncNow().catch(() => {}), 8000);
@@ -921,7 +968,8 @@ app.whenReady().then(() => {
   } catch (e) { logToFile('warn', `extension bridge not started: ${e.message}`); }
   createWindow();
   createTray();
-  if (process.argv.includes('--hidden')) win.once('ready-to-show', () => win.hide());
+  const openedAtLogin = process.argv.includes('--hidden') || (process.platform === 'darwin' && app.getLoginItemSettings().wasOpenedAtLogin);
+  if (openedAtLogin) win.once('ready-to-show', () => win.hide());
   resumeLib.migrateResumes(store).then(() => emit('resumes:changed', store.resumes.get().items.map((r) => r.id))).catch(() => {});
   setTimeout(() => manager.resumeAll(), 4000);
   // Rolling backups of the data folder (an empty profile is never backed up over a good one).
@@ -932,7 +980,12 @@ app.whenReady().then(() => {
   setTimeout(digestTick, 60000);
   setTimeout(followUpTick, 30000);
   // Online license re-validation (keeps a 14-day offline grace window).
-  license.revalidate(store.license.get()).then((patch) => { if (Object.keys(patch).length) store.license.update((d) => Object.assign(d, patch)); emit('plan', getPlan()); });
+  const revalidateLicense = () => license.revalidate(store.license.get())
+    .then((patch) => { if (Object.keys(patch).length) store.license.update((d) => Object.assign(d, patch)); emit('plan', getPlan()); })
+    .catch((e) => logToFile('warn', `license re-validation failed: ${e && e.message ? e.message : e}`));
+  revalidateLicense();
+  // Long tray sessions must not outlive the offline grace window with a valid key.
+  setInterval(revalidateLicense, 24 * 60 * 60 * 1000);
   if (!isDev) {
     try {
       const { autoUpdater } = require('electron-updater');
@@ -941,7 +994,14 @@ app.whenReady().then(() => {
   }
 });
 
-app.on('second-instance', () => windowFit.reveal(win));
+// The window can be closed on macOS while the app keeps running; any "show" path recreates it.
+function showWindow() {
+  if (!store) return;
+  if (!win || win.isDestroyed()) { createWindow(); return; }
+  windowFit.reveal(win);
+}
+app.on('second-instance', showWindow);
+app.on('activate', showWindow);
 app.on('before-quit', () => { quitting = true; try { bridge && bridge.stop(); } catch {} try { manager && manager.stopAll(); } catch {} try { store && store.flushAll(); } catch {} });
 app.on('will-quit', async () => { try { engine && engine.close && (await engine.close()); } catch {} });
 app.on('window-all-closed', () => { if (process.platform !== 'darwin') app.quit(); });

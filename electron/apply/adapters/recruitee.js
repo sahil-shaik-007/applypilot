@@ -4,11 +4,12 @@
 
 const dom = require('../dom');
 const { fillForm } = require('./generic');
+const { hostOnAts } = require('../../connectors/_util');
 
 module.exports = {
   id: 'recruitee',
   autoSubmit: true,
-  match(job, url) { return (job && job.ats === 'recruitee') || /recruitee\.com/.test(url || ''); },
+  match(job, url) { return (job && job.ats === 'recruitee') || hostOnAts('recruitee', url); },
   resolveUrl(job) {
     const url = job.applyUrl || job.url || '';
     const m = /^(https?:\/\/[^/]+\/o\/[^/?#]+)\/?(?:[?#].*)?$/i.exec(url);

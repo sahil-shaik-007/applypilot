@@ -25,6 +25,7 @@ const fs = require('fs');
 const path = require('path');
 const dom = require('./dom');
 const { guessProfile } = require('../resume');
+const { detectAts, hostOnAts } = require('../connectors/_util');
 
 const ADAPTERS = {
   greenhouse: require('./adapters/greenhouse'),
@@ -40,7 +41,8 @@ const ASSISTED_ATS = new Set(['linkedin', 'indeed', 'naukri', 'glassdoor', 'work
 const WATCH_TIMEOUT_MS = 30 * 60 * 1000;
 const CONFIRM_WAIT_MS = 45 * 1000;
 
-const DEFAULT_SETTINGS = { browserChannel: 'msedge', browserPath: '', headless: false, maxParallelBrowsers: 3, slowMo: 0, humanDelays: true };
+const DEFAULT_CHANNEL = process.platform === 'darwin' ? 'chrome' : 'msedge';
+const DEFAULT_SETTINGS = { browserChannel: DEFAULT_CHANNEL, browserPath: '', headless: false, maxParallelBrowsers: 3, slowMo: 0, humanDelays: true };
 
 const BROWSER_PATHS = {
   msedge: [
@@ -180,7 +182,9 @@ function originsToPrepare(target, adapterId) {
 }
 
 class ApplyEngine {
-  constructor({ userDataDir, getSettings, log } = {}) {
+  // isAtsPage exists only so the engine self-test can treat its local fixture pages as the ATS.
+  constructor({ userDataDir, getSettings, log, isAtsPage } = {}) {
+    this.isAtsPage = typeof isAtsPage === 'function' ? isAtsPage : hostOnAts;
     this.userDataDir = userDataDir || path.join(process.cwd(), '.applypilot');
     this.getSettings = typeof getSettings === 'function' ? getSettings : () => ({});
     this.log = typeof log === 'function' ? log : () => {};
@@ -203,13 +207,21 @@ class ApplyEngine {
     if (s.browserChannel === 'custom') {
       return s.browserPath && fs.existsSync(s.browserPath) ? s.browserPath : null;
     }
-    const list = (BROWSER_PATHS[s.browserChannel] || BROWSER_PATHS.msedge).filter(Boolean);
-    return list.find((p) => { try { return fs.existsSync(p); } catch { return false; } }) || null;
+    const find = (ch) => (BROWSER_PATHS[ch] || []).filter(Boolean).find((p) => { try { return fs.existsSync(p); } catch { return false; } }) || null;
+    return find(this._channel(s)) || null;
+  }
+
+  // The configured Edge/Chrome channel, or the other one when only that is installed.
+  _channel(s = this._settings()) {
+    const want = s.browserChannel === 'chrome' ? 'chrome' : 'msedge';
+    const other = want === 'chrome' ? 'msedge' : 'chrome';
+    const has = (ch) => BROWSER_PATHS[ch].filter(Boolean).some((p) => { try { return fs.existsSync(p); } catch { return false; } });
+    return has(want) || !has(other) ? want : other;
   }
 
   async isAvailable() {
     const s = this._settings();
-    const channel = s.browserChannel || 'msedge';
+    const channel = s.browserChannel === 'custom' ? 'custom' : this._channel(s);
     try {
       loadPlaywright();
     } catch (e) {
@@ -246,7 +258,7 @@ class ApplyEngine {
       const attempts = [];
       if (s.browserChannel === 'custom') attempts.push({ executablePath: s.browserPath });
       else {
-        attempts.push({ channel: s.browserChannel === 'chrome' ? 'chrome' : 'msedge' });
+        attempts.push({ channel: this._channel(s) });
         if (exe) attempts.push({ executablePath: exe });
       }
       let lastErr;
@@ -461,12 +473,16 @@ class ApplyEngine {
     if (c) await c.close().catch(() => {});
   }
 
+  // The URL's real host wins over a stored job.ats tag, which can be stale or wrong.
   pickAdapter(job, url) {
+    const hostAts = detectAts(url || '');
+    if (hostAts && ASSISTED_ATS.has(hostAts)) return ADAPTERS.generic;
+    if (hostAts && ADAPTERS[hostAts]) return ADAPTERS[hostAts];
     const ats = job && job.ats;
-    if (ats && ADAPTERS[ats]) return ADAPTERS[ats];
     if (ats && ASSISTED_ATS.has(ats)) return ADAPTERS.generic;
+    if (ats && ADAPTERS[ats]) return ADAPTERS[ats];
     for (const id of ['greenhouse', 'lever', 'ashby', 'workable', 'smartrecruiters', 'recruitee']) {
-      if (ADAPTERS[id].match(job || {}, url || '')) return ADAPTERS[id];
+      if (ADAPTERS[id].match({}, url || '')) return ADAPTERS[id];
     }
     return ADAPTERS.generic;
   }
@@ -588,7 +604,10 @@ class ApplyEngine {
       }
 
       captcha = captcha || await dom.detectCaptcha(page);
-      const canAuto = mode === 'auto' && !assisted && !fill.timedOut && adapter.autoSubmit && AUTO_SUBMIT_ATS.has(adapter.id); // a timed-out fill is never submitted
+      // A timed-out fill is never submitted, and neither is a page that isn't on the ATS's own host.
+      const onAtsHost = !!this.isAtsPage(adapter.id, page.url());
+      if (mode === 'auto' && !assisted && !onAtsHost) emit('warn', `This form isn't on ${adapter.id}'s own site, so it won't be submitted automatically.`);
+      const canAuto = mode === 'auto' && !assisted && !fill.timedOut && adapter.autoSubmit && AUTO_SUBMIT_ATS.has(adapter.id) && onAtsHost;
 
       // Optional last-chance hook (e.g. a cancel window): returning false turns this into a review hand-off.
       let proceed = true;

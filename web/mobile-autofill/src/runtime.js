@@ -736,7 +736,7 @@ function armSubmit(ats, seconds) {
 async function doSubmit(ats) {
   const cfg = S.cfg;
   // Re-check every guard at the moment of the click.
-  if (!cfg || cfg.allowSubmit !== true || cfg.mode !== 'auto' || !canAutoSubmit(ats) || S.submitClicked) return false;
+  if (!cfg || cfg.allowSubmit !== true || cfg.mode !== 'auto' || !canAutoSubmitOn(ats, location.href) || S.submitClicked) return false;
   const cap = detectCaptcha();
   if (cap) { post('captcha', `A ${cap.kind} check appeared. Complete it and submit yourself.`, cap); bar({ text: 'Complete the check, then submit', mode: 'idle' }); return false; }
   const btn = findSubmit(ADAPTERS[ats]);
@@ -884,7 +884,7 @@ async function runInner(cfgIn, opts) {
   const summary = { status: res.fieldCount ? 'filled' : 'no-form', filledCount: res.filledCount, unanswered: res.unanswered, answered: res.answered, captcha };
   if (captcha) post('captcha', `A ${captcha.kind} check is on the form. Complete it yourself before submitting.`, captcha);
 
-  const autoOk = cfg.allowSubmit && cfg.mode === 'auto' && canAutoSubmit(ats) && !requiredMissing.length && !captcha && res.filledCount > 0 && !S.submitClicked;
+  const autoOk = cfg.allowSubmit && cfg.mode === 'auto' && canAutoSubmitOn(ats, location.href) && !requiredMissing.length && !captcha && res.filledCount > 0 && !S.submitClicked;
   const label = `Filled ${res.filledCount}${res.unanswered.length ? ` · ${res.unanswered.length} need you` : ''}`;
   if (autoOk) {
     summary.status = 'submit-pending';
@@ -895,10 +895,10 @@ async function runInner(cfgIn, opts) {
   if (!res.fieldCount) {
     post('needs-user', 'No application form found on this page. Find the Apply button, then tap Fill again.');
     bar({ text: 'No form here yet. Tap Fill again on the form', mode: 'idle' });
-  } else if (cfg.mode === 'auto' && canAutoSubmit(ats) && requiredMissing.length) {
+  } else if (cfg.mode === 'auto' && canAutoSubmitOn(ats, location.href) && requiredMissing.length) {
     post('needs-user', `${requiredMissing.length} required question(s) need your answer. Complete them and submit.`, { unanswered: requiredMissing });
     bar({ text: `${label}. Answer, then submit`, mode: 'idle' });
-  } else if (cfg.mode === 'auto' && !canAutoSubmit(ats)) {
+  } else if (cfg.mode === 'auto' && !canAutoSubmitOn(ats, location.href)) {
     post('needs-user', 'This site is fill-only: review the form and submit it yourself.', { unanswered: res.unanswered });
     bar({ text: `${label}. Review and submit`, mode: 'idle' });
   } else {

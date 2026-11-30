@@ -54,7 +54,9 @@ const job = (file, id) => ({ id: `selftest:${id}`, title: 'Fixture', company: 'F
 (async () => {
   const engine = new ApplyEngine({
     userDataDir: OUT,
-    getSettings: () => ({ browserChannel: 'msedge', headless: !process.argv.includes('--headed'), maxParallelBrowsers: 2, humanDelays: false }),
+    // Engine falls back to whichever of Edge/Chrome is installed.
+    getSettings: () => ({ browserChannel: process.env.APPLYPILOT_BROWSER || 'msedge', headless: !process.argv.includes('--headed'), maxParallelBrowsers: 2, humanDelays: false }),
+    isAtsPage: (id, url) => url.startsWith('file:'),
     log: (m) => { if (process.env.DEBUG) console.log(m); },
   });
   const results = [];
@@ -127,7 +129,24 @@ const job = (file, id) => ({ id: `selftest:${id}`, title: 'Fixture', company: 'F
     });
     check('watchdog: slow fill → handed to user, not submitted', r.status !== 'submitted' && !submittedEvent, `${r.status} ${r.message}`);
   }
+  // 9. a page tagged greenhouse that isn't on greenhouse's own host is never auto-submitted
   await engine.close();
+  {
+    const strict = new ApplyEngine({
+      userDataDir: OUT,
+      getSettings: () => ({ browserChannel: process.env.APPLYPILOT_BROWSER || 'msedge', headless: !process.argv.includes('--headed'), maxParallelBrowsers: 1, humanDelays: false }),
+    });
+    let submittedEvent = false;
+    const r = await strict.applyToJob({
+      ...base, job: job(f1, 'auto-offhost'), mode: 'auto',
+      onEvent: (e) => {
+        if (e.type === 'submitted') submittedEvent = true;
+        if (e.type === 'needs-user') setTimeout(() => { for (const pg of strict._context.pages()) if (/fixture\.html/.test(pg.url())) pg.close().catch(() => {}); }, 500);
+      },
+    });
+    check('auto on a page off the ATS host → not submitted', r.status !== 'submitted' && !submittedEvent, `${r.status} ${r.message}`);
+    await strict.close();
+  }
   const failed = results.filter((x) => !x[1]).length;
   console.log(`\n${results.length - failed}/${results.length} passed`);
   process.exit(failed ? 1 : 0);

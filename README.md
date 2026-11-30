@@ -9,14 +9,17 @@
 
 <p align="center"><b>Windows · iOS · Android · Web</b> — every job board, ranked to your resume, applied with the right resume — privately.</p>
 
-ApplyPilot is a Windows desktop app that searches **every job board at once**, ranks each job against **your resume**, and fills in applications for you — running **several role-specific campaigns in parallel**, each with its own resume.
+ApplyPilot is a desktop app (Windows installer; also runs from source on macOS) that searches **every job board at once**, ranks each job against **your resume**, and fills in applications for you — running **several role-specific campaigns in parallel**, each with its own resume.
 
-- **25+ live job sources**: 12 free APIs/feeds (Himalayas, Remote OK, We Work Remotely, Arbeitnow, Jobicy, The Muse, HN Who's Hiring, 4 Day Week, Rise, No Fluff Jobs, jobdata, Working Nomads…), **729 verified company career pages** on Greenhouse, Lever, Ashby, Workable, SmartRecruiters & Recruitee (Razorpay, CRED, Meesho, Swiggy, Groww, Freshworks, Anthropic, OpenAI…), plus optional keyed sources: JSearch (LinkedIn / Indeed / Glassdoor / ZipRecruiter via Google for Jobs), Adzuna (India + 18 countries), Jooble, Reed, USAJOBS, Careerjet, SerpApi, Findwork.
+- **43 live job sources**:
+  - **13 free APIs/feeds:** Himalayas, Remote OK, We Work Remotely, Remotive, Arbeitnow, Jobicy, The Muse, HN Who's Hiring, 4 Day Week, Rise, No Fluff Jobs, jobdata, Working Nomads.
+  - **21 ATS and career-page connectors**, including **729 verified company career pages** on Greenhouse, Lever, Ashby, Workable, SmartRecruiters & Recruitee (Razorpay, CRED, Meesho, Swiggy, Groww, Freshworks, Anthropic, OpenAI…). Also BambooHR, Breezy HR, Darwinbox, Eightfold, Freshteam, JazzHR, Keka Hire, Oracle Recruiting Cloud, Personio, Pinpoint, Rippling, Teamtailor, Workday, Zoho Recruit, and your own career-page list. These extra ATSs are searched and pre-filled, never auto-submitted.
+  - **9 optional sources with your own key:** JSearch via RapidAPI or OpenWeb Ninja (LinkedIn / Indeed / Glassdoor / ZipRecruiter via Google for Jobs), Adzuna (India + 18 countries), Jooble, Reed, USAJOBS, Careerjet, SerpApi Google Jobs, Findwork.
 - **252 job platforms directory** with one-click deep-linked searches (Naukri, LinkedIn, foundit, Instahyre, Cutshort, Wellfound, Internshala, Indeed, Glassdoor, Seek, Bayt, government boards, freelance, and "hidden job" Google ATS tricks).
 - **Parallel campaigns** — one per target role, each with its own resume, filters, schedule, minimum match score and daily cap.
 - **Multiple resumes** — upload by drag & drop (PDF/DOCX/TXT, duplicates detected, robust PDF reading for Canva/Word/LaTeX exports), tag resumes by role; ApplyPilot sends the best one for every job and A/B-tests which resume gets interviews.
 - **Explainable match score** — title, skills, experience, location and freshness, with matched/missing skills and ghost-job/scam flags.
-- **Auto-apply engine** — fills Greenhouse, Lever, Ashby, Workable, SmartRecruiters and Recruitee forms in your own Edge/Chrome (separate profile). LinkedIn, Indeed, Naukri & others use *assisted mode*: we fill, you click submit (their terms forbid bots).
+- **Auto-apply engine** — fills Greenhouse, Lever, Ashby, Workable, SmartRecruiters and Recruitee forms in your own Edge or Chrome, whichever is installed (separate profile). These six are the only sites where it may auto-submit. LinkedIn, Indeed, Naukri & others use *assisted mode*: we fill, you click submit (their terms forbid bots).
 - **Answer bank** — screening questions are answered from your profile, your saved answers, or AI only when the answer is clearly supported. Unknown questions pause and wait for you — nothing is guessed.
 - **AI studio (Claude, bring-your-own key)** — ATS score + missing keywords + truthful bullet rewrites, tailored cover letters, interview-prep packs, recruiter, referral and follow-up messages.
 - **Truthful tailored resume PDF per job** — Claude rewrites your real resume for one job; a verifier removes any skill, employer, school or claim that isn't in your original; the ATS-friendly PDF is what gets uploaded (per job, or automatically per campaign).
@@ -27,7 +30,7 @@ ApplyPilot is a Windows desktop app that searches **every job board at once**, r
 - **Phone & web companion** — a mobile website (PWA) with Google sign-in: search and swipe through matches on your phone, apply there with a quick-fill sheet, or send jobs to your laptop, which fills them when it's on. Data syncs **end-to-end encrypted** (AES-256-GCM, PBKDF2 600k, zero-knowledge — see [docs/CLOUD.md](docs/CLOUD.md)).
 - **Tracker extras** — import from Teal/Huntr/Simplify CSV, follow-up email writer, morning digest notification, work-search log export.
 - **Tracker** — drag-and-drop pipeline (Saved → Applied → Interview → Offer), notes, follow-up reminders, proof screenshots, CSV export.
-- **Private by design** — all data stays on your PC; API keys are encrypted with Windows DPAPI; one click exports or deletes everything.
+- **Private by design** — all data stays on your computer; API keys are encrypted with the OS keychain (DPAPI on Windows, Keychain on macOS); one click exports or deletes everything.
 
 ## Why ApplyPilot
 
@@ -49,13 +52,26 @@ We studied 37 auto-apply products in October 2026 ([docs/COMPETITIVE_ANALYSIS.md
 | | |
 |---|---|
 | ![Onboarding](docs/screenshots/01-onboarding-welcome.png) **Onboarding** — 3-minute setup, 7-day Pro trial | ![Resume upload](docs/screenshots/02-onboarding-resume.png) **Resume upload** — drag & drop, remove any file with × |
-| ![Dashboard](docs/screenshots/04-dashboard.png) **Dashboard** — stats, pipeline, live activity | ![Find jobs](docs/screenshots/12-find-jobs.png) **Find jobs** — 19 sources searched in parallel, ranked by match |
+| ![Dashboard](docs/screenshots/04-dashboard.png) **Dashboard** — stats, pipeline, live activity | ![Find jobs](docs/screenshots/12-find-jobs.png) **Find jobs** — every connected source searched in parallel, ranked by match |
 | ![Job detail](docs/screenshots/13-job-detail.png) **Job detail** — explainable match score, matched / missing skills | ![Campaigns](docs/screenshots/07-campaigns-running.png) **Parallel campaigns** — one per role, each with its own resume |
 | ![Review queue](docs/screenshots/08-review-queue.png) **Review queue** — approve matches in bulk, filter by campaign | ![Needs you](docs/screenshots/09-needs-you.png) **Needs you** — pre-filled forms waiting for your submit |
 | ![Applications](docs/screenshots/11-applications.png) **Applications** — drag-and-drop pipeline with proof | ![Resumes](docs/screenshots/06-resumes.png) **Resumes** — role tags, re-read, per-resume interview rate |
 | ![Profile](docs/screenshots/05-profile.png) **Profile** — 13 sections that answer every form | ![Answer bank](docs/screenshots/10-answer-bank.png) **Answer bank** — answer a screening question once, reuse forever |
 | ![Platforms](docs/screenshots/15-platforms.png) **252 job platforms** — one-click deep-linked searches | ![Plans](docs/screenshots/14-plans.png) **Plans & licensing** — Free, Pro, Sprint, Lifetime |
 | ![AI studio](docs/screenshots/16-ai-studio.png) **AI studio** — ATS score, tailoring, cover letters (your Claude key) | ![Data & privacy](docs/screenshots/17-settings-data.png) **Data & privacy** — export or delete everything |
+| ![Career pages](docs/screenshots/16-career-pages.png) **Career pages** — add any company's job board | ![Phone & web](docs/screenshots/18-phone-and-web.png) **Phone & web** — link your phone, end-to-end encrypted |
+
+### Phone & web
+
+| | | |
+|---|---|---|
+| ![Landing](docs/screenshots/web-01-landing.png) **Sign in** with Google | ![Create vault](docs/screenshots/web-02-create-vault.png) **Create vault** — your passphrase never leaves the device | ![Recovery key](docs/screenshots/web-03-recovery-key.png) **Recovery key** |
+| ![Home](docs/screenshots/web-04-home.png) **Home** | ![Swipe triage](docs/screenshots/web-08-swipe-triage.png) **Swipe triage** — keep or skip matches | ![Job detail](docs/screenshots/web-10-job-detail.png) **Job detail** with match score |
+| ![Quick fill](docs/screenshots/web-11-quick-fill.png) **Quick fill** — copy answers into any form | ![Applications](docs/screenshots/web-12-applications.png) **Applications** | ![Campaigns](docs/screenshots/web-15-campaigns.png) **Campaigns** on the phone |
+| ![Tailored PDF](docs/screenshots/web-19-tailored-pdf.png) **Tailored resume PDF** | ![Tracker](docs/screenshots/web-22-tracker.png) **Tracker** | ![Link desktop](docs/screenshots/web-14-link-desktop.png) **Link your laptop** |
+| ![Greenhouse autofill](docs/screenshots/mobile-autofill-live-greenhouse.png) **Phone autofill** on Greenhouse | ![Lever autofill](docs/screenshots/mobile-autofill-live-lever.png) **Phone autofill** on Lever | ![Ashby autofill](docs/screenshots/mobile-autofill-live-ashby.png) **Phone autofill** on Ashby |
+
+More phone screens are in [docs/screenshots/](docs/screenshots/).
 
 ## Run from source
 
@@ -69,7 +85,7 @@ npm start
 
 `npm start` builds the UI and launches Electron. For hot-reload UI development use `npm run dev`.
 
-The cloud server in [`web/`](web/README.md) requires Node.js 24 or newer.
+Requires Node.js 24 or newer, for both the desktop app and the cloud server in [`web/`](web/README.md). Running from source works on Windows and macOS; auto-apply needs Microsoft Edge or Google Chrome installed.
 
 > npm 11 blocks install scripts by default. If Electron didn't download, run `node node_modules/electron/install.js` once.
 
@@ -81,7 +97,7 @@ npm run dist
 
 This produces `release/ApplyPilot-Setup-<version>.exe` (~115 MB NSIS installer, per-user, desktop + Start-menu shortcuts). Re-installing over an existing install keeps the same path, so taskbar pins keep working. `npm run dist:portable` builds a single portable `.exe`.
 
-Requirements on the user's PC: Windows 10/11 and Microsoft Edge (pre-installed on Windows) or Google Chrome — ApplyPilot drives the browser that's already installed, so the installer stays small.
+Requirements on the user's PC: Windows 10/11 and Microsoft Edge (pre-installed on Windows) or Google Chrome — ApplyPilot drives the browser that's already installed, so the installer stays small. There is no packaged macOS build yet; on a Mac, run from source.
 
 ## Testing
 
@@ -89,7 +105,7 @@ Requirements on the user's PC: Windows 10/11 and Microsoft Edge (pre-installed o
 node scripts/e2e.js
 ```
 
-51 end-to-end checks through the real UI on a throwaway profile. They cover onboarding and uploads, parallel campaigns, parallel applying (never submits), the tracker, settings, licensing, a 3,000-application stress test, and "delete all data". Add `--exe release/win-unpacked/ApplyPilot.exe` to test the packaged build, or `--screenshots` to refresh the images above. See [docs/TESTING.md](docs/TESTING.md) for every layer (engine self-test, dry-runs, connector tests) and the latest results.
+73 end-to-end checks through the real UI on a throwaway profile. They cover onboarding and uploads, parallel campaigns, parallel applying (never submits), the tracker, settings, licensing, a 3,000-application stress test, and "delete all data". Add `--exe release/win-unpacked/ApplyPilot.exe` to test the packaged build, or `--screenshots` to refresh the images above. See [docs/TESTING.md](docs/TESTING.md) for every layer (engine self-test, dry-runs, connector tests) and the latest results.
 
 ## Selling it (licensing)
 
@@ -110,6 +126,7 @@ See [docs/SELLING.md](docs/SELLING.md). In short:
 | `electron/tailoredResume.js` | Truthful per-job resume: verifier + ATS-friendly PDF rendering |
 | `electron/cloudSync.js` | Zero-knowledge phone/web sync (device link, encrypted push/pull, outbox) |
 | `electron/windowFit.js` | Keeps the window above the taskbar on every display/scaling change |
+| `extension/` | Browser extension: autofill in your own browser, desktop bridge, "Apply in browser" for the web app — see [docs/EXTENSION.md](docs/EXTENSION.md) |
 | `electron/csvImport.js`, `electron/liveness.js` | LinkedIn/tracker CSV imports; "is this job still open?" checks |
 | `web/` | Cloud server (Express + SQLite, Google sign-in, encrypted sync API) and the mobile PWA (`web/client`) — see [web/README.md](web/README.md) |
 | `electron/connectors/` | One file per job source + `index.js` aggregator (dedupe across sources) |
@@ -131,7 +148,7 @@ See [docs/SELLING.md](docs/SELLING.md). In short:
 | [docs/SELLING.md](docs/SELLING.md) | Pricing, Dodo Payments setup, license keys, shipping the installer, signing, go-to-market |
 | [docs/MARKET_RESEARCH.md](docs/MARKET_RESEARCH.md) | Competitors, user pain points, feature priorities, monetisation, legal/ToS risk (with sources) |
 | [docs/JOB_PLATFORMS.md](docs/JOB_PLATFORMS.md) | The 252-platform directory, by region and category |
-| [docs/TESTING.md](docs/TESTING.md) | Test layers, the 51 E2E checks, latest results, bugs the suite caught |
+| [docs/TESTING.md](docs/TESTING.md) | Test layers, the E2E checks, latest results, bugs the suite caught |
 | [docs/STATUS.md](docs/STATUS.md) | What was verified end-to-end, known limitations, pre-launch checklist |
 | [docs/PRIVACY.md](docs/PRIVACY.md) · [docs/TERMS.md](docs/TERMS.md) | Privacy policy and terms of use to publish with the app |
 | [CONTRIBUTING.md](CONTRIBUTING.md) · [CHANGELOG.md](CHANGELOG.md) | Dev workflow and release notes |

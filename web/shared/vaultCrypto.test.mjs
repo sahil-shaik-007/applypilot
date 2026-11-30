@@ -80,6 +80,17 @@ test('weak passphrases and weak KDF parameters are refused', async () => {
   globalThis.__AP_TEST__ = true;
 });
 
+test('a vault from the server with a huge KDF cost or malformed salt/IV is refused before any key derivation', async () => {
+  const { vault } = await vc.createVault(PASS, FAST);
+  const bad = (mut) => { const v = structuredClone(vault); mut(v); return v; };
+  await assert.rejects(vc.unlockVault(bad((v) => { v.kdf.iterations = 2 ** 31; }), PASS), /KDF/);
+  await assert.rejects(vc.unlockVault(bad((v) => { v.kdf.iterations = '1000'; }), PASS), /KDF/);
+  await assert.rejects(vc.unlockVault(bad((v) => { v.kdf.salt = 'AAAA'; }), PASS), /format/);
+  await assert.rejects(vc.unlockVault(bad((v) => { v.wrapped.iv = 'AAAAAAAAAAAAAAAAAAAAAA'; }), PASS), /format/);
+  await assert.rejects(vc.unlockVault(bad((v) => { delete v.recovery.salt; }), PASS), /format/);
+  await vc.unlockVault(vault, PASS);
+});
+
 test('default KDF is 600k PBKDF2 iterations', async () => {
   delete globalThis.__AP_TEST__;
   const t0 = Date.now();

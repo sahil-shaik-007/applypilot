@@ -12,33 +12,61 @@ export const ASSISTED_ATS = ['linkedin', 'indeed', 'naukri', 'glassdoor', 'workd
 /** Every ATS the in-page engine has specific handling for. */
 export const KNOWN_ATS = [...AUTO_SUBMIT_ATS, 'teamtailor'];
 
-const ATS_URL_RULES = [
-  ['greenhouse', /greenhouse\.io|[?&]gh_jid=/i],
-  ['lever', /lever\.co\//i],
-  ['ashby', /ashbyhq\.com/i],
-  ['workable', /workable\.com/i],
-  ['smartrecruiters', /smartrecruiters\.com/i],
-  ['recruitee', /recruitee\.com/i],
-  ['teamtailor', /teamtailor\.com/i],
-  ['workday', /myworkdayjobs\.com|workday\.com/i],
-  ['linkedin', /linkedin\.com/i],
-  ['indeed', /indeed\.[a-z.]+\//i],
-  ['naukri', /naukri\.com/i],
-  ['glassdoor', /glassdoor\.[a-z.]+\//i],
+// Matched against the parsed hostname (exact host or a subdomain of it), never a substring of the whole URL,
+// so "https://evil.example/apply?r=lever.co/" is not Lever. A pattern ending in '.' matches any public suffix
+// ("indeed." -> indeed.com, indeed.co.in, in.indeed.com).
+const ATS_HOSTS = [
+  ['greenhouse', ['greenhouse.io']],
+  ['lever', ['lever.co']],
+  ['ashby', ['ashbyhq.com']],
+  ['workable', ['workable.com']],
+  ['smartrecruiters', ['smartrecruiters.com']],
+  ['recruitee', ['recruitee.com']],
+  ['teamtailor', ['teamtailor.com']],
+  ['workday', ['myworkdayjobs.com', 'workday.com']],
+  ['linkedin', ['linkedin.com']],
+  ['indeed', ['indeed.']],
+  ['naukri', ['naukri.com']],
+  ['glassdoor', ['glassdoor.']],
 ];
 
 export function isHttpUrl(u) { return typeof u === 'string' && /^https?:\/\/[^\s]+$/i.test(u); }
 
-/** Same precedence as the desktop pickAdapter: a known job.ats wins, then URL patterns. */
+function hostOfUrl(u) {
+  try { const p = new URL(String(u || '')); return /^https?:$/.test(p.protocol) ? p.hostname.toLowerCase().replace(/\.$/, '') : ''; } catch { return ''; }
+}
+function hostIs(host, pat) {
+  if (!host) return false;
+  if (pat.endsWith('.')) {
+    const labels = host.split('.');
+    const i = labels.lastIndexOf(pat.slice(0, -1));
+    return i >= 0 && labels.length - i >= 2 && labels.length - i <= 3;
+  }
+  return host === pat || host.endsWith(`.${pat}`);
+}
+
+/** The ATS that actually serves a page, from its URL's hostname alone (job data is never consulted). */
+export function atsOfPage(url) {
+  const host = hostOfUrl(url);
+  for (const [id, pats] of ATS_HOSTS) if (pats.some((p) => hostIs(host, p))) return id;
+  return 'generic';
+}
+
+/** Same precedence as the desktop pickAdapter: a known job.ats wins, then the URL's host. Picks the filling adapter only. */
 export function detectAts(job, url) {
   const ats = job && job.ats ? String(job.ats).toLowerCase() : '';
   if (ats && (KNOWN_ATS.includes(ats) || ASSISTED_ATS.includes(ats))) return ats;
   const u = String(url || (job && (job.applyUrl || job.url)) || '');
-  for (const [id, re] of ATS_URL_RULES) if (re.test(u)) return id;
+  const byHost = atsOfPage(u);
+  if (byHost !== 'generic') return byHost;
+  if (/[?&]gh_jid=/i.test(u)) return 'greenhouse';
   return 'generic';
 }
 
 export function canAutoSubmit(ats) { return AUTO_SUBMIT_ATS.includes(ats) && !ASSISTED_ATS.includes(ats); }
+
+/** Auto-submit only when the page really is that allow-listed ATS, decided from the page's own URL. */
+export function canAutoSubmitOn(ats, pageUrl) { return canAutoSubmit(ats) && atsOfPage(pageUrl) === ats; }
 
 // ---------------------------------------------------------------- Greenhouse
 export function parseGreenhouse(url, job) {
@@ -110,10 +138,16 @@ export function resolveApplyUrl(job) {
   try { return r ? r(job || {}, url) : url; } catch { return url; }
 }
 
+// Every customer gets a subdomain here, so the full hostname is the "site": one company's github.io
+// page never makes another company's github.io page trusted.
+const SHARED_HOSTING = ['github.io', 'vercel.app', 'netlify.app', 'herokuapp.com', 'myshopify.com', 'pages.dev', 'web.app', 'firebaseapp.com'];
+
 /** Approximate registrable domain ("boards.greenhouse.io" -> "greenhouse.io", "x.co.uk" -> "x.co.uk"). */
 export function siteOf(hostOrUrl) {
   let h = String(hostOrUrl || '').toLowerCase();
   try { if (/^https?:/.test(h)) h = new URL(h).hostname; } catch { return ''; }
+  h = h.replace(/\.$/, '');
+  if (SHARED_HOSTING.some((s) => h.endsWith(`.${s}`))) return h;
   const parts = h.split('.').filter(Boolean);
   if (parts.length <= 2) return parts.join('.');
   const sld = parts[parts.length - 2];

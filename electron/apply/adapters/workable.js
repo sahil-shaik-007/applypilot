@@ -5,6 +5,7 @@
 const path = require('path');
 const dom = require('../dom');
 const { fillForm } = require('./generic');
+const { hostOnAts } = require('../../connectors/_util');
 const { answerFromProfile } = require('../answers');
 
 // Identity inputs (by input name) and the question each one answers.
@@ -86,7 +87,7 @@ async function attachResume(frame, ctx) {
 module.exports = {
   id: 'workable',
   autoSubmit: true,
-  match(job, url) { return (job && job.ats === 'workable') || /workable\.com/.test(url || ''); },
+  match(job, url) { return (job && job.ats === 'workable') || hostOnAts('workable', url); },
   resolveUrl(job) {
     const url = job.applyUrl || job.url || '';
     let m = /^https?:\/\/apply\.workable\.com\/j\/([A-Z0-9]+)/i.exec(url);

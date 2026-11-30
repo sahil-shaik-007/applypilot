@@ -134,6 +134,8 @@ describe('static PWA serving', () => {
       assert.equal(asset.headers.get('cache-control'), 'public, max-age=31536000, immutable');
       assert.equal((await c.get('/sw.js')).headers.get('cache-control'), 'no-cache');
       assert.equal((await c.get('/api/missing')).status, 404, 'API paths never fall back to index.html');
+      assert.equal((await c.get('/assets/stale-old.js')).status, 404, 'a stale asset is a 404, not index.html');
+      assert.equal((await c.get('/applypilot-extension.zip')).status, 404, 'a missing file is a 404, not index.html');
     } finally { await t.stop(); fs.rmSync(dist, { recursive: true, force: true }); }
   });
 });

@@ -1,7 +1,7 @@
 {
   "name": "applypilot",
   "productName": "ApplyPilot",
-  "version": "1.10.0",
+  "version": "1.10.1",
   "description": "ApplyPilot — search every job board at once and run parallel auto-apply campaigns with the right resume for every role.",
   "author": {
     "name": "ApplyPilot",
@@ -9,6 +9,9 @@
   },
   "license": "UNLICENSED",
   "private": true,
+  "engines": {
+    "node": ">=24"
+  },
   "main": "electron/main.js",
   "scripts": {
     "dev": "concurrently -k \"vite\" \"wait-on tcp:5173 && cross-env VITE_DEV_SERVER_URL=http://localhost:5173 electron .\"",

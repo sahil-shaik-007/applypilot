@@ -4,7 +4,7 @@ const Anthropic = require('@anthropic-ai/sdk');
 const MODELS = [
   { id: 'claude-opus-5-5', label: 'Claude Opus 5.5 (best quality)' },
   { id: 'claude-sonnet-5-5', label: 'Claude Sonnet 5.5 (fast, cheaper)' },
-  { id: 'claude-haiku-4-5', label: 'Claude Haiku 4.5 (cheapest)' },
+  { id: 'claude-haiku-5-5', label: 'Claude Haiku 5.5 (cheapest)' },
 ];
 // Models that support server-side refusal fallbacks ("default" routing).
 const FALLBACK_MODELS = new Set(['claude-opus-5-5', 'claude-sonnet-5-5']);
@@ -77,7 +77,8 @@ async function call({ apiKey, model, system, prompt, maxTokens = 4000, effort = 
     messages: [{ role: 'user', content: prompt }],
   };
   const outputConfig = {};
-  if (model !== 'claude-haiku-4-5') outputConfig.effort = effort;
+  // Haiku 4.5 rejects effort; every current model (Haiku 5.5 included) accepts it.
+  if (!/^claude-haiku-4-/.test(model)) outputConfig.effort = effort;
   if (schema) outputConfig.format = { type: 'json_schema', schema };
   if (Object.keys(outputConfig).length) params.output_config = outputConfig;
 
@@ -277,7 +278,7 @@ async function outreach(o) {
 }
 
 async function testKey({ apiKey, model }) {
-  await call({ apiKey, model: model || 'claude-haiku-4-5', prompt: 'Reply with OK.', maxTokens: 20 });
+  await call({ apiKey, model: model || 'claude-haiku-5-5', prompt: 'Reply with OK.', maxTokens: 20 });
   return true;
 }
 

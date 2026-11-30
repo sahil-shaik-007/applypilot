@@ -5,11 +5,12 @@
 
 const dom = require('../dom');
 const { fillForm } = require('./generic');
+const { hostOnAts } = require('../../connectors/_util');
 
 module.exports = {
   id: 'ashby',
   autoSubmit: true,
-  match(job, url) { return (job && job.ats === 'ashby') || /ashbyhq\.com/.test(url || ''); },
+  match(job, url) { return (job && job.ats === 'ashby') || hostOnAts('ashby', url); },
   resolveUrl(job) {
     const url = job.applyUrl || job.url || '';
     const m = /^(https?:\/\/jobs\.ashbyhq\.com\/[^/?#]+\/[0-9a-f-]{36})/i.exec(url);

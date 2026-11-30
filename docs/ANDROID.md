@@ -13,6 +13,8 @@ The Android app is the React PWA in `web/client`, wrapped with **Capacitor 8**. 
 
 ## 1. Toolchain on Windows (user-level, no admin)
 
+The scripted build (`build-local.ps1`, and therefore `npm run build:android`) is PowerShell and Windows-only. On macOS or Linux, install JDK 21 and the Android SDK yourself and use the step-by-step commands in section 2 (`./gradlew` instead of `.\gradlew.bat`).
+
 Everything goes into `%LOCALAPPDATA%\ApplyPilotBuild\`. Nothing is added to the system or user PATH, and no permanent environment variables are set.
 
 ```
@@ -49,7 +51,7 @@ To use the toolchain in your own shell, run `.\build-local.ps1 -Shell`. It print
 
 ```powershell
 cd web\client
-npm run build:android                                  # = android\build-local.ps1: npm run build -> cap sync android -> assembleDebug
+npm run build:android                                  # Windows only. = android\build-local.ps1: npm run build -> cap sync android -> assembleDebug
 # or step by step:
 npm run build
 npx cap sync android

@@ -46,6 +46,11 @@ const ApWebApply = (() => {
     runs.delete(st.key);
     chrome.storage.session.remove([`apRun:${st.key}`, `apCfg:${st.key}`]).catch(() => {});
   }
+  // Finished runs whose result nobody collected would otherwise sit in storage.session (~10 MB quota) until a worker restart.
+  function pruneClosed() {
+    const now = Date.now();
+    for (const st of [...runs.values()]) if (st.closed && now - (st.closedAt || 0) > KEEP_RESULT_MS) forget(st);
+  }
   // After a worker restart: reload the runs, drop the ones whose tab is gone, drop old finished ones.
   function hydrate() {
     if (!hydrating) {
@@ -156,6 +161,7 @@ const ApWebApply = (() => {
     else { out.status = 'filled-awaiting-user'; out.message = why || 'Closed before a confirmation was seen.'; }
     st.result = out;
     if (!deliver(st)) await save(st); // nobody is listening yet: keep the result until the web app reattaches
+    pruneClosed();
   }
   function deliver(st) {
     if (!st.result || !toPage(st, { type: 'result', result: st.result })) return false;
@@ -212,6 +218,7 @@ const ApWebApply = (() => {
       port.disconnect();
     };
     if (existing) forget(existing);
+    pruneClosed();
     if ([...runs.values()].filter((r) => !r.closed).length >= MAX_CONCURRENT) return fail(`${MAX_CONCURRENT} applications are already open in this browser. Finish or close one first.`);
     const { cfg, error } = sanitize(msg.cfg);
     if (error) return fail(error);
@@ -253,8 +260,9 @@ const ApWebApply = (() => {
 
   function cfgForPage(st, url) {
     const ats = ApAts.detectAts(st.cfg.job, url);
-    // allowSubmit only for autopilot on an allow-listed ATS, and only until the first submit attempt.
-    const allowSubmit = st.cfg.mode === 'auto' && ApAts.canAutoSubmit(ats) && !st.submitArmedOnce && !st.submitted;
+    // allowSubmit only for autopilot on an allow-listed ATS that really serves this tab (its URL, not job.ats),
+    // and only until the first submit attempt.
+    const allowSubmit = st.cfg.mode === 'auto' && ApAts.canAutoSubmitOn(ats, url) && !st.submitArmedOnce && !st.submitted;
     return { ...st.cfg, nonce: st.nonce, ats, allowSubmit, afterSubmit: st.submitArmedOnce, ui: true };
   }
 

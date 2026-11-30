@@ -32,6 +32,7 @@ export function AppProvider({ children }) {
   }, []);
 
   const reload = useCallback(async () => {
+    setError(null);
     try { setState(await api.call('app:bootstrap')); } catch (e) { setError(e.message); }
   }, []);
 
@@ -49,10 +50,12 @@ export function AppProvider({ children }) {
         default: return s;
       }
     });
-    if (channel === 'cloud:pulled') api.call('app:bootstrap').then((b) => setState((s) => ({ ...s, profile: b.profile, profiles: b.profiles, profileLabels: b.profileLabels, qa: b.qa, applications: b.applications, resumes: b.resumes })));
-    if (channel === 'profiles:changed') api.call('app:bootstrap').then((b) => setState((s) => ({ ...s, profile: b.profile, profiles: b.profiles, profileLabels: b.profileLabels })));
-    if (channel === 'resumes:changed') api.call('resumes:list').then((resumes) => setState((s) => ({ ...s, resumes })));
-    if (channel === 'qa:pending') api.call('qa:list').then((qa) => setState((s) => ({ ...s, qa })));
+    // Background refreshes: a failure keeps the current state; the next event or reload refreshes it.
+    const quiet = () => {};
+    if (channel === 'cloud:pulled') api.call('app:bootstrap').then((b) => setState((s) => ({ ...s, profile: b.profile, profiles: b.profiles, profileLabels: b.profileLabels, qa: b.qa, applications: b.applications, resumes: b.resumes }))).catch(quiet);
+    if (channel === 'profiles:changed') api.call('app:bootstrap').then((b) => setState((s) => ({ ...s, profile: b.profile, profiles: b.profiles, profileLabels: b.profileLabels }))).catch(quiet);
+    if (channel === 'resumes:changed') api.call('resumes:list').then((resumes) => setState((s) => ({ ...s, resumes }))).catch(quiet);
+    if (channel === 'qa:pending') api.call('qa:list').then((qa) => setState((s) => ({ ...s, qa }))).catch(quiet);
   }), []);
 
   // In-app replacement for window.confirm: await app.confirm({ title, message, confirmLabel, danger })

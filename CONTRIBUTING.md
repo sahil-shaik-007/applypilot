@@ -12,7 +12,7 @@ npm run dev
 
 `npm run dev` starts Vite (hot reload) and Electron together. If Electron's binary didn't download (npm 11 blocks install scripts by default): `node node_modules/electron/install.js`.
 
-Requirements: Node 20+, Windows 10/11, Microsoft Edge or Google Chrome installed.
+Requirements: Node 24+, Windows 10/11 or macOS, and Microsoft Edge or Google Chrome installed. The Windows installer (`npm run dist`) must be built on Windows; everything else, including the E2E suite, also runs on macOS.
 
 ## Conventions
 
@@ -36,7 +36,7 @@ Requirements: Node 20+, Windows 10/11, Microsoft Edge or Google Chrome installed
 
 - Use `scripts/apply-dryrun.js` (never submits). Do not submit test applications to real employers.
 - Respect job-source rate limits; connectors already cache and throttle.
-- Use an isolated profile: `APPLYPILOT_USER_DATA=C:\tmp\ap-test` so you never touch real user data.
+- Use an isolated profile so you never touch real user data: `APPLYPILOT_USER_DATA=C:\tmp\ap-test` on Windows, `APPLYPILOT_USER_DATA=/tmp/ap-test` on macOS.
 
 ## Release checklist (every change)
 

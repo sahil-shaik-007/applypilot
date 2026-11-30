@@ -69,7 +69,9 @@ async function main() {
   const pdfPath = path.join(tmp, 'Asha-Rao-Resume.pdf');
   fs.writeFileSync(pdfPath, makePdf(['Asha Rao', 'Electronics graduate', 'asha.rao@example.com', 'Skills: C, Python, PCB design, Embedded systems']));
 
-  const browser = await chromium.launch({ channel: 'msedge', headless: true });
+  const channel = process.env.AP_E2E_CHANNEL
+    || (process.platform === 'win32' || fs.existsSync('/Applications/Microsoft Edge.app') || fs.existsSync('/usr/bin/microsoft-edge') ? 'msedge' : 'chrome');
+  const browser = await chromium.launch({ channel, headless: true });
   const context = await browser.newContext({ viewport: { width: 1280, height: 860 }, locale: 'en-US', colorScheme: 'dark' });
   const withExt = process.env.NO_EXT ? false : true;
   const page = await context.newPage();

@@ -6,11 +6,12 @@
 
 const dom = require('../dom');
 const { fillForm } = require('./generic');
+const { hostOnAts } = require('../../connectors/_util');
 
 module.exports = {
   id: 'smartrecruiters',
   autoSubmit: true,
-  match(job, url) { return (job && job.ats === 'smartrecruiters') || /smartrecruiters\.com/.test(url || ''); },
+  match(job, url) { return (job && job.ats === 'smartrecruiters') || hostOnAts('smartrecruiters', url); },
   resolveUrl(job) {
     const url = job.applyUrl || job.url || '';
     const meta = job.atsMeta || {};

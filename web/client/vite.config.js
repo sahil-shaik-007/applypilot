@@ -21,14 +21,22 @@ const backgroundRunner = () => ({
 
 // The browser extension (extension/) is offered for download from Settings → Browser helper. The zip is built by
 // extension/tools/package.js: copied into dist on every build and served on demand by the dev server.
+// A production build fails if the zip can't be built (the server would otherwise answer the download link with HTML).
+// Set AP_SKIP_EXTENSION_ZIP=1 to build without it on purpose.
 const extensionZip = () => {
-  const build = () => { try { return createRequire(import.meta.url)('../../extension/tools/package.js').main(); } catch (e) { console.warn(`[applypilot] extension zip not built: ${e.message}`); return null; } };
+  const pkg = () => createRequire(import.meta.url)('../../extension/tools/package.js');
+  const devBuild = () => { try { return pkg().main({ release: false }); } catch (e) { console.warn(`[applypilot] extension zip not built: ${e.message}`); return null; } };
   return {
     name: 'applypilot-extension-zip',
-    closeBundle() { const z = build(); if (z) fs.copyFileSync(z, path.resolve(here, 'dist/applypilot-extension.zip')); },
+    closeBundle() {
+      if (process.env.AP_SKIP_EXTENSION_ZIP === '1') { console.warn('[applypilot] AP_SKIP_EXTENSION_ZIP=1: dist has no applypilot-extension.zip'); return; }
+      let z;
+      try { z = pkg().main({ release: true }); } catch (e) { throw new Error(`[applypilot] extension zip could not be built: ${e.message}`); }
+      fs.copyFileSync(z, path.resolve(here, 'dist/applypilot-extension.zip'));
+    },
     configureServer(server) {
       server.middlewares.use('/applypilot-extension.zip', (req, res, next) => {
-        const z = build();
+        const z = devBuild();
         if (!z) return next();
         res.setHeader('Content-Type', 'application/zip');
         res.setHeader('Content-Disposition', 'attachment; filename="applypilot-extension.zip"');

@@ -12,6 +12,7 @@ keys
 release
 dist
 build
+!build/icon.png
 src
 scripts
 docs
@@ -22,4 +23,6 @@ docs
 web/server/data
 web/client/dist
 web/client/e2e
+extension/dist
+web/mobile-autofill/dist
 .claude

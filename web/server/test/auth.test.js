@@ -33,6 +33,13 @@ describe('dev login gating', () => {
     assert.throws(() => loadConfig({ NODE_ENV: 'production', APP_ORIGIN: 'http://app.example.com' }), /https/);
   });
 
+  test('native CORS origins: production drops http://localhost by default; APP_NATIVE_ORIGINS overrides', () => {
+    const prod = { NODE_ENV: 'production', APP_ORIGIN: 'https://app.example.com', DATABASE_PATH: tempDbPath() };
+    assert.deepEqual(loadConfig(prod, { log: false }).nativeOrigins, ['capacitor://localhost', 'https://localhost']);
+    assert.deepEqual(loadConfig({ ...prod, APP_NATIVE_ORIGINS: 'capacitor://localhost,http://localhost' }, { log: false }).nativeOrigins, ['capacitor://localhost', 'http://localhost']);
+    assert.ok(loadConfig({ DATABASE_PATH: tempDbPath() }, { log: false }).nativeOrigins.includes('http://localhost'), 'dev keeps the Android http scheme');
+  });
+
   test('/api/auth/dev is 404 when AP_DEV_LOGIN is not set', async () => {
     const t = await startTestServer({ env: { AP_DEV_LOGIN: '' } });
     try {

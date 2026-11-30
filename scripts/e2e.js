@@ -84,7 +84,10 @@ d.add_paragraph('Mechanical Design Engineer with 4 years of experience. Skills: 
 open('photo.png', 'wb').write(b'\\x89PNG\\r\\n\\x1a\\n' + b'0' * 100)
 c = canvas.Canvas('image_only.pdf', pagesize=A4); c.rect(50, 50, 400, 400, fill=1); c.save()
 `;
-  execSync('python -', { input: py, stdio: ['pipe', 'inherit', 'inherit'] });
+  // macOS and many Linux distros ship only `python3`.
+  const python = ['python', 'python3'].find((bin) => { try { execSync(`${bin} --version`, { stdio: 'ignore' }); return true; } catch { return false; } });
+  if (!python) throw new Error('Python 3 is required to build the test resumes (pip3 install reportlab python-docx)');
+  execSync(`${python} -`, { input: py, stdio: ['pipe', 'inherit', 'inherit'] });
   fs.copyFileSync(path.join(FIX, 'positioned_words.pdf'), path.join(FIX, 'positioned_words_copy.pdf'));
 }
 
@@ -99,6 +102,23 @@ async function dropFiles(selector, files) {
     document.querySelector(sel).dispatchEvent(new DragEvent('drop', { dataTransfer: dt, bubbles: true, cancelable: true }));
   }, selector);
   await page.waitForTimeout(2500);
+}
+
+// "Delete everything" relaunches the app outside Playwright's control; that copy would keep the
+// extension bridge ports busy for later suites. Its helper processes carry the test profile as
+// --user-data-dir, so their parent is the leftover app.
+function killRelaunched() {
+  if (process.platform === 'win32') return;
+  try {
+    const out = execSync('ps -A -o pid=,ppid=,command=', { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+    const pids = new Set();
+    for (const line of out.split('\n')) {
+      if (!line.includes(`--user-data-dir=${USER_DATA}`)) continue;
+      const [pid, ppid] = line.trim().split(/\s+/).map(Number);
+      for (const p of [ppid, pid]) if (p > 1 && p !== process.pid) pids.add(p);
+    }
+    for (const p of pids) try { process.kill(p); } catch {}
+  } catch {}
 }
 
 // ---------------------------------------------------------------- launch
@@ -794,6 +814,8 @@ async function settingsAndPlans() {
     try { await call('ai:coverLetter', 'nope'); throw new Error('no error'); } catch (e) { assert(/Anthropic API key/.test(e.message), e.message); }
   });
   await check('offline license activates Lifetime, removal falls back', async () => {
+    // The signing key is git-ignored, so fresh clones can't mint test keys.
+    if (!fs.existsSync(path.join(ROOT, 'keys', 'license-private.pem'))) return 'skipped (keys/license-private.pem not present on this machine)';
     const key = execSync(`node "${path.join(ROOT, 'scripts', 'license-tool.js')}" issue e2e@example.com lifetime`).toString().trim();
     await nav('Settings');
     await page.locator('.side-list button', { hasText: 'Plan & license' }).click(); await page.waitForTimeout(500);
@@ -972,6 +994,7 @@ async function deleteAllData() {
     log('FATAL', e);
   } finally {
     try { await app.close(); } catch {}
+    killRelaunched();
   }
   const failed = results.filter((r) => !r.ok);
   log(`\n${results.length - failed.length}/${results.length} checks passed${failed.length ? ` — ${failed.length} FAILED` : ''}`);

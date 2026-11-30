@@ -17,6 +17,13 @@
 'use strict';
 
 const fs = require('fs');
+
+// Edge when installed, else Playwright's own Chromium (`npx playwright-core install chromium`):
+// branded Chrome 137+ ignores --load-extension. The 'chromium' channel is the full build, not the
+// headless shell, which cannot run extensions. Override with APPLYPILOT_BROWSER.
+const EDGE_PATHS = ['C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe', 'C:\\Program Files\\Microsoft\\Edge\\Application\\msedge.exe', '/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge', '/usr/bin/microsoft-edge'];
+const BROWSER = process.env.APPLYPILOT_BROWSER || (EDGE_PATHS.some((p) => fs.existsSync(p)) ? 'msedge' : 'chromium');
+const BROWSER_OPTS = { channel: BROWSER };
 const os = require('os');
 const path = require('path');
 const http = require('http');
@@ -282,11 +289,11 @@ async function liveUrls() {
     check('unknown route 404', (await raw(port, { path: '/nope', headers: H({ Origin: EXT_A }) })).status === 404);
 
     // ---------------------------------------------------------------- browser
-    console.log('\n[2] Extension in Microsoft Edge');
+    console.log('\n[2] Extension in ' + BROWSER);
     const extDir = path.join(tmp, 'ext');
     copyExtensionForTest(extDir);
     context = await chromium.launchPersistentContext(path.join(tmp, 'profile'), {
-      channel: 'msedge', headless: !HEADED, viewport: { width: 1280, height: 860 },
+      ...BROWSER_OPTS, headless: !HEADED, viewport: { width: 1280, height: 860 },
       args: [`--disable-extensions-except=${extDir}`, `--load-extension=${extDir}`, '--no-first-run', '--no-default-browser-check'],
     });
     let submits = 0;
@@ -315,7 +322,7 @@ async function liveUrls() {
     const stored = await options.evaluate(() => chrome.storage.local.get(['pairing']));
     const pl = bridge.listPairings();
     check('pairs through the options page', !!(stored.pairing && stored.pairing.token && stored.pairing.port === port), `port ${stored.pairing && stored.pairing.port}`);
-    check('desktop records the extension ID + browser', pl.length === 1 && pl[0].extensionId === extId && /Edge/.test(pl[0].browser), pl[0] && pl[0].browser);
+    check('desktop records the extension ID + browser', pl.length === 1 && pl[0].extensionId === extId && (BROWSER === 'msedge' ? /Edge/ : /Chrome/).test(pl[0].browser), pl[0] && pl[0].browser);
     check('desktop notified on pairing', notes.some(([t]) => /connected/i.test(t)));
     check('options shows profile from desktop', /Asha Rao/.test(await options.textContent('#pairedMeta')));
     if (SHOTS) { fs.mkdirSync(SHOT_DIR, { recursive: true }); await options.setViewportSize({ width: 1280, height: 800 }); await options.screenshot({ path: path.join(SHOT_DIR, 'options.png') }); }

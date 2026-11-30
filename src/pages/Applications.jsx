@@ -2,7 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
 import { SquareKanban, Download, ExternalLink, Image, Trash2, GraduationCap, Bell, Send, Eraser, Mail, Upload, FileText, CalendarPlus } from 'lucide-react';
 import { useApp } from '../lib/store';
-import { Button, Drawer, Logo, StatusBadge, Empty, Seg, Markdown, timeAgo, salary, STATUS } from '../components/ui';
+import { Button, Drawer, Logo, StatusBadge, Empty, Seg, Markdown, timeAgo, salary, STATUS, clickable } from '../components/ui';
 import { useDetailsCheck } from '../components/DetailsCheck';
 
 const COLS = [
@@ -24,7 +24,14 @@ function AppDrawer({ a, onClose }) {
   const [busy, setBusy] = useState(false);
   React.useEffect(() => { setNotes(a ? a.notes || '' : ''); setPrep(null); setFollow(null); }, [a && a.id]); // eslint-disable-line
   if (!a) return <Drawer open={false} onClose={onClose} />;
-  const update = (patch, msg) => app.run('applications:update', [a.id, patch], msg);
+  const update = (patch, msg) => app.run('applications:update', [a.id, patch], msg).catch(() => {});
+  const quiet = (p) => p.catch(() => { /* the toast explains */ });
+  // One apply request at a time: both buttons stay disabled until it returns.
+  const applyWith = async (mode, msg) => {
+    if (busy === 'apply') return;
+    setBusy('apply');
+    try { if (await ensureDetails(a.profileId || 'main')) await app.run('applications:approve', [[a.id], mode], msg); } catch { /* the toast explains */ } finally { setBusy(false); }
+  };
   return (
     <>
     <Drawer open onClose={onClose} header={(
@@ -38,11 +45,12 @@ function AppDrawer({ a, onClose }) {
             <select className="select" style={{ width: 180, height: 30, fontSize: 13 }} value={a.status} onChange={(e) => update({ status: e.target.value }, 'Status updated')}>
               {Object.entries(STATUS).map(([k, v]) => <option key={k} value={k}>{v.label}</option>)}
             </select>
-            <Button size="sm" icon={ExternalLink} onClick={() => app.run('shell:open', [a.job.applyUrl || a.job.url])}>Open</Button>
-            {a.screenshotPath && <Button size="sm" icon={Image} onClick={() => app.run('applications:openScreenshot', [a.id])}>Proof</Button>}
+            <Button size="sm" icon={ExternalLink} onClick={() => quiet(app.run('shell:open', [a.job.applyUrl || a.job.url]))}>Open</Button>
+            {a.screenshotPath && <Button size="sm" icon={Image} onClick={() => quiet(app.run('applications:openScreenshot', [a.id]))}>Proof</Button>}
             <Button size="sm" variant="ghost" icon={Trash2} title="Delete from tracker" onClick={async () => {
               if (!(await app.confirm({ title: 'Delete application?', message: `"${a.job.title}" at ${a.job.company} will be removed from your tracker (the employer is not notified).` }))) return;
-              await app.run('applications:delete', [a.id]); app.set((s) => ({ applications: s.applications.filter((x) => x.id !== a.id) })); onClose();
+              try { await app.run('applications:delete', [a.id]); } catch { return; }
+              app.set((s) => ({ applications: s.applications.filter((x) => x.id !== a.id) })); onClose();
             }} />
           </div>
         </div>
@@ -56,8 +64,8 @@ function AppDrawer({ a, onClose }) {
               {!app.resumes.some((r) => r.id === a.resumeId) && <option value="">✨ Best-matching resume</option>}
               {app.resumes.map((r) => <option key={r.id} value={r.id}>{r.name}</option>)}
             </select>
-            <Button size="sm" variant="ghost" onClick={async () => { if (await ensureDetails(a.profileId || 'main')) app.run('applications:approve', [[a.id], 'review'], 'Opening the pre-filled form…'); }}>Fill, I submit</Button>
-            <Button size="sm" variant="primary" icon={Send} disabled={!app.resumes.length} onClick={async () => { if (await ensureDetails(a.profileId || 'main')) app.run('applications:approve', [[a.id], app.plan.autoSubmit ? 'auto' : 'review'], 'Applying…'); }}>{app.plan.autoSubmit ? 'Apply now' : 'Apply'}</Button>
+            <Button size="sm" variant="ghost" disabled={busy === 'apply'} onClick={() => applyWith('review', 'Opening the pre-filled form…')}>Fill, I submit</Button>
+            <Button size="sm" variant="primary" icon={Send} disabled={!app.resumes.length} loading={busy === 'apply'} onClick={() => applyWith(app.plan.autoSubmit ? 'auto' : 'review', 'Applying…')}>{app.plan.autoSubmit ? 'Apply now' : 'Apply'}</Button>
           </div>
         )}
         <div className="grid g3">
@@ -71,7 +79,7 @@ function AppDrawer({ a, onClose }) {
           <label className="field"><span className="field-label">Interview date</span>
             <div className="row" style={{ gap: 6 }}>
               <input type="datetime-local" className="input" value={(a.interviewAt || '').slice(0, 16)} onChange={(e) => update({ interviewAt: e.target.value })} />
-              <Button size="sm" icon={CalendarPlus} title="Add to calendar (.ics)" disabled={!a.interviewAt} onClick={() => app.run('applications:exportIcs', [a.id])} />
+              <Button size="sm" icon={CalendarPlus} title="Add to calendar (.ics)" disabled={!a.interviewAt} onClick={() => quiet(app.run('applications:exportIcs', [a.id]))} />
             </div></label>
         </div>
         <label className="field"><span className="field-label">Notes</span>
@@ -84,7 +92,7 @@ function AppDrawer({ a, onClose }) {
         {a.tailored && (
           <div className="card pad row between">
             <div><div className="section-title" style={{ margin: 0 }}>Tailored resume</div><div className="small muted">{a.tailored.fileName}{a.tailored.removed && a.tailored.removed.length ? ` · ${a.tailored.removed.length} unsupported claim(s) removed` : ''}</div></div>
-            <Button size="sm" icon={ExternalLink} onClick={() => app.run('shell:openPath', [a.tailored.path])}>Open PDF</Button>
+            <Button size="sm" icon={ExternalLink} onClick={() => quiet(app.run('shell:openPath', [a.tailored.path]))}>Open PDF</Button>
           </div>
         )}
         {a.coverLetter && <div className="card pad"><div className="section-title">Cover letter sent</div><div className="small prewrap">{a.coverLetter}</div></div>}
@@ -130,7 +138,7 @@ export default function Applications() {
   const [tableLimit, setTableLimit] = useState(200);
   const clearClosed = async (items) => {
     if (!(await app.confirm({ title: 'Clear closed applications?', message: `${items.length} rejected, failed or skipped application(s) will be removed from your tracker. Jobs you skipped may show up again in future searches.`, confirmLabel: 'Clear' }))) return;
-    await app.run('applications:deleteMany', [items.map((a) => a.id)], 'Cleared');
+    try { await app.run('applications:deleteMany', [items.map((a) => a.id)], 'Cleared'); } catch { return; }
     app.set((s) => ({ applications: s.applications.filter((x) => !items.some((i) => i.id === x.id)) }));
   };
   const list = useMemo(() => app.applications.filter((a) => !q || `${a.job.title} ${a.job.company}`.toLowerCase().includes(q.toLowerCase())), [app.applications, q]);
@@ -142,7 +150,7 @@ export default function Applications() {
     setDragOver(null);
     const id = e.dataTransfer.getData('text/plain');
     const a = app.applications.find((x) => x.id === id);
-    if (a && !col.statuses.includes(a.status)) app.run('applications:update', [id, { status: col.statuses[0] }]);
+    if (a && !col.statuses.includes(a.status)) app.run('applications:update', [id, { status: col.statuses[0] }]).catch(() => {});
   };
 
   return (
@@ -153,8 +161,8 @@ export default function Applications() {
           <input className="input" style={{ width: 220 }} placeholder="Filter…" value={q} onChange={(e) => setQ(e.target.value)} />
           <Seg value={view} onChange={setView} options={[{ value: 'board', label: 'Board' }, { value: 'table', label: 'Table' }]} />
           <Button icon={Upload} title="Import from Teal, Huntr, Simplify or any spreadsheet CSV" onClick={async () => { try { const r = await app.run('applications:import'); if (r) { app.set({ applications: r.applications }); app.toast(`Imported ${r.added} application(s)${r.skipped ? `, ${r.skipped} duplicate(s) skipped` : ''}`, 'success'); } } catch {} }}>Import</Button>
-          <Button icon={Download} onClick={() => app.run('data:exportCsv', [], 'Exported')}>CSV</Button>
-          <Button icon={FileText} title="Dated log of every application (e.g. for unemployment-benefit work-search requirements)" onClick={async () => { const r = await app.run('data:exportWorkLog', [null]); if (r) app.toast(`Work-search log saved (${r.count} applications, last 4 weeks)`, 'success'); }}>Work log</Button>
+          <Button icon={Download} onClick={() => app.run('data:exportCsv', [], 'Exported').catch(() => {})}>CSV</Button>
+          <Button icon={FileText} title="Dated log of every application (e.g. for unemployment-benefit work-search requirements)" onClick={async () => { try { const r = await app.run('data:exportWorkLog', [null]); if (r) app.toast(`Work-search log saved (${r.count} applications, last 4 weeks)`, 'success'); } catch { /* the toast explains */ } }}>Work log</Button>
         </div>
       </div>
       {followUps.length > 0 && (
@@ -174,7 +182,7 @@ export default function Applications() {
                   {col.id === 'rejected' && items.length > 0 && <button className="chip-x" style={{ width: 22, height: 22 }} title="Clear closed applications" onClick={() => clearClosed(items)}><Eraser size={12} /></button>}
                 </div>
                 {items.slice(0, colLimit[col.id] || 60).map((a) => (
-                  <motion.div layout layoutId={a.id} key={a.id} className="kan-card" draggable onDragStart={(e) => e.dataTransfer.setData('text/plain', a.id)} onClick={() => setOpenId(a.id)}>
+                  <motion.div layout layoutId={a.id} key={a.id} className="kan-card" draggable onDragStart={(e) => e.dataTransfer.setData('text/plain', a.id)} {...clickable(() => setOpenId(a.id))} aria-label={`${a.job.title} at ${a.job.company}, ${(STATUS[a.status] || {}).label || a.status}. Open details`}>
                     <div className="row" style={{ gap: 8 }}>
                       <Logo name={a.job.company} src={a.job.companyLogo} size="sm" />
                       <div className="grow" style={{ minWidth: 0 }}>
@@ -199,7 +207,7 @@ export default function Applications() {
             <thead><tr><th>Role</th><th>Status</th><th>Match</th><th>Resume</th><th>Campaign</th><th>Source</th><th>Updated</th></tr></thead>
             <tbody>
               {list.slice(0, tableLimit).map((a) => (
-                <tr key={a.id} style={{ cursor: 'pointer' }} onClick={() => setOpenId(a.id)}>
+                <tr key={a.id} style={{ cursor: 'pointer' }} {...clickable(() => setOpenId(a.id), 'row')}>
                   <td><div style={{ fontWeight: 600 }}>{a.job.title}</div><div className="small muted">{a.job.company}</div></td>
                   <td><StatusBadge status={a.status} /></td>
                   <td>{a.score ?? '—'}</td>

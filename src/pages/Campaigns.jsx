@@ -3,13 +3,13 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Rocket, Play, Pause, Pencil, Trash2, Plus, Loader2, FileText, Clock, Zap, Search as SearchIcon } from 'lucide-react';
 import { useApp } from '../lib/store';
 import { ProfileUsage } from '../components/profileUsage';
-import { Button, Modal, Field, TagInput, Seg, MultiChips, Empty, Progress, PeriodPicker, periodLabel, timeAgo, stagger } from '../components/ui';
+import { Button, Modal, Field, TagInput, Seg, MultiChips, Empty, Progress, PeriodPicker, periodLabel, timeAgo, stagger, clickable } from '../components/ui';
 
 const PHASE = { searching: 'Searching all sources', scoring: 'Scoring matches', applying: 'Applying', sleeping: 'Waiting for next run', idle: 'Idle' };
 const MODES = [
   { value: 'queue', label: 'Review queue', help: 'Finds & ranks matches; you approve each one. Safest.' },
   { value: 'review', label: 'Fill, I submit', help: 'Opens each application pre-filled; you click submit.' },
-  { value: 'auto', label: 'Full autopilot', help: 'Submits Greenhouse/Lever/Ashby/Workable forms automatically when every answer is known. Others are pre-filled for you.' },
+  { value: 'auto', label: 'Full autopilot', help: 'Submits Greenhouse, Lever, Ashby, Workable, SmartRecruiters and Recruitee forms automatically when every answer is known. Others are pre-filled for you.' },
 ];
 const COLORS = ['#6366f1', '#22d3ee', '#f472b6', '#f59e0b', '#10b981', '#a78bfa', '#fb7185'];
 
@@ -24,9 +24,11 @@ export function CampaignEditor({ open, onClose, initial }) {
 
   const save = async (start) => {
     if (!c.roles.length) return app.toast('Add at least one job title', 'error');
+    // A daily limit of 0 (or an emptied field) would silently stop the campaign from ever applying.
+    const dailyLimit = Math.min(200, Math.max(1, Math.round(Number(c.dailyLimit) || 1)));
     setSaving(true);
     try {
-      const saved = await app.run('campaigns:save', [{ ...c, name: c.name || c.roles[0], color: c.color || COLORS[app.campaigns.length % COLORS.length] }]);
+      const saved = await app.run('campaigns:save', [{ ...c, dailyLimit, name: c.name || c.roles[0], color: c.color || COLORS[app.campaigns.length % COLORS.length] }]);
       if (start) await app.run('campaigns:start', [saved.id], 'Campaign started — it runs in parallel with your others');
       onClose();
     } catch {} finally { setSaving(false); }
@@ -90,9 +92,9 @@ export function CampaignEditor({ open, onClose, initial }) {
         </div>
         <div>
           <span className="field-label">Apply mode</span>
-          <div className="grid g3">
+          <div className="grid g3" role="radiogroup" aria-label="Apply mode">
             {MODES.map((m) => (
-              <div key={m.value} className={`card pad clickable ${c.mode === m.value ? 'premium' : ''}`} style={{ padding: 14, borderColor: c.mode === m.value ? 'rgba(129,140,248,.6)' : undefined }} onClick={() => up('mode')(m.value)}>
+              <div key={m.value} className={`card pad clickable ${c.mode === m.value ? 'premium' : ''}`} style={{ padding: 14, borderColor: c.mode === m.value ? 'rgba(129,140,248,.6)' : undefined }} aria-checked={c.mode === m.value} {...clickable(() => up('mode')(m.value), 'radio')}>
                 <div className="row" style={{ fontWeight: 700 }}>{m.value === 'auto' && <Zap size={14} color="var(--amber)" />}{m.label}</div>
                 <div className="small muted" style={{ marginTop: 4 }}>{m.help}</div>
                 {m.value === 'auto' && !app.plan.autoSubmit && <span className="badge amber" style={{ marginTop: 8 }}>Pro — falls back to "Fill, I submit"</span>}
@@ -102,7 +104,7 @@ export function CampaignEditor({ open, onClose, initial }) {
         </div>
         <div className="grid g3">
           <Field label={`Minimum match: ${c.minScore}%`}><input type="range" className="range" min={30} max={95} step={5} value={c.minScore} onChange={(e) => up('minScore')(+e.target.value)} /></Field>
-          <Field label="Max applications / day"><input className="input" type="number" min={1} max={200} value={c.dailyLimit} onChange={(e) => up('dailyLimit')(+e.target.value)} /></Field>
+          <Field label="Max applications / day"><input className="input" type="number" min={1} max={200} value={c.dailyLimit} onChange={(e) => up('dailyLimit')(e.target.value === '' ? '' : Number(e.target.value))} /></Field>
           <Field label="Search again every">
             <select className="select" value={c.intervalMinutes} onChange={(e) => up('intervalMinutes')(+e.target.value)}>
               {[30, 60, 120, 240, 480, 1440].map((m) => <option key={m} value={m}>{m < 60 ? `${m} minutes` : m === 1440 ? 'day' : `${m / 60} hour${m > 60 ? 's' : ''}`}</option>)}
@@ -130,13 +132,17 @@ function CampaignCard({ c, index, onEdit, onDetails }) {
   const resume = app.resumes.find((r) => r.id === c.resumeId);
   const profileLabel = (app.profiles || []).length > 1 ? ((app.profiles.find((p) => p.id === (c.profileId || 'main')) || {}).label || 'Main profile') : '';
   const apps = app.applications.filter((a) => a.campaignId === c.id);
-  const today = new Date().toISOString().slice(0, 10);
-  const todayCount = apps.filter((a) => a.attemptedAt && a.attemptedAt.startsWith(today)).length;
+  // "Today" is the user's local day, the same boundary the daily cap uses.
+  const today = new Date().toDateString();
+  const todayCount = apps.filter((a) => a.attemptedAt && new Date(a.attemptedAt).toDateString() === today).length;
   const toggle = async () => {
     setBusy(true);
     try { await app.run(running ? 'campaigns:stop' : 'campaigns:start', [c.id], running ? 'Campaign paused' : 'Campaign started'); } catch {} finally { setBusy(false); }
   };
-  const del = async () => { if (await app.confirm({ title: 'Delete campaign?', message: `"${c.name}" will stop and be removed. Its applications stay in your tracker.` })) { const list = await app.run('campaigns:delete', [c.id]); app.set({ campaigns: list }); } };
+  const del = async () => {
+    if (!(await app.confirm({ title: 'Delete campaign?', message: `"${c.name}" will stop and be removed. Its applications stay in your tracker.` }))) return;
+    try { app.set({ campaigns: await app.run('campaigns:delete', [c.id]) }); } catch { /* the toast explains */ }
+  };
   return (
     <motion.div {...stagger(index)} layout className={`card ${running ? 'premium premium-shimmer' : ''}`} style={{ overflow: 'hidden' }}>
       <div style={{ height: 3, background: c.color || 'var(--accent)' }} />
@@ -156,8 +162,8 @@ function CampaignCard({ c, index, onEdit, onDetails }) {
           </div>
           <div className="row" style={{ gap: 4 }}>
             <Button size="sm" variant={running ? 'outline' : 'primary'} icon={running ? Pause : Play} loading={busy} onClick={toggle}>{running ? 'Pause' : 'Start'}</Button>
-            <Button size="sm" variant="ghost" icon={Pencil} onClick={() => onEdit(c)} />
-            <Button size="sm" variant="ghost" icon={Trash2} onClick={del} />
+            <Button size="sm" variant="ghost" icon={Pencil} title={`Edit ${c.name}`} onClick={() => onEdit(c)} />
+            <Button size="sm" variant="ghost" icon={Trash2} title={`Delete ${c.name}`} onClick={del} />
           </div>
         </div>
 
@@ -176,10 +182,10 @@ function CampaignCard({ c, index, onEdit, onDetails }) {
         </div>
       </div>
       <div style={{ borderTop: '1px solid var(--border)', padding: '12px 18px', display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 8, position: 'relative', zIndex: 2 }}>
-        <div className="metric" role="button" tabIndex={0} style={{ cursor: 'pointer' }} title="See where these jobs came from" onClick={() => setDetails('sources')}><div className="k">Found</div><div className="v">{c.stats?.found || 0}</div></div>
-        <div className="metric" role="button" tabIndex={0} style={{ cursor: 'pointer' }} title="See the applications and their sources" onClick={() => setDetails('applied')}><div className="k">Applied</div><div className="v" style={{ color: 'var(--green)' }}>{c.stats?.applied || 0}</div></div>
+        <div className="metric" style={{ cursor: 'pointer' }} title="See where these jobs came from" {...clickable(() => setDetails('sources'))}><div className="k">Found</div><div className="v">{c.stats?.found || 0}</div></div>
+        <div className="metric" style={{ cursor: 'pointer' }} title="See the applications and their sources" {...clickable(() => setDetails('applied'))}><div className="k">Applied</div><div className="v" style={{ color: 'var(--green)' }}>{c.stats?.applied || 0}</div></div>
         <div className="metric"><div className="k">Today</div><div className="v">{todayCount}<span className="dim tiny">/{c.dailyLimit}</span></div></div>
-        <div className="metric" role="button" tabIndex={0} style={{ cursor: 'pointer' }} title="See queued jobs" onClick={() => setDetails('queued')}><div className="k">Queued</div><div className="v">{apps.filter((a) => a.status === 'queued').length}</div></div>
+        <div className="metric" style={{ cursor: 'pointer' }} title="See queued jobs" {...clickable(() => setDetails('queued'))}><div className="k">Queued</div><div className="v">{apps.filter((a) => a.status === 'queued').length}</div></div>
       </div>
       <div className="row between tiny dim" style={{ padding: '0 18px 12px', position: 'relative', zIndex: 2 }}>
         <span><FileText size={11} style={{ verticalAlign: -1 }} /> {resume ? resume.name : 'Auto resume'} · {MODES.find((m) => m.value === c.mode)?.label} · ≥{c.minScore}%{(c.countries || []).length ? ` · ${c.countries.join(', ')}` : ''}{(c.postedWithinHours || c.postedWithinDays) ? ` · posted ${periodLabel(c.postedWithinHours ?? c.postedWithinDays * 24).toLowerCase()}` : ''}{c.stats?.currentEmployerSkipped ? ` · ${c.stats.currentEmployerSkipped} skipped (current employer)` : ''}</span>
@@ -247,7 +253,7 @@ function CampaignDetails({ c, tab, onClose }) {
                 {rows.map((a) => (
                   <tr key={a.id}>
                     <td>{a.job.company}</td>
-                    <td>{a.job.applyUrl || a.job.url ? <a href="#" onClick={(e) => { e.preventDefault(); app.run('shell:open', [a.job.applyUrl || a.job.url]); }}>{a.job.title}</a> : a.job.title}</td>
+                    <td>{a.job.applyUrl || a.job.url ? <a href="#" onClick={(e) => { e.preventDefault(); app.run('shell:open', [a.job.applyUrl || a.job.url]).catch(() => {}); }}>{a.job.title}</a> : a.job.title}</td>
                     <td><span className="badge">{nameOf(a.job.source || 'unknown')}</span></td>
                     <td className="small">{a.status}</td>
                     <td className="small dim">{new Date(a.attemptedAt || a.createdAt).toLocaleDateString()}</td>

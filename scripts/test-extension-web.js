@@ -13,6 +13,13 @@
 'use strict';
 
 const fs = require('fs');
+
+// Edge when installed, else Playwright's own Chromium (`npx playwright-core install chromium`):
+// branded Chrome 137+ ignores --load-extension. The 'chromium' channel is the full build, not the
+// headless shell, which cannot run extensions. Override with APPLYPILOT_BROWSER.
+const EDGE_PATHS = ['C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe', 'C:\\Program Files\\Microsoft\\Edge\\Application\\msedge.exe', '/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge', '/usr/bin/microsoft-edge'];
+const BROWSER = process.env.APPLYPILOT_BROWSER || (EDGE_PATHS.some((p) => fs.existsSync(p)) ? 'msedge' : 'chromium');
+const BROWSER_OPTS = { channel: BROWSER };
 const os = require('os');
 const path = require('path');
 const http = require('http');
@@ -135,11 +142,11 @@ const RESUME_NAME = 'Asha_Rao_Resume.pdf';
   const SITE = atsSandbox.ApAts.siteOf('127.0.0.1');
   let context;
   try {
-    console.log(`\nFixtures on 127.0.0.1:${P} (web app on localhost:${P}, custom web app address on localhost:${P2})\n\n[1] Extension in Microsoft Edge`);
+    console.log(`\nFixtures on 127.0.0.1:${P} (web app on localhost:${P}, custom web app address on localhost:${P2})\n\n[1] Extension in ${BROWSER}`);
     const extDir = path.join(tmp, 'ext');
     const manifest = copyExtensionForTest(extDir, [P]);
     context = await chromium.launchPersistentContext(path.join(tmp, 'profile'), {
-      channel: 'msedge', headless: !HEADED, viewport: { width: 1100, height: 800 },
+      ...BROWSER_OPTS, headless: !HEADED, viewport: { width: 1100, height: 800 },
       args: [`--disable-extensions-except=${extDir}`, `--load-extension=${extDir}`, '--no-first-run', '--no-default-browser-check', '--host-resolver-rules=MAP localhost 127.0.0.1'],
     });
     let sw = context.serviceWorkers()[0];

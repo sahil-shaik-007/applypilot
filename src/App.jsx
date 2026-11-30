@@ -1,11 +1,11 @@
 import React from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
-  LayoutDashboard, Search, Rocket, Inbox, SquareKanban, FileText, UserRound, MessageSquareText, Globe, Wand2, Settings as SettingsIcon, Star, Crown, Loader2,
+  LayoutDashboard, Search, Rocket, Inbox, SquareKanban, FileText, UserRound, MessageSquareText, Globe, Wand2, Settings as SettingsIcon, Star, Crown, Loader2, RotateCw,
 } from 'lucide-react';
 import { useApp } from './lib/store';
 import markUrl from './assets/mark.svg';
-import { Toasts, ConfirmDialog } from './components/ui';
+import { Toasts, ConfirmDialog, Button } from './components/ui';
 import Dashboard from './pages/Dashboard';
 import Jobs from './pages/Jobs';
 import Campaigns from './pages/Campaigns';
@@ -38,7 +38,15 @@ const NAV = [
 
 export default function App() {
   const app = useApp();
-  if (app.error) return <div className="page"><h1>Something went wrong</h1><p className="muted">{app.error}</p></div>;
+  if (app.error) {
+    return (
+      <div className="page">
+        <h1>Something went wrong</h1>
+        <p className="muted">{app.error}</p>
+        <Button variant="primary" icon={RotateCw} onClick={app.reload}>Try again</Button>
+      </div>
+    );
+  }
   if (!app.ready) return <div style={{ display: 'grid', placeItems: 'center', height: '100vh' }}><Loader2 className="spin" /></div>;
   if (!app.settings.onboarded) return <><div className="titlebar" /><Onboarding /><Toasts toasts={app.toasts} /><ConfirmDialog state={app.confirmState} onClose={app.closeConfirm} /></>;
 

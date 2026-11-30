@@ -8,13 +8,14 @@ you keep in ApplyPilot. It is the quickest way to apply from your laptop browser
 - Reads the form on the page and shows a check: what it will fill, what the page already holds, and what is
   missing.
 - You type any missing answers in the popup; they are saved to the answer bank for that profile.
-- It fills only after you confirm. It never presses submit, and it attaches the resume only when you tick it.
+- In this popup flow it fills only after you confirm, never presses submit, and attaches the resume only when you
+  tick it. (The web app's "Apply in browser" can submit in Autopilot mode on supported sites; see below.)
 - It uses the profile of the tracked application for that job (so a job queued for your brother is filled with
   his details), or your main profile for a job that isn't tracked.
 
 ## Install and pair
 
-The Windows app ships the extension. Open **Settings → Browser extension**.
+The desktop app ships the extension. Open **Settings → Browser extension**.
 
 1. Open `chrome://extensions` (or `edge://extensions`) and turn on **Developer mode**.
 2. Click **Load unpacked** and choose the extension folder (the **Open extension folder** button opens it).

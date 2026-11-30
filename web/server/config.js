@@ -69,6 +69,8 @@ export const DEFAULT_RATE_LIMITS = {
 
 /** Capacitor WebView origins (iOS, Android https scheme, Android http scheme in dev). */
 export const DEFAULT_NATIVE_ORIGINS = ['capacitor://localhost', 'https://localhost', 'http://localhost'];
+/** Production default: the shipped apps use capacitor:// (iOS) and https:// (Android, androidScheme "https"). */
+export const DEFAULT_NATIVE_ORIGINS_PRODUCTION = ['capacitor://localhost', 'https://localhost'];
 
 /** Hosts a Web Push endpoint may point at (the server POSTs to it, so this is an SSRF guard). */
 export const DEFAULT_PUSH_HOSTS = [
@@ -157,7 +159,9 @@ export function loadConfig(env = process.env, overrides = {}) {
   const googleClientIds = [...new Set([env.GOOGLE_CLIENT_ID || '', ...list(env.GOOGLE_CLIENT_IDS)].filter(Boolean))];
   for (const id of googleClientIds) if (!CLIENT_ID_RE.test(id)) throw new Error('GOOGLE_CLIENT_ID(S): invalid client id');
   if (googleClientIds.length > 10) throw new Error('GOOGLE_CLIENT_IDS: at most 10 client ids');
-  const nativeOrigins = parseOrigins(env.APP_NATIVE_ORIGINS !== undefined ? list(env.APP_NATIVE_ORIGINS) : DEFAULT_NATIVE_ORIGINS);
+  const nativeOrigins = parseOrigins(env.APP_NATIVE_ORIGINS !== undefined
+    ? list(env.APP_NATIVE_ORIGINS)
+    : (production ? DEFAULT_NATIVE_ORIGINS_PRODUCTION : DEFAULT_NATIVE_ORIGINS));
   if (nativeOrigins.includes(appOrigin)) throw new Error('APP_NATIVE_ORIGINS must not contain APP_ORIGIN');
   const config = {
     production,

@@ -2,6 +2,39 @@
 
 All notable changes to ApplyPilot. Format based on [Keep a Changelog](https://keepachangelog.com/).
 
+## [1.10.1] — 2026-11-30
+
+A safety and reliability release from a full audit of the desktop app, UI, extension, cloud server and docs. It also runs from source on macOS.
+
+### Fixed — safety (the auto-submit and apply rules)
+- **Auto-submit is decided by the page that is actually open.** An ATS name anywhere in a URL (for example `https://x.com/apply?r=lever.co/`), or a stored `job.ats` tag on a job whose page is really a company careers site, could unlock auto-submit on a site outside the six allow-listed ATSs. ATS detection now matches the parsed hostname, and auto-submit requires the live page to be on that ATS's own domain, in the desktop engine, the extension, the phone/in-page engine and the local bridge. Otherwise the form is filled and handed to you.
+- **The 2-applications-per-company limit held only across runs.** One campaign run could queue five roles at the same company. The cap and the duplicate guard now apply within a run and again when you approve from the Review queue; manual approvals also respect your daily limit and the campaign's.
+- **The same job could be applied to twice** by double-clicking Retry or Apply. Buttons show a busy state, and an application already in progress or applied is never re-run.
+- **Your own Submit click could be blocked after the extension filled a form** when the form's tab was in the background (its release timer was throttled). Your trusted click or submit now always goes through once filling is done.
+- **Bulk "Apply to selected" defaulted to Autopilot on trial/paid plans**; it now defaults to review ("Fill, I submit") unless you chose auto.
+- **Clearing a salary or notice-period field saved `0`, which was then sent to employers.** Empty stays empty.
+- Links from job feeds open only if they are `http`, `https` or `mailto`; non-web job URLs are dropped. Files open only from the app's own data folder. The renderer can change only the settings the UI uses.
+- The extension no longer trusts local development addresses in release builds, ignores synthetic page `submit` events for the answer bank, and treats each `*.github.io` / `*.vercel.app`-style site separately.
+
+### Fixed — reliability
+- **macOS:** auto-apply uses Chrome when Edge isn't installed (and vice versa); closing the window no longer leaves the app unreachable from the Dock; start-at-login hidden works.
+- One campaign over the plan limit no longer stops the others from resuming. Applications interrupted by a crash return to "failed" so they can be retried.
+- Online licences are re-validated daily instead of only at launch. The daily AI allowance survives restarts. API keys are never stored unencrypted when no OS keychain is available.
+- The "Today" counters use your local day instead of UTC. Background lookups no longer show error toasts. The start-up error screen has "Try again".
+- **Web app:** editing an imported contact in the referral finder opened with an empty name, so Save never enabled.
+- **Cloud:** the Docker image could not build (missing profile schema), and the extension download returned an HTML page; missing files now return 404. Vault documents with absurd KDF parameters are refused. Production CORS no longer allows `http://localhost`. Each `npm install` no longer adds a duplicate line to the Android `build.gradle`.
+- The Claude test model is Haiku 5.5.
+
+### Accessibility
+- Apply-mode cards, campaign metrics, tracker cards and rows, and research chips work with the keyboard; icon-only buttons and checkboxes have labels.
+
+### Docs
+- Correct source counts (43 sources: 13 free, 21 ATS/career-page, 9 with your key), Node.js 24+, macOS from source, OS keychain wording, refreshed screenshots and a Phone & web gallery.
+
+### Tests
+- New `scripts/core.test.js` (12): per-run company cap, double-send guard, cap re-check on approve, recovery, URL and path safety. Feature units 30/30, engine self-test 9/9 (adds a spoofed-host check), mobile autofill 22/22 (host spoofing, shared hosting).
+- The browser suites pick Edge, else Playwright's Chromium (`npx playwright-core install chromium`), so they run on Chrome-only Macs. The licence E2E check is skipped when the git-ignored signing key isn't present.
+
 ## [1.10.0] — 2026-10-21
 
 The web app can now apply from a desktop browser. Found by using the web app end to end in Edge with a real resume (fresher, ECE graduate) on real job boards.

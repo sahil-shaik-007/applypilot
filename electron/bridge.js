@@ -27,6 +27,7 @@
 const http = require('http');
 const crypto = require('crypto');
 const fs = require('fs');
+const { detectAts } = require('./connectors/_util');
 
 const PORTS = Array.from({ length: 11 }, (_, i) => 47823 + i); // 47823-47833
 const CODE_TTL_MS = 10 * 60 * 1000;
@@ -56,21 +57,6 @@ function canonicalUrl(u) {
     for (const k of [...url.searchParams.keys()]) if (/^(utm_|ref|refid|trk|trackingid|src|source|from|position|pagenum|origin|lipi|eBP|tk|vjs|sid)$/i.test(k) || /^utm_/i.test(k)) url.searchParams.delete(k);
     return url.toString();
   } catch { return ''; }
-}
-
-function detectAts(url) {
-  const u = String(url || '');
-  if (/greenhouse\.io/.test(u)) return 'greenhouse';
-  if (/lever\.co/.test(u)) return 'lever';
-  if (/ashbyhq\.com/.test(u)) return 'ashby';
-  if (/workable\.com/.test(u)) return 'workable';
-  if (/smartrecruiters\.com/.test(u)) return 'smartrecruiters';
-  if (/recruitee\.com/.test(u)) return 'recruitee';
-  if (/myworkdayjobs\.com/.test(u)) return 'workday';
-  if (/linkedin\.com/.test(u)) return 'linkedin';
-  if (/indeed\./.test(u)) return 'indeed';
-  if (/naukri\.com/.test(u)) return 'naukri';
-  return null;
 }
 
 const SOURCES = new Set(['linkedin', 'indeed', 'naukri', 'glassdoor', 'wellfound', 'foundit', 'instahyre', 'greenhouse', 'lever', 'ashby', 'workable', 'smartrecruiters', 'recruitee', 'workday', 'web']);

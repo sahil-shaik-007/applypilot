@@ -28,7 +28,7 @@ describe('cloud watchlist', () => {
     pushes = [];
     sleeps = [];
     t = await startTestServer({
-      overrides: { limits: { searchCacheTtlMs: 1 }, rateLimits: { auth: [1000, 60000] } },
+      overrides: { limits: { searchCacheTtlMs: 0 }, rateLimits: { auth: [1000, 60000] } },
       deps: {
         aggregator: controllableAggregator(state),
         push: { publicKey: 'x', channels: {}, notifyUser: async (uid, n) => { pushes.push({ uid, n }); } },
@@ -187,7 +187,7 @@ describe('cloud watchlist', () => {
 
   test('hourly cap stops the queue; remaining queries stay due', async () => {
     const t2 = await startTestServer({
-      overrides: { limits: { searchCacheTtlMs: 1, watchMaxRunsPerHour: 2 } },
+      overrides: { limits: { searchCacheTtlMs: 0, watchMaxRunsPerHour: 2 } },
       deps: { aggregator: controllableAggregator({ jobs: [], calls: [] }), push: null, watchDeps: { sleep: async () => {} } },
     });
     try {

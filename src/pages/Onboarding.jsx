@@ -19,12 +19,29 @@ export default function Onboarding() {
   const go = (n) => { setDir(n > step ? 1 : -1); setStep(n); };
 
   const saveProfile = async () => { const saved = await app.run('profile:save', [v]); app.set({ profile: saved }); };
+  const blank = (x) => !String(x ?? '').trim();
+  // The fields marked required on each step; employers' forms ask for all of them.
+  const missingOn = (s) => {
+    if (s === 2) {
+      const need = [['firstName', 'first name'], ['lastName', 'last name'], ['email', 'email'], ['phone', 'phone'], ['city', 'city'], ['country', 'country']];
+      const miss = need.filter(([k]) => blank(v[k])).map(([, l]) => l);
+      if (miss.length) return `Please add your ${miss.join(', ')} — application forms ask for ${miss.length > 1 ? 'them' : 'it'}`;
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(v.email).trim())) return 'That email address doesn\'t look right';
+    }
+    if (s === 3) {
+      if (!(v.desiredTitles || []).length) return 'Add at least one job title you want';
+      if (blank(v.totalYearsExperience)) return 'Add your years of experience';
+    }
+    return '';
+  };
   const next = async () => {
-    if (step === 2 && (!v.firstName || !v.email)) return app.toast('Name and email are needed for applications', 'error');
-    if (step === 3 && !(v.desiredTitles || []).length) return app.toast('Add at least one job title you want', 'error');
-    if (step >= 2) await saveProfile();
+    const problem = missingOn(step);
+    if (problem) return app.toast(problem, 'error');
+    try { if (step >= 2) await saveProfile(); } catch { return; /* the toast explains */ }
     go(step + 1);
   };
+  // Number inputs: an emptied field stays empty (unknown), never 0 — 0 would be sent to employers as a real answer.
+  const num = (k) => (e) => up(k)(e.target.value === '' ? '' : Number(e.target.value));
   const finish = async () => {
     setBusy(true);
     try {
@@ -94,7 +111,7 @@ export default function Onboarding() {
                 <div className="grid g2" style={{ gap: 16 }}>
                   <Field label="First name" required><input className="input" value={v.firstName || ''} onChange={(e) => up('firstName')(e.target.value)} /></Field>
                   <Field label="Last name" required><input className="input" value={v.lastName || ''} onChange={(e) => up('lastName')(e.target.value)} /></Field>
-                  <Field label="Email" required><input className="input" value={v.email || ''} onChange={(e) => up('email')(e.target.value)} /></Field>
+                  <Field label="Email" required><input className="input" type="email" value={v.email || ''} onChange={(e) => up('email')(e.target.value)} /></Field>
                   <Field label="Phone" required>
                     <div className="row" style={{ gap: 6 }}><input className="input" style={{ width: 80 }} value={v.phoneCountryCode || ''} placeholder="+91" onChange={(e) => up('phoneCountryCode')(e.target.value)} /><input className="input" value={v.phone || ''} onChange={(e) => up('phone')(e.target.value)} /></div>
                   </Field>
@@ -113,8 +130,8 @@ export default function Onboarding() {
                 <div className="col" style={{ gap: 16, marginTop: 18 }}>
                   <Field label="Job titles you want" required help="Each becomes a parallel search. Add variations."><TagInput value={v.desiredTitles || []} onChange={up('desiredTitles')} placeholder="Software Engineer, Backend Developer…" /></Field>
                   <div className="grid g2">
-                    <Field label="Years of experience" required><input className="input" type="number" value={v.totalYearsExperience ?? ''} onChange={(e) => up('totalYearsExperience')(e.target.value === '' ? '' : +e.target.value)} /></Field>
-                    <Field label="Notice period (days)"><input className="input" type="number" value={v.noticePeriodDays ?? ''} onChange={(e) => up('noticePeriodDays')(+e.target.value)} /></Field>
+                    <Field label="Years of experience" required><input className="input" type="number" min={0} value={v.totalYearsExperience ?? ''} onChange={num('totalYearsExperience')} /></Field>
+                    <Field label="Notice period (days)"><input className="input" type="number" min={0} value={v.noticePeriodDays ?? ''} onChange={num('noticePeriodDays')} /></Field>
                   </div>
                   <Field label="Key skills"><TagInput value={v.skills || []} onChange={up('skills')} /></Field>
                   <div className="grid g2">
@@ -124,8 +141,8 @@ export default function Onboarding() {
                   <Field label="Preferred locations"><TagInput value={v.preferredLocations || []} onChange={up('preferredLocations')} placeholder="Bengaluru, Hyderabad, Remote…" /></Field>
                   <div className="grid g3">
                     <Field label="Currency"><select className="select" value={v.salaryCurrency || ''} onChange={(e) => up('salaryCurrency')(e.target.value)}><option value="">—</option>{['INR', 'USD', 'EUR', 'GBP', 'CAD', 'AUD', 'SGD', 'AED'].map((c) => <option key={c}>{c}</option>)}</select></Field>
-                    <Field label="Expected salary (min)"><input className="input" type="number" value={v.expectedSalaryMin ?? ''} onChange={(e) => up('expectedSalaryMin')(+e.target.value)} /></Field>
-                    <Field label="Current salary"><input className="input" type="number" value={v.currentSalary ?? ''} onChange={(e) => up('currentSalary')(+e.target.value)} /></Field>
+                    <Field label="Expected salary (min)"><input className="input" type="number" min={0} value={v.expectedSalaryMin ?? ''} onChange={num('expectedSalaryMin')} /></Field>
+                    <Field label="Current salary"><input className="input" type="number" min={0} value={v.currentSalary ?? ''} onChange={num('currentSalary')} /></Field>
                   </div>
                 </div>
               </div>

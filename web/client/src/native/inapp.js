@@ -19,7 +19,7 @@
 import { InAppBrowser, ToolBarType } from '@capgo/inappbrowser';
 import { eligibility } from '@shared/eligibility.js';
 import { isNative } from './secure.js';
-import { detectAts, resolveApplyUrl, canAutoSubmit, siteOf, ATS_SITES, isHttpUrl } from './ats.js';
+import { detectAts, resolveApplyUrl, canAutoSubmitOn, siteOf, ATS_SITES, isHttpUrl } from './ats.js';
 
 let active = null;
 const MAX_RUNS = 12;
@@ -118,8 +118,9 @@ export async function applyInApp(opts = {}) {
 
     const cfgForPage = (url) => {
       const ats = detectAts(job, url);
-      // allowSubmit only for autopilot on an allow-listed ATS, and only until the first submit attempt.
-      const allowSubmit = mode === 'auto' && canAutoSubmit(ats) && !st.submitArmedOnce && !st.submitted;
+      // allowSubmit only for autopilot on an allow-listed ATS that really serves this page (its URL, not job.ats),
+      // and only until the first submit attempt.
+      const allowSubmit = mode === 'auto' && canAutoSubmitOn(ats, url) && !st.submitArmedOnce && !st.submitted;
       return { ...baseCfg, ats, allowSubmit, afterSubmit: st.submitArmedOnce };
     };
 

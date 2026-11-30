@@ -4,7 +4,7 @@
 //   node web/mobile-autofill/test.mjs --no-live    skip the live pages
 //   node web/mobile-autofill/test.mjs --headed     watch it
 //
-// Browser: Microsoft Edge via playwright-core (channel 'msedge'), emulating a 390x844 touch phone.
+// Browser: Microsoft Edge via playwright-core (Chrome where Edge isn't installed; AP_E2E_CHANNEL overrides), emulating a 390x844 touch phone.
 // Fixtures (web/mobile-autofill/fixtures/*.html) are served from fake https://*.applypilot.test hosts by
 // request interception, so the engine sees realistic URLs and nothing touches the network.
 // Live pages run with the desktop dry-run guards: every form submit is cancelled in the page and every
@@ -87,6 +87,25 @@ await check('ats: detection and form URLs match the desktop adapters', () => {
   assert(!ats.canAutoSubmit('generic') && !ats.canAutoSubmit('teamtailor') && ats.canAutoSubmit('lever'), 'allow-list');
   eq(ats.siteOf('https://job-boards.eu.greenhouse.io/x'), 'greenhouse.io', 'siteOf'); eq(ats.siteOf('careers.acme.co.uk'), 'acme.co.uk', 'siteOf co.uk');
 });
+await check('ats: auto-submit is decided from the page host, never from job data or URL substrings', () => {
+  eq(ats.atsOfPage('https://x.example/apply?r=lever.co/'), 'generic', 'lever.co in a query string');
+  eq(ats.atsOfPage('https://greenhouse.io.evil.example/jobs/1'), 'generic', 'ATS name as a subdomain of another site');
+  eq(ats.atsOfPage('https://notlever.co/acme/1'), 'generic', 'look-alike host');
+  eq(ats.detectAts({}, 'https://x.example/apply?r=lever.co/'), 'generic', 'detectAts uses the host');
+  eq(ats.atsOfPage('https://jobs.eu.lever.co/acme/1/apply'), 'lever', 'lever subdomain');
+  eq(ats.atsOfPage('https://in.indeed.com/viewjob?jk=1'), 'indeed', 'indeed country subdomain');
+  eq(ats.atsOfPage('https://www.indeed.co.in/viewjob?jk=1'), 'indeed', 'indeed country domain');
+  assert(!ats.canAutoSubmitOn('greenhouse', 'https://careers.acme.com/jobs/1'), 'job.ats=greenhouse on a company careers site');
+  assert(!ats.canAutoSubmitOn('lever', 'https://x.example/apply?r=lever.co/'), 'spoofed lever URL');
+  assert(ats.canAutoSubmitOn('greenhouse', 'https://job-boards.greenhouse.io/embed/job_app?for=acme&token=1'), 'real greenhouse form');
+  assert(!ats.canAutoSubmitOn('linkedin', 'https://www.linkedin.com/jobs/view/1'), 'assisted site');
+});
+await check('siteOf: shared hosting keeps the full hostname', () => {
+  assert(ats.siteOf('a.github.io') !== ats.siteOf('b.github.io'), 'github.io tenants are separate sites');
+  eq(ats.siteOf('https://acme.vercel.app/jobs'), 'acme.vercel.app', 'vercel.app');
+  eq(ats.siteOf('https://shop.myshopify.com/'), 'shop.myshopify.com', 'myshopify');
+  eq(ats.siteOf('https://careers.acme.com/'), 'acme.com', 'normal domain unchanged');
+});
 await check('share: parses applypilot://share links and shared text', () => {
   eq(parseIncoming('applypilot://share?url=https%3A%2F%2Fwww.linkedin.com%2Fjobs%2Fview%2F123&text=Look').url, 'https://www.linkedin.com/jobs/view/123', 'scheme');
   eq(parseIncoming('Senior dev at Acme https://www.naukri.com/job-listings-abc-123. Apply now').url, 'https://www.naukri.com/job-listings-abc-123', 'text');
@@ -133,7 +152,9 @@ await check('background runner: configure, first run silent, then "N new matches
 });
 
 // ------------------------------------------------------------------ 2. browser fixtures
-const browser = await chromium.launch({ channel: 'msedge', headless: !HEADED });
+const CHANNEL = process.env.AP_E2E_CHANNEL
+  || (process.platform === 'win32' || fs.existsSync('/Applications/Microsoft Edge.app') || fs.existsSync('/usr/bin/microsoft-edge') ? 'msedge' : 'chrome');
+const browser = await chromium.launch({ channel: CHANNEL, headless: !HEADED });
 const PHONE = { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true,
   userAgent: 'Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36 ApplyPilot/1.0' };
 const SHIM = () => {
@@ -154,12 +175,14 @@ async function fixtureContext() {
   await ctx.route((u) => !FIXTURE_HOSTS.test(u.href), (route) => route.abort()); // no network for fixtures
   return ctx;
 }
-async function open(ctx, name) {
+async function open(ctx, name, url = `https://acme.applypilot.test/${name}`) {
   const page = await ctx.newPage();
-  await page.goto(`https://acme.applypilot.test/${name}`, { waitUntil: 'load' });
+  await page.goto(url, { waitUntil: 'load' });
   await page.evaluate(AUTOFILL_SOURCE);
   return page;
 }
+// Auto-submit is decided from the page's real host, so autopilot fixtures are served from the ATS's own host.
+const GH_FORM = 'https://job-boards.greenhouse.io/embed/job_app?for=acme&token=1';
 const run = (page, cfg) => page.evaluate((c) => window.__ApplyPilotAutofill.run(c), cfg);
 const events = (page, type) => page.evaluate((t) => window.__apEvents.filter((e) => !t || e.type === t), type);
 const val = (page, sel) => page.$eval(sel, (e) => e.value);
@@ -199,7 +222,7 @@ await check('Greenhouse-like: fills text, react-select comboboxes, selects, cons
 });
 
 await check('autopilot never submits while a required answer is missing', async () => {
-  const page = await open(ctx, 'greenhouse');
+  const page = await open(ctx, 'greenhouse', GH_FORM);
   const s = await run(page, cfgFor({ ats: 'greenhouse', mode: 'auto', allowSubmit: true }));
   await wait(2500);
   eq(s.status, 'filled', 'status'); eq(await page.evaluate(() => window.__submits + window.__submitClicks), 0, 'no submit');
@@ -208,7 +231,7 @@ await check('autopilot never submits while a required answer is missing', async 
 });
 
 await check('autopilot: all answered + allow-listed + allowSubmit -> cancel window -> submit -> confirmation detected', async () => {
-  const page = await open(ctx, 'greenhouse');
+  const page = await open(ctx, 'greenhouse', GH_FORM);
   const s = await run(page, cfgFor({ ats: 'greenhouse', mode: 'auto', allowSubmit: true, answers: [...ANSWERS, { question: 'What is the secret word from our onboarding email?', answer: 'pineapple' }] }));
   eq(s.status, 'submit-pending', 'armed');
   assert((await events(page, 'countdown')).length >= 1, 'countdown events');
@@ -219,8 +242,18 @@ await check('autopilot: all answered + allow-listed + allowSubmit -> cancel wind
   await page.close();
 });
 
-await check('autopilot: cancel during the window stops the submit', async () => {
+await check('autopilot: job tagged greenhouse but the page is another site -> fill only, never submits', async () => {
   const page = await open(ctx, 'greenhouse');
+  const s = await run(page, cfgFor({ ats: 'greenhouse', mode: 'auto', allowSubmit: true, answers: [...ANSWERS, { question: 'What is the secret word from our onboarding email?', answer: 'pineapple' }] }));
+  await wait(2500);
+  assert(s.status !== 'submit-pending', `not armed (got ${s.status})`);
+  eq(await page.evaluate(() => window.__submits + window.__submitClicks), 0, 'no submit');
+  assert(!(await events(page, 'countdown')).length, 'no countdown');
+  await page.close();
+});
+
+await check('autopilot: cancel during the window stops the submit', async () => {
+  const page = await open(ctx, 'greenhouse', GH_FORM);
   await run(page, cfgFor({ ats: 'greenhouse', mode: 'auto', allowSubmit: true, cancelWindowSec: 3, answers: [...ANSWERS, { question: 'What is the secret word from our onboarding email?', answer: 'pineapple' }] }));
   await wait(800);
   await page.evaluate(() => window.__ApplyPilotAutofill.cancelSubmit());

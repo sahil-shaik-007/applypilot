@@ -10,12 +10,11 @@ function ContactEditor({ state, onClose }) {
   const app = useApp();
   const [c, setC] = useState(state || {});
   const [busy, setBusy] = useState(false);
-  React.useEffect(() => setC(state || {}), [state]);
   const save = async () => {
     setBusy(true);
     try { await saveConnection(app, c); app.toast(state && state.id ? 'Contact saved' : 'Contact added', 'success'); onClose(); } catch (e) { app.toast(e.message, 'error'); } finally { setBusy(false); }
   };
-  const up = (k) => (e) => setC({ ...c, [k]: e.target.value });
+  const up = (k) => (e) => { const v = e.target.value; setC((prev) => ({ ...prev, [k]: v })); };
   return (
     <Sheet open={!!state} onClose={onClose} title={state && state.id ? 'Edit contact' : 'Add a contact'}
       footer={<><Button size="lg" variant="ghost" onClick={onClose}>Cancel</Button><Button size="lg" variant="primary" loading={busy} disabled={!(c.name || '').trim() || !(c.company || '').trim()} onClick={save} data-testid="contact-save">Save</Button></>}>
@@ -103,7 +102,8 @@ export default function Network() {
         </>
       )}
       {!people.length && !busy && <Empty icon={Users} title="See who you know">Import once; the referral finder then appears on every job's details.</Empty>}
-      <ContactEditor state={edit} onClose={() => setEdit(null)} />
+      {/* Keyed so each opened contact starts from its own values, with no empty first render. */}
+      <ContactEditor key={edit ? `${edit.chunk || ''}:${edit.id || 'new'}` : 'closed'} state={edit} onClose={() => setEdit(null)} />
     </div>
   );
 }

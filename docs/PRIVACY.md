@@ -12,8 +12,9 @@ which data goes where.
 receives your profile, resumes, applications, answers or API keys when you use the app on its own.
 
 **Where your data lives.** Your profile, resumes, job matches, applications, saved answers and settings are stored
-in your Windows user folder (`%APPDATA%\ApplyPilot`). API keys are encrypted with Windows DPAPI. The app keeps
-automatic backups of your data files in `%APPDATA%\ApplyPilot\backups` (the newest ten). "Delete all my data"
+in the app's user-data folder: `%APPDATA%\ApplyPilot` on Windows, `~/Library/Application Support/ApplyPilot` when
+run on macOS. API keys are encrypted with the operating system's keychain (Windows DPAPI, macOS Keychain). The app
+keeps automatic backups of your data files in the `backups` folder inside it (the newest ten). "Delete all my data"
 removes the data, the backups, resumes and the app's browser profile.
 
 **The browser extension** talks only to the app on your own PC (`127.0.0.1`), after you pair it with a code. It

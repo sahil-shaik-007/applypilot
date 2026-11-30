@@ -112,6 +112,8 @@ export function createApp(config, deps = {}) {
   }));
   app.use((req, res, next) => {
     if (req.method !== 'GET' && req.method !== 'HEAD') return next();
+    // Missing files (stale /assets/* after a deploy, an unbuilt extension zip) must 404, not get index.html.
+    if (req.path.startsWith('/assets/') || /\.[a-z0-9]{1,8}$/i.test(req.path)) return next();
     if (!fs.existsSync(indexHtml)) return res.status(404).type('text/plain').send('Web client not built. Run `npm run build` in web/ (or use the Vite dev server).');
     res.setHeader('Cache-Control', 'no-cache');
     res.sendFile(indexHtml);

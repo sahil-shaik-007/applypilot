@@ -2,7 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Inbox, Check, X, ExternalLink, Send, Zap, CircleAlert, MessageSquareText, RotateCw, Eraser } from 'lucide-react';
 import { useApp } from '../lib/store';
-import { Button, Logo, ScoreRing, Empty, Seg, timeAgo, salary } from '../components/ui';
+import { Button, Logo, ScoreRing, Empty, Seg, timeAgo, salary, clickable } from '../components/ui';
 import { JobDrawer, AUTO_ATS } from '../components/jobs';
 import { useDetailsCheck } from '../components/DetailsCheck';
 
@@ -110,7 +110,12 @@ function QuestionRow({ appId, profileId, q }) {
 export default function ReviewQueue() {
   const app = useApp();
   const [sel, setSel] = useState(new Set());
-  const [mode, setMode] = useState(app.plan.autoSubmit ? 'auto' : 'review');
+  // Review first: Autopilot is never the default, even on plans that allow it.
+  const [mode, setMode] = useState(() => {
+    const m = app.settings && app.settings.defaultApplyMode;
+    return m === 'auto' && app.plan.autoSubmit ? 'auto' : 'review';
+  });
+  const [busy, setBusy] = useState(new Set());
   const [open, setOpen] = useState(null);
   const needs = useMemo(() => app.applications.filter((a) => a.status === 'awaiting-you'), [app.applications]);
   const [camp, setCamp] = useState('all');
@@ -125,19 +130,40 @@ export default function ReviewQueue() {
   const submitting = app.applications.filter((a) => a.pendingSubmitUntil && new Date(a.pendingSubmitUntil) > new Date());
   React.useEffect(() => { if (!submitting.length) return undefined; const t = setInterval(() => tick((n) => n + 1), 1000); return () => clearInterval(t); }, [submitting.length]);
 
+  // Drop selections for items that have left the visible queue (applied, skipped, filtered by campaign).
+  React.useEffect(() => {
+    setSel((s) => {
+      if (!s.size) return s;
+      const live = new Set(queued.map((a) => a.id));
+      const next = new Set([...s].filter((id) => live.has(id)));
+      return next.size === s.size ? s : next;
+    });
+  }, [queued]);
+
   const { ensure: ensureDetails, dialog: detailsDialog } = useDetailsCheck();
   const toggle = (id) => setSel((s) => { const n = new Set(s); n.has(id) ? n.delete(id) : n.add(id); return n; });
+  // Each application is sent once: buttons stay disabled until the call returns.
   const approve = async (ids) => {
+    ids = ids.filter((id) => !busy.has(id));
     if (!ids.length) return;
-    // Every profile that is about to apply must have its details; missing ones are asked for first.
-    const profileIds = [...new Set(ids.map((id) => (app.applications.find((x) => x.id === id) || {}).profileId || 'main'))];
-    for (const pid of profileIds) { if (!(await ensureDetails(pid))) return; }
-    await app.run('applications:approve', [ids, mode], `Applying to ${ids.length} job${ids.length > 1 ? 's' : ''}…`);
+    setBusy((b) => new Set([...b, ...ids]));
+    try {
+      // Every profile that is about to apply must have its details; missing ones are asked for first.
+      const profileIds = [...new Set(ids.map((id) => (app.applications.find((x) => x.id === id) || {}).profileId || 'main'))];
+      for (const pid of profileIds) { if (!(await ensureDetails(pid))) return; }
+      await app.run('applications:approve', [ids, mode], `Applying to ${ids.length} job${ids.length > 1 ? 's' : ''}…`);
+      setSel(new Set());
+    } catch { /* the toast explains */ } finally {
+      setBusy((b) => { const n = new Set(b); ids.forEach((id) => n.delete(id)); return n; });
+    }
+  };
+  const skip = async (ids) => {
+    try { for (const id of ids) await app.run('applications:update', [id, { status: 'skipped' }]); } catch { /* the toast explains */ }
     setSel(new Set());
   };
-  const skip = async (ids) => { for (const id of ids) await app.run('applications:update', [id, { status: 'skipped' }]); setSel(new Set()); };
-  const mark = (id, status) => app.run('applications:update', [id, { status }], status === 'applied' ? 'Marked as applied ✓' : undefined);
-  const setResume = (id, resumeId) => app.run('applications:update', [id, { resumeId }]);
+  const mark = (id, status) => app.run('applications:update', [id, { status }], status === 'applied' ? 'Marked as applied ✓' : undefined).catch(() => {});
+  const setResume = (id, resumeId) => app.run('applications:update', [id, { resumeId }]).catch(() => {});
+  const anyBusy = busy.size > 0;
 
   return (
     <div className="page">
@@ -163,8 +189,8 @@ export default function ReviewQueue() {
                   <div style={{ fontWeight: 700 }} className="ellipsis">{a.job.title} <span className="muted" style={{ fontWeight: 400 }}>· {a.job.company}</span></div>
                   <div className="small muted">Every field is filled. Submitting in <b style={{ color: 'var(--fg)' }}>{Math.max(0, Math.ceil((new Date(a.pendingSubmitUntil) - Date.now()) / 1000))}s</b></div>
                 </div>
-                <Button size="sm" style={{ position: 'relative', zIndex: 2 }} onClick={() => app.run('applications:hold', [a.id], "Held — it's waiting for you in the browser")}>Hold, I'll review</Button>
-                <Button size="sm" variant="primary" style={{ position: 'relative', zIndex: 2 }} onClick={() => app.run('applications:submitNow', [a.id])}>Submit now</Button>
+                <Button size="sm" style={{ position: 'relative', zIndex: 2 }} onClick={() => app.run('applications:hold', [a.id], "Held — it's waiting for you in the browser").catch(() => {})}>Hold, I'll review</Button>
+                <Button size="sm" variant="primary" style={{ position: 'relative', zIndex: 2 }} onClick={() => app.run('applications:submitNow', [a.id]).catch(() => {})}>Submit now</Button>
               </motion.div>
             ))}
           </div>
@@ -190,8 +216,8 @@ export default function ReviewQueue() {
                         <div className="small muted ellipsis">{profileLabel(a) ? `For ${profileLabel(a)} · ` : ''}{(a.events || []).slice(-1)[0]?.message || 'Review and submit'}{qs.length ? (openN ? ` · ${openN} unanswered question(s)` : ` · all ${qs.length} questions answered`) : ''}</div>
                       </div>
                       {qs.length > 0 && <Button size="sm" variant="ghost" icon={MessageSquareText} onClick={toggleQ}>{expanded ? 'Hide questions' : `Answer${openN ? ` (${openN})` : ''}`}</Button>}
-                      <Button size="sm" icon={ExternalLink} onClick={() => app.run('browser:open', [a.job.applyUrl || a.job.url])}>Open & finish</Button>
-                      <Button size="sm" icon={RotateCw} onClick={() => approve([a.id])}>Retry</Button>
+                      <Button size="sm" icon={ExternalLink} onClick={() => app.run('browser:open', [a.job.applyUrl || a.job.url]).catch(() => {})}>Open & finish</Button>
+                      <Button size="sm" icon={RotateCw} loading={busy.has(a.id)} onClick={() => approve([a.id])}>Retry</Button>
                       <Button size="sm" variant="primary" icon={Check} onClick={() => mark(a.id, 'applied')}>I submitted it</Button>
                       <Button size="sm" variant="ghost" icon={X} title="Skip this job" onClick={() => mark(a.id, 'skipped')} />
                     </div>
@@ -221,8 +247,8 @@ export default function ReviewQueue() {
               )}
               <Seg value={mode} onChange={setMode} options={[{ value: 'review', label: 'Fill, I submit' }, { value: 'auto', label: 'Autopilot' }]} />
               <Button size="sm" variant="ghost" onClick={() => { const vis = queued.slice(0, limit); setSel(sel.size === vis.length ? new Set() : new Set(vis.map((a) => a.id))); }}>{sel.size && sel.size === Math.min(limit, queued.length) ? 'Clear' : 'Select all'}</Button>
-              <Button size="sm" icon={X} disabled={!sel.size} onClick={() => skip([...sel])}>Skip</Button>
-              <Button size="sm" variant="primary" icon={Send} disabled={!sel.size} onClick={() => approve([...sel])}>Apply to {sel.size || ''} selected</Button>
+              <Button size="sm" icon={X} disabled={!sel.size || anyBusy} onClick={() => skip([...sel])}>Skip</Button>
+              <Button size="sm" variant="primary" icon={Send} disabled={!sel.size} loading={anyBusy} onClick={() => approve([...sel])}>Apply to {sel.size || ''} selected</Button>
             </div>
           )}
         </div>
@@ -234,9 +260,9 @@ export default function ReviewQueue() {
                 <AnimatePresence>
                   {queued.slice(0, limit).map((a) => (
                     <motion.tr key={a.id} layout initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-                      <td><input type="checkbox" checked={sel.has(a.id)} onChange={() => toggle(a.id)} style={{ accentColor: 'var(--accent)', width: 16, height: 16 }} /></td>
+                      <td><input type="checkbox" aria-label={`Select ${a.job.title} at ${a.job.company}`} checked={sel.has(a.id)} onChange={() => toggle(a.id)} style={{ accentColor: 'var(--accent)', width: 16, height: 16 }} /></td>
                       <td><ScoreRing score={a.score || 0} size={38} stroke={3.5} /></td>
-                      <td style={{ maxWidth: 340, cursor: 'pointer' }} onClick={() => setOpen({ id: a.jobId, ...a.job, match: a.match })}>
+                      <td style={{ maxWidth: 340, cursor: 'pointer' }} {...clickable(() => setOpen({ id: a.jobId, ...a.job, match: a.match }))} aria-label={`Open details for ${a.job.title} at ${a.job.company}`}>
                         <div className="ellipsis" style={{ fontWeight: 600 }}>{a.job.title}</div>
                         <div className="small muted ellipsis">{a.job.company} · {a.job.location || (a.job.remote ? 'Remote' : '')} {AUTO_ATS.includes(a.job.ats) && <Zap size={11} color="var(--green)" />}</div>
                       </td>
@@ -249,7 +275,7 @@ export default function ReviewQueue() {
                         </select>
                       </td>
                       <td className="small dim">{timeAgo(a.createdAt)}</td>
-                      <td><div className="row" style={{ gap: 2 }}><Button size="sm" variant="ghost" icon={X} title="Skip" onClick={() => skip([a.id])} /><Button size="sm" icon={Send} title="Apply to this job" onClick={() => approve([a.id])} /></div></td>
+                      <td><div className="row" style={{ gap: 2 }}><Button size="sm" variant="ghost" icon={X} title="Skip" onClick={() => skip([a.id])} /><Button size="sm" icon={Send} title="Apply to this job" loading={busy.has(a.id)} onClick={() => approve([a.id])} /></div></td>
                     </motion.tr>
                   ))}
                 </AnimatePresence>

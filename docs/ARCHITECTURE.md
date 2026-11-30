@@ -1,6 +1,6 @@
 # ApplyPilot Architecture
 
-ApplyPilot is an **Electron** desktop app. The UI is **React + Vite** (renderer); everything else runs in the Electron **main process** (Node). There is no backend: all data is local and every network call goes straight from the user's PC to a job source, an employer's form, Anthropic, or Dodo Payments.
+ApplyPilot is an **Electron** desktop app (packaged for Windows; runs from source on macOS too). The UI is **React + Vite** (renderer); everything else runs in the Electron **main process** (Node 24+). The desktop app needs no backend: all data is local and every network call goes straight from the user's PC to a job source, an employer's form, Anthropic, or Dodo Payments.
 
 ```
 ┌────────────────────────── Renderer (src/, React) ──────────────────────────┐
@@ -12,8 +12,8 @@ ApplyPilot is an **Electron** desktop app. The UI is **React + Vite** (renderer)
 └──────────────▲─────────────────────────────────────────────┬───────────────┘
                │                                              ▼
 ┌─────────────────────────── Main process (electron/) ────────────────────────┐
-│ main.js ─ IPC handlers, tray, notifications, DPAPI-encrypted keys           │
-│   ├─ store.js        JSON collections in %APPDATA%/ApplyPilot/data          │
+│ main.js ─ IPC handlers, tray, notifications, OS-keychain-encrypted keys     │
+│   ├─ store.js        JSON collections in <user-data folder>/data            │
 │   ├─ connectors/     one module per job source + index.js aggregator       │
 │   ├─ match.js        scoring, skill extraction, ghost/scam flags            │
 │   ├─ resume.js       PDF/DOCX/TXT parsing, profile guess, best-resume pick  │
@@ -49,9 +49,11 @@ module.exports = {
 
 `ctx` = `{ keys, companies, log }`. Build jobs with `makeJob(source, {...})` from `_util.js` (normalised shape: title, company, location, remote, salary*, description, url, applyUrl, ats, atsMeta, tags, postedAt). Use `matchesQuery` / `matchesLocation` when the API can't filter server-side (`matchesLocation` understands aliases such as Bengaluru ↔ Bangalore).
 
-- **Free:** Himalayas, Remote OK, We Work Remotely, Remotive, Arbeitnow, Jobicy, The Muse, HN Who's Hiring, 4 Day Week, Rise, No Fluff Jobs, jobdata API, Working Nomads.
-- **ATS boards** (read from `electron/data/companies.json`, 729 verified boards + user-added): Greenhouse, Lever, Ashby, Workable, SmartRecruiters, Recruitee.
-- **Keyed:** JSearch (RapidAPI and OpenWeb Ninja), Adzuna, Jooble, Reed, USAJOBS, Careerjet, SerpApi Google Jobs, Findwork. They appear as "not connected" until the user pastes a key in Settings → Job sources.
+43 connectors in total:
+
+- **Free (13):** Himalayas, Remote OK, We Work Remotely, Remotive, Arbeitnow, Jobicy, The Muse, HN Who's Hiring, 4 Day Week, Rise, No Fluff Jobs, jobdata API, Working Nomads.
+- **ATS boards and career pages (21):** Greenhouse, Lever, Ashby, Workable, SmartRecruiters, Recruitee (read from `electron/data/companies.json`, 729 verified boards + user-added), plus BambooHR, Breezy HR, Darwinbox, Eightfold, Freshteam, JazzHR, Keka Hire, Oracle Recruiting Cloud, Personio, Pinpoint, Rippling, Teamtailor, Workday, Zoho Recruit and the user's own career pages. Only the first six may ever auto-submit; the rest are search plus assisted filling.
+- **Keyed (9):** JSearch (RapidAPI and OpenWeb Ninja), Adzuna, Jooble, Reed, USAJOBS, Careerjet, SerpApi Google Jobs, Findwork. They appear as "not connected" until the user pastes a key in Settings → Job sources.
 
 To add a source: drop a file in the folder, run `node scripts/test-connectors.js --only <id>`.
 
@@ -59,7 +61,7 @@ To add company boards: add slugs to `scripts/company-candidates.js` and run `nod
 
 ## Auto-apply engine (`electron/apply/`)
 
-- `engine.js` — `ApplyEngine`: one shared persistent Chromium context (user's installed Edge/Chrome via `playwright-core`, profile in `%APPDATA%/ApplyPilot/browser-profile` so logins persist), a semaphore limiting parallel tabs, per-application `AbortSignal`, screenshots as proof.
+- `engine.js` — `ApplyEngine`: one shared persistent Chromium context (the user's installed Edge or Chrome via `playwright-core`, whichever is available; profile in `<user-data folder>/browser-profile` so logins persist), a semaphore limiting parallel tabs, per-application `AbortSignal`, screenshots as proof.
 - `adapters/` — `greenhouse`, `lever`, `ashby`, `workable`, `smartrecruiters`, `recruitee` + `generic` (heuristic label→field matching for any form). Greenhouse always opens the embeddable form `job-boards.greenhouse.io/embed/job_app?for=<board>&token=<id>` because many companies 302-redirect their job-board page to their own careers site.
 - `answers.js` — deterministic profile-based answerer (names, links, work authorisation, sponsorship, salary, notice period, per-skill years, EEO…) with a fuzzy option matcher. Returns `null` when unsure → falls through to the Q&A memory, then AI, then the user.
 - `dom.js` — robust fill helpers (React-controlled inputs, comboboxes, radios, file upload, captcha detection, cookie banner rejection).
@@ -78,7 +80,7 @@ To add company boards: add slugs to `scripts/company-candidates.js` and run `nod
 
 ## AI (`electron/ai.js`)
 
-Bring-your-own Anthropic key (stored with Electron `safeStorage` / DPAPI). Uses the official `@anthropic-ai/sdk`; structured outputs (`output_config.format` JSON schema) for resume parsing, ATS tailoring and screening answers; adaptive thinking is left to the model; `fallbacks: "default"` (beta `server-side-fallback-2026-07-01`) is enabled on Opus 5.5 / Sonnet 5.5 so a safety decline retries on a fallback model. Default model `claude-opus-5-5`, selectable in Settings.
+Bring-your-own Anthropic key (stored with Electron `safeStorage`: DPAPI on Windows, Keychain on macOS). Uses the official `@anthropic-ai/sdk`; structured outputs (`output_config.format` JSON schema) for resume parsing, ATS tailoring and screening answers; adaptive thinking is left to the model; `fallbacks: "default"` (beta `server-side-fallback-2026-07-01`) is enabled on Opus 5.5 / Sonnet 5.5 so a safety decline retries on a fallback model. Default model `claude-opus-5-5`, selectable in Settings.
 
 ## Licensing (`electron/license.js`)
 
@@ -95,7 +97,7 @@ Bring-your-own Anthropic key (stored with Electron `safeStorage` / DPAPI). Uses 
 
 ## Storage (`electron/store.js`)
 
-Debounced, atomic (`tmp` + `rename`) JSON collections in `%APPDATA%/ApplyPilot/data`: `settings`, `profile`, `resumes` (files in `resumes/`), `campaigns`, `jobs` (bounded cache), `applications`, `qa`, `activity`, `license`, `platform-usage`. A corrupt file is copied aside and replaced with defaults.
+Debounced, atomic (`tmp` + `rename`) JSON collections in `<user-data folder>/data` (`%APPDATA%\ApplyPilot` on Windows, `~/Library/Application Support/ApplyPilot` on macOS): `settings`, `profile`, `resumes` (files in `resumes/`), `campaigns`, `jobs` (bounded cache), `applications`, `qa`, `activity`, `license`, `platform-usage`. A corrupt file is copied aside and replaced with defaults.
 
 ## Renderer (`src/`)
 

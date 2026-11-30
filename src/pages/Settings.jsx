@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Smartphone, RefreshCw, Lock, Users, Settings as Cog, Database, KeyRound, Building2, Crown, HardDrive, Check, ExternalLink, Globe, Trash2, Plus, Bot, Monitor, LogIn, Search, Zap, Puzzle, FolderOpen } from 'lucide-react';
-import { useApp } from '../lib/store';
+import { useApp, api } from '../lib/store';
 import { Button, Field, Switch, Seg } from '../components/ui';
 import { CONFIG, PRICING } from '../config';
 
@@ -328,7 +328,7 @@ function Cloud() {
   const [st, setSt] = useState(null);
   const [form, setForm] = useState({ serverUrl: CONFIG.cloudUrl, code: '', passphrase: '' });
   const [busy, setBusy] = useState(false);
-  const load = () => app.run('cloud:status').then(setSt).catch(() => {});
+  const load = () => api.call('cloud:status').then(setSt).catch(() => {});
   useEffect(() => { load(); const off = window.api.on((ch, p) => { if (ch === 'cloud:status') setSt(p); }); return off; }, []); // eslint-disable-line
   const link = async () => {
     setBusy(true);
@@ -410,19 +410,18 @@ function Plan() {
     setBusy(true);
     try { app.set({ plan: await app.run('license:activate', [key], 'License activated — welcome to Pro 🎉') }); setKey(''); } catch {} finally { setBusy(false); }
   };
-  const buy = (ids) => {
-    const url = (ids || []).map((i) => CONFIG.checkout[i]).find(Boolean) || CONFIG.website;
-    app.run('shell:open', [url]);
-  };
+  // A plan without a checkout link yet is shown as "Coming soon" instead of sending people to the homepage.
+  const checkoutUrl = (ids) => (ids || []).map((i) => CONFIG.checkout[i]).find(Boolean) || '';
+  const buy = (ids) => { const url = checkoutUrl(ids); if (url) app.run('shell:open', [url]).catch(() => {}); };
   return (
     <div className="col" style={{ gap: 20 }}>
       <div className="card pad row between">
         <div><div className="label">Current plan</div><div style={{ fontSize: 22, fontWeight: 700 }}>{p.label}{p.trialDaysLeft ? <span className="badge amber" style={{ marginLeft: 10 }}>{p.trialDaysLeft} days left</span> : null}</div>
           {p.email && <div className="small muted">Licensed to {p.email}</div>}{p.keyError && <div className="small" style={{ color: 'var(--red)' }}>{p.keyError}</div>}</div>
         <div className="row">
-          {!p.licensed && !p.trialUsed && p.plan === 'free' && <Button variant="gradient" className="btn-gradient" onClick={async () => app.set({ plan: await app.run('license:startTrial', [], '7-day Pro trial started') })}>Start 7-day Pro trial</Button>}
-          {p.licensed && <Button variant="ghost" onClick={async () => app.set({ plan: await app.run('license:remove') })}>Remove license</Button>}
-          {CONFIG.customerPortal && p.licensed && <Button onClick={() => app.run('shell:open', [CONFIG.customerPortal])}>Manage billing</Button>}
+          {!p.licensed && !p.trialUsed && p.plan === 'free' && <Button variant="gradient" className="btn-gradient" onClick={() => app.run('license:startTrial', [], '7-day Pro trial started').then((plan) => app.set({ plan })).catch(() => {})}>Start 7-day Pro trial</Button>}
+          {p.licensed && <Button variant="ghost" onClick={() => app.run('license:remove').then((plan) => app.set({ plan })).catch(() => {})}>Remove license</Button>}
+          {CONFIG.customerPortal && p.licensed && <Button onClick={() => app.run('shell:open', [CONFIG.customerPortal]).catch(() => {})}>Manage billing</Button>}
         </div>
       </div>
       <div className="grid g4">
@@ -431,7 +430,7 @@ function Plan() {
             <div className="row between" style={{ position: 'relative', zIndex: 2 }}><span style={{ fontWeight: 700 }}>{t.name}</span>{t.highlight && <span className="badge accent">most popular</span>}</div>
             <div style={{ position: 'relative', zIndex: 2 }}><span style={{ fontSize: 30, fontWeight: 700 }}>{t.price}</span> <span className="small muted">{t.period}</span><div className="small dim">{t.inr} in India{t.alt ? ` · ${t.alt}` : ''}</div></div>
             <ul className="small" style={{ margin: 0, paddingLeft: 18, flex: 1, position: 'relative', zIndex: 2 }}>{t.features.map((f) => <li key={f} style={{ margin: '3px 0' }}>{f}</li>)}</ul>
-            {t.id !== 'free' && <Button variant={t.highlight ? 'gradient' : 'outline'} className={t.highlight ? 'btn-gradient' : ''} style={{ position: 'relative', zIndex: 2 }} onClick={() => buy(t.checkout)} disabled={p.plan === t.id}>{p.plan === t.id ? 'Current plan' : `Get ${t.name}`}</Button>}
+            {t.id !== 'free' && <Button variant={t.highlight ? 'gradient' : 'outline'} className={t.highlight ? 'btn-gradient' : ''} style={{ position: 'relative', zIndex: 2 }} onClick={() => buy(t.checkout)} disabled={p.plan === t.id || !checkoutUrl(t.checkout)} title={p.plan !== t.id && !checkoutUrl(t.checkout) ? 'Online checkout is not open yet. Have a license key? Activate it below.' : undefined}>{p.plan === t.id ? 'Current plan' : checkoutUrl(t.checkout) ? `Get ${t.name}` : 'Coming soon'}</Button>}
           </motion.div>
         ))}
       </div>
@@ -512,7 +511,7 @@ function Data() {
 function Extension() {
   const app = useApp();
   const [st, setSt] = useState(null);
-  const load = () => app.run('extension:status').then(setSt).catch(() => {});
+  const load = () => api.call('extension:status').then(setSt).catch(() => {});
   useEffect(() => {
     load();
     const t = setInterval(load, 15000);

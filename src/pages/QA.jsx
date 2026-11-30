@@ -34,13 +34,15 @@ function QARow({ q }) {
   const app = useApp();
   const { profiles, label, multi } = useProfileScopes();
   const [answer, setAnswer] = useState(q.answer || '');
-  const save = async (val = answer) => { if (val === (q.answer || '')) return; app.set({ qa: await app.run('qa:save', [{ id: q.id, question: q.question, answer: val }], 'Answer saved — used automatically from now on') }); };
-  const del = async () => app.set({ qa: await app.run('qa:delete', [q.id]) });
+  // Every handler updates the list only on success; a failure is already shown as a toast by app.run.
+  const apply = (p) => p.then((qa) => app.set({ qa })).catch(() => {});
+  const save = (val = answer) => { if (val === (q.answer || '')) return undefined; return apply(app.run('qa:save', [{ id: q.id, question: q.question, answer: val }], 'Answer saved — used automatically from now on')); };
+  const del = () => apply(app.run('qa:delete', [q.id]));
   // Removes the saved answer but keeps the question: it goes back to "Needs answer" (and to the Review queue card).
-  const clear = async () => { setAnswer(''); app.set({ qa: await app.run('qa:save', [{ id: q.id, question: q.question, answer: '' }], 'Answer cleared — the question is open again') }); };
-  const setScope = async (scope) => {
+  const clear = () => { setAnswer(''); return apply(app.run('qa:save', [{ id: q.id, question: q.question, answer: '' }], 'Answer cleared — the question is open again')); };
+  const setScope = (scope) => {
     const profileId = scope === SHARED ? null : scope;
-    app.set({ qa: await app.run('qa:save', [{ id: q.id, question: q.question, profileId }], profileId ? `Now used only for ${label(scope)}` : 'Now shared with every profile') });
+    return apply(app.run('qa:save', [{ id: q.id, question: q.question, profileId }], profileId ? `Now used only for ${label(scope)}` : 'Now shared with every profile'));
   };
   const src = q.source === 'ai' ? { icon: Bot, label: 'AI answered', cls: 'accent' } : q.source === 'pending' ? { icon: CircleHelp, label: 'Needs answer', cls: 'amber' } : { icon: User, label: 'You', cls: 'green' };
   const scope = scopeOf(q);

@@ -124,9 +124,17 @@ export async function createVault(passphrase, { iterations = DEFAULT_ITERATIONS,
   return { vault, dek, recoveryKey };
 }
 
+// The vault document comes from the server, so its KDF cost and sizes are bounded: a hostile server must not be
+// able to freeze unlock with a huge iteration count or feed malformed salts/IVs.
+const MAX_ITERATIONS = 10_000_000;
+const b64uLen = (s) => { try { return typeof s === 'string' ? fromB64u(s).length : -1; } catch { return -1; } };
+
 function assertVault(vault) {
   if (!vault || vault.v !== FORMAT_VERSION || !vault.kdf || !vault.wrapped || !vault.recovery) throw new Error('Unsupported vault format');
-  if (vault.kdf.alg !== 'PBKDF2-SHA256' || vault.kdf.iterations < MIN_ITERATIONS && !globalThis.__AP_TEST__) throw new Error('Unsupported or weak vault KDF');
+  const it = vault.kdf.iterations;
+  if (vault.kdf.alg !== 'PBKDF2-SHA256' || !Number.isInteger(it) || it > MAX_ITERATIONS || it < MIN_ITERATIONS && !globalThis.__AP_TEST__) throw new Error('Unsupported or weak vault KDF');
+  if (b64uLen(vault.kdf.salt) !== 16 || b64uLen(vault.recovery.salt) !== 16
+    || b64uLen(vault.wrapped.iv) !== 12 || b64uLen(vault.recovery.wrapped && vault.recovery.wrapped.iv) !== 12) throw new Error('Unsupported vault format');
 }
 
 /** Unlocks with the passphrase. Throws Error('Wrong passphrase') on failure. */

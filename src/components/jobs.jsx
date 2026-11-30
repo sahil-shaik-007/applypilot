@@ -1,8 +1,8 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
 import { ShieldAlert, Plane, Users, Building2, Newspaper, MessagesSquare, Star as StarIcon, Banknote, MapPin, Clock, ExternalLink, Bookmark, BookmarkX, Send, Wand2, Zap, Sparkles, Copy, FileText, MessageSquareText, GraduationCap, ShieldCheck, CircleAlert } from 'lucide-react';
-import { useApp } from '../lib/store';
-import { Button, Drawer, Logo, ScoreRing, StatusBadge, Markdown, Seg, timeAgo, salary, stagger } from './ui';
+import { useApp, api } from '../lib/store';
+import { Button, Drawer, Logo, ScoreRing, StatusBadge, Markdown, Seg, timeAgo, salary, stagger, clickable } from './ui';
 import { useDetailsCheck } from './DetailsCheck';
 
 export const AUTO_ATS = ['greenhouse', 'lever', 'ashby', 'workable', 'smartrecruiters', 'recruitee'];
@@ -75,7 +75,7 @@ export function JobDrawer({ job, onClose }) {
   const [market, setMarket] = useState(null);
   const [people, setPeople] = useState(null);
   useEffect(() => { setProfileId(null); }, [job && job.id]); // eslint-disable-line
-  useEffect(() => { setMarket(null); setPeople(null); if (job) { app.run('insights:salary', [job.id]).then(setMarket).catch(() => {}); app.run('network:forCompany', [job.company]).then(setPeople).catch(() => {}); } }, [job && job.id]); // eslint-disable-line
+  useEffect(() => { setMarket(null); setPeople(null); if (job) { api.call('insights:salary', job.id).then(setMarket).catch(() => {}); api.call('network:forCompany', job.company).then(setPeople).catch(() => {}); } }, [job && job.id]); // eslint-disable-line
   if (!job) return <Drawer open={false} onClose={onClose} />;
   const m = job.match;
   const canAuto = AUTO_ATS.includes(job.ats);
@@ -175,7 +175,7 @@ export function JobDrawer({ job, onClose }) {
                 ['Reviews (AmbitionBox)', `https://www.google.com/search?q=${encodeURIComponent(`${job.company} reviews site:ambitionbox.com`)}`, StarIcon],
                 ['Interview questions', `https://www.google.com/search?q=${encodeURIComponent(`${job.company} ${job.title} interview questions`)}`, MessagesSquare],
                 ['Latest news', `https://news.google.com/search?q=${encodeURIComponent(job.company)}`, Newspaper],
-              ].map(([label, url, Icon]) => <span key={label} className="chip" onClick={() => app.run('shell:open', [url])}><Icon size={12} />{label}</span>)}
+              ].map(([label, url, Icon]) => <span key={label} className="chip" {...clickable(() => app.run('shell:open', [url]).catch(() => {}))}><Icon size={12} />{label}</span>)}
             </div>
             <div className="tiny dim" style={{ marginTop: 8 }}>{people && people.length ? 'Ask one of them for a referral — AI tools → "Ask for a referral" writes the message.' : <>A referral makes you several times more likely to get an interview. <a href="#" onClick={(e) => { e.preventDefault(); onClose(); app.go('settings', { tab: 'network' }); }}>Import your LinkedIn connections</a> to see who you already know here.</>}</div>
           </div>

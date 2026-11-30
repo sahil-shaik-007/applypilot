@@ -233,6 +233,39 @@ function mockServer(port) {
   srv.closeAllConnections();
   srv.close();
 
+  console.log('\nATS detection and the auto-submit host check');
+  const { detectAts, hostOnAts, makeJob } = require(path.join(ROOT, 'electron', 'connectors', '_util'));
+  const { ApplyEngine } = require(path.join(ROOT, 'electron', 'apply', 'engine'));
+  await check('an ATS name in the path or query is not detected as that ATS', () => {
+    assert.strictEqual(detectAts('https://x.com/apply?r=lever.co/'), null);
+    assert.strictEqual(detectAts('https://evil.example/greenhouse.io/jobs/1'), null);
+    assert.strictEqual(detectAts('https://lever.co.evil.example/acme/1'), null);
+  });
+  await check('real ATS hosts are detected', () => {
+    assert.strictEqual(detectAts('https://jobs.lever.co/acme/123'), 'lever');
+    assert.strictEqual(detectAts('https://job-boards.greenhouse.io/acme/jobs/1'), 'greenhouse');
+    assert.strictEqual(detectAts('https://jobs.ashbyhq.com/acme/x'), 'ashby');
+    assert.strictEqual(detectAts('https://in.indeed.com/viewjob?jk=1'), 'indeed');
+    assert.strictEqual(detectAts('https://www.indeed.co.uk/viewjob?jk=1'), 'indeed');
+  });
+  await check('the auto-submit host check refuses look-alike pages', () => {
+    assert.strictEqual(hostOnAts('lever', 'https://x.com/apply?r=lever.co/'), false);
+    assert.strictEqual(hostOnAts('greenhouse', 'https://careers.acme.com/?gh_jid=1'), false);
+    assert.strictEqual(hostOnAts('lever', 'https://jobs.lever.co/acme/1/apply'), true);
+  });
+  await check('the page URL wins over a stored ATS tag when picking the form adapter', () => {
+    const engine = new ApplyEngine({ userDataDir: path.join(require('os').tmpdir(), 'ap-feat') });
+    assert.strictEqual(engine.pickAdapter({ ats: 'greenhouse' }, 'https://jobs.lever.co/acme/1').id, 'lever');
+    assert.strictEqual(engine.pickAdapter({ ats: 'greenhouse' }, 'https://www.linkedin.com/jobs/view/1').id, 'generic');
+    assert.strictEqual(engine.pickAdapter({}, 'https://x.com/apply?r=lever.co/').id, 'generic');
+  });
+  await check('job links that are not http(s) are dropped', () => {
+    const j = makeJob('t', { externalId: '1', title: 'A', url: 'file:///etc/hosts', applyUrl: 'javascript:alert(1)' });
+    assert.strictEqual(j.url, '');
+    assert.strictEqual(j.applyUrl, '');
+    assert.strictEqual(makeJob('t', { externalId: '2', url: 'https://jobs.lever.co/a/1' }).ats, 'lever');
+  });
+
   console.log(`\n${passed} passed, ${failures.length} failed`);
   process.exitCode = failures.length ? 1 : 0;
 })();

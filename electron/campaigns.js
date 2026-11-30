@@ -9,7 +9,16 @@ const { pickResume } = require('./resume');
 const tailoredResume = require('./tailoredResume');
 const { isCurrentEmployer, matchesWindow } = require('./jobFilters');
 
-const today = () => new Date().toISOString().slice(0, 10);
+// Calendar day on this computer's clock (YYYY-MM-DD). Daily limits reset at local midnight, not UTC midnight.
+const localDay = (d = new Date()) => {
+  const x = d instanceof Date ? d : new Date(d);
+  return `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, '0')}-${String(x.getDate()).padStart(2, '0')}`;
+};
+const today = () => localDay();
+const onDay = (iso, day) => !!iso && !Number.isNaN(new Date(iso).getTime()) && localDay(new Date(iso)) === day;
+// Statuses that mean the application already went (or is going) out: never run them again unless forced.
+const SENT_OR_RUNNING = new Set(['in-progress', 'applied', 'interview', 'offer']);
+const companyOf = (job) => String((job && job.company) || '').toLowerCase().trim();
 const sleep = (ms, signal) => new Promise((resolve) => {
   const t = setTimeout(resolve, ms);
   signal && signal.addEventListener('abort', () => { clearTimeout(t); resolve(); }, { once: true });
@@ -47,8 +56,14 @@ class CampaignManager {
     this.runners = new Map(); // campaignId -> AbortController
     this.applying = new Map(); // applicationId -> AbortController
     this.pendingSubmits = new Map(); // applicationId -> resolve(boolean) during the cancel window
-    this.aiUsage = { day: today(), count: 0 };
   }
+
+  // The plan's daily AI allowance survives restarts: the counter lives in settings (not editable from the UI).
+  get aiUsage() {
+    const u = this.store.settings.get().aiUsage;
+    return u && u.day === today() ? u : { day: today(), count: 0 };
+  }
+  set aiUsage(v) { this.store.settings.update((s) => { s.aiUsage = { day: v.day, count: v.count }; }); }
 
   // ---------- helpers ----------
   profile() { return this.store.profile.get().values || {}; }
@@ -95,11 +110,11 @@ class CampaignManager {
     const c = a.campaignId ? this.campaign(a.campaignId) : null;
     return (c && c.profileId) || 'main';
   }
-  // Application attempts made today (UTC day), optionally for one campaign and/or one profile.
+  // Application attempts made today (local day), optionally for one campaign and/or one profile.
   attemptsToday(campaignId, profileId) {
     const d = today();
     const pid = profileId ? String(profileId) : null;
-    return this.store.applications.get().items.filter((a) => a.attemptedAt && a.attemptedAt.startsWith(d)
+    return this.store.applications.get().items.filter((a) => onDay(a.attemptedAt, d)
       && (!campaignId || a.campaignId === campaignId) && (!pid || this.appProfileId(a) === pid)).length;
   }
   // { profileId: attempts today } over every application, for the daily-limit messages.
@@ -107,7 +122,7 @@ class CampaignManager {
     const d = today();
     const out = {};
     for (const a of this.store.applications.get().items) {
-      if (!(a.attemptedAt && a.attemptedAt.startsWith(d))) continue;
+      if (!onDay(a.attemptedAt, d)) continue;
       const id = this.appProfileId(a);
       out[id] = (out[id] || 0) + 1;
     }
@@ -130,13 +145,16 @@ class CampaignManager {
   // Duplicate guard + per-company cap (max 2 applications to one company per 30 days) so parallel
   // campaigns never spam the same recruiter.
   // Each profile applies on its own behalf, so the guard only looks at that profile's applications.
-  alreadyHandled(job, profileId) {
+  // `extra` = applications to the same company already picked earlier in this run (not stored yet);
+  // `excludeAppId` = the application being checked itself.
+  alreadyHandled(job, profileId, { extra = 0, excludeAppId = null } = {}) {
     const pid = profileId || 'main';
-    const co = (job.company || '').toLowerCase().trim();
+    const co = companyOf(job);
     const key = `${co}|${(job.title || '').toLowerCase()}`;
     const since = Date.now() - 30 * 86400000;
-    let sameCompany = 0;
+    let sameCompany = co ? extra : 0;
     for (const a of this.store.applications.get().items) {
+      if (a.id === excludeAppId) continue;
       if ((a.profileId || 'main') !== pid) continue;
       const aco = (a.job.company || '').toLowerCase().trim();
       if (a.jobId === job.id || `${aco}|${(a.job.title || '').toLowerCase()}` === key) return true;
@@ -151,19 +169,38 @@ class CampaignManager {
   }
   canUseAi() {
     if (!this.aiReady()) return false;
-    if (this.aiUsage.day !== today()) this.aiUsage = { day: today(), count: 0 };
     return this.aiUsage.count < this.getPlan().aiPerDay;
   }
   aiArgs() {
     const s = this.settings();
-    this.aiUsage.count++;
+    const u = this.aiUsage;
+    this.aiUsage = { day: u.day, count: u.count + 1 };
     if (s.aiProvider === 'local') return { provider: 'local', localBaseUrl: s.localAi.baseUrl, localModel: s.localAi.model };
     return { provider: 'anthropic', apiKey: s.keys.anthropic, model: s.aiModel };
   }
 
   // ---------- lifecycle ----------
+  // An application still "in-progress" from a previous session was cut off when the app closed: mark it failed so
+  // it can be retried (the double-send guard in applyApplication refuses in-progress ones).
+  recoverInterrupted() {
+    let n = 0;
+    for (const a of this.store.applications.get().items) {
+      if (a.status === 'in-progress' && !this.applying.has(a.id)) {
+        this.patchApp(a.id, { status: 'failed', pendingSubmitUntil: null }, { type: 'error', message: 'Interrupted when ApplyPilot closed — retry it when you are ready' });
+        n++;
+      }
+    }
+    return n;
+  }
   resumeAll() {
-    for (const c of this.store.campaigns.get().items) if (c.status === 'running') this.start(c.id);
+    for (const c of this.store.campaigns.get().items) {
+      if (c.status !== 'running') continue;
+      // One campaign over the plan limit (e.g. after a trial ends) must not stop the others from resuming.
+      try { this.start(c.id); } catch (e) {
+        this.patchCampaign(c.id, { status: 'paused', phase: 'idle', nextRunAt: null, lastError: e.message });
+        this.log('limit', `"${c.name}" was paused: ${e.message}`, { campaignId: c.id });
+      }
+    }
   }
   start(id) {
     if (this.runners.has(id)) return;
@@ -272,14 +309,28 @@ class CampaignManager {
     });
 
     const minScore = Number(c.minScore ?? this.settings().minMatchScore ?? 55);
+    // Best matches first, then the same guards across this run: one copy per company+title (searches for several
+    // roles/locations can return it twice) and at most 2 per company counting what is already stored.
+    const runCompany = new Map();
+    const runKeys = new Set();
     const good = fresh.filter((x) => x.match.score >= minScore && !x.match.flags.some((f) => /scam/i.test(f)))
-      .sort((a, b) => b.match.score - a.match.score);
+      .sort((a, b) => b.match.score - a.match.score)
+      .filter(({ job }) => {
+        const co = companyOf(job);
+        const key = `${co}|${(job.title || '').toLowerCase()}`;
+        if (runKeys.has(key)) return false;
+        const n = runCompany.get(co) || 0;
+        if (this.alreadyHandled(job, c.profileId, { extra: n })) return false;
+        runKeys.add(key);
+        if (co) runCompany.set(co, n + 1);
+        return true;
+      });
     this.patchCampaign(c.id, (cur) => ({ stats: { ...(cur.stats || {}), found: (cur.stats?.found || 0) + brandNew.length, skipped: (cur.stats?.skipped || 0) + brandNew.filter((x) => x.match.score < minScore).length, currentEmployerSkipped: (cur.stats?.currentEmployerSkipped || 0) + employerSkipped } }));
     this.log('search', `"${c.name}": ${jobs.length} jobs found, ${good.length} new matches ≥ ${minScore}%`, { campaignId: c.id });
 
     if (!good.length) return;
     const plan = this.getPlan();
-    const cap = Math.min(plan.dailyApplies, Number(this.settings().dailyApplyLimit) || plan.dailyApplies);
+    const cap = this.dailyCap();
     const globalLeft = cap - this.attemptsToday();
     const campLeft = (Number(c.dailyLimit) || 25) - this.attemptsToday(c.id);
     // With campaigns running for several profiles, the plan's daily allowance is shared evenly between them so one
@@ -446,18 +497,38 @@ class CampaignManager {
     return fresh.length;
   }
 
+  // Applications a day: the plan's allowance, lowered by the user's own limit in Settings.
+  dailyCap() {
+    const plan = this.getPlan();
+    return Math.min(plan.dailyApplies, Number(this.settings().dailyApplyLimit) || plan.dailyApplies);
+  }
+
   async applyApplication(appId, { mode, signal, force = false } = {}) {
     const app = this.store.applications.get().items.find((a) => a.id === appId);
     if (!app) throw new Error('Application not found');
+    // A double click, a retry or a second device must never send (or re-open) the same application twice.
+    if (SENT_OR_RUNNING.has(app.status) && !force) return;
     const engine = this.getEngine();
     if (!engine) { this.patchApp(appId, { status: 'failed' }, { type: 'error', message: 'Auto-apply engine unavailable' }); return; }
     const plan = this.getPlan();
-    if (this.attemptsToday() >= plan.dailyApplies) {
+    const cap = this.dailyCap();
+    if (this.attemptsToday() >= cap) {
       const split = this.attemptsSummary();
-      this.patchApp(appId, {}, { type: 'limit', message: `Daily limit of ${plan.dailyApplies} reached on the ${plan.label} plan${split ? ` (today: ${split})` : ''}` });
+      const why = cap < plan.dailyApplies ? `your daily limit of ${cap}` : `the ${plan.label} plan's daily limit of ${cap}`;
+      this.patchApp(appId, {}, { type: 'limit', message: `Not sent: ${why} is reached${split ? ` (today: ${split})` : ''}. It stays here for tomorrow.` });
       return;
     }
     const campaign = app.campaignId ? this.campaign(app.campaignId) : null;
+    if (campaign && this.attemptsToday(campaign.id) >= (Number(campaign.dailyLimit) || 25)) {
+      this.patchApp(appId, {}, { type: 'limit', message: `Not sent: "${campaign.name}" reached its own limit of ${Number(campaign.dailyLimit) || 25} a day. It stays here for tomorrow.` });
+      return;
+    }
+    // Same duplicate guard and per-company cap as the campaign search, re-checked at the moment of applying
+    // (the review queue can hold several roles at one company).
+    if (!force && this.alreadyHandled({ ...app.job, id: app.jobId }, app.profileId || (campaign && campaign.profileId), { excludeAppId: appId })) {
+      this.patchApp(appId, { status: 'skipped' }, { type: 'limit', message: `Skipped: you already applied to this job, or to ${app.job.company || 'this company'} twice in the last 30 days.` });
+      return;
+    }
     // This application's own profile: the snapshot a phone job carried, else the profile it was queued for (main by default).
     const owned = app.profile && app.profile.values
       ? { id: app.profileId || 'main', label: app.profile.label || 'Profile', values: app.profile.values }
@@ -604,4 +675,4 @@ class CampaignManager {
   }
 }
 
-module.exports = { CampaignManager, sourceStats };
+module.exports = { CampaignManager, sourceStats, localDay };

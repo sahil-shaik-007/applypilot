@@ -7,13 +7,16 @@
 //
 // Parity checks (campaigns, review queue, cancel window, tailored PDF, referrals, tracker import) use
 // fixture AI responses and a stub in-app filler, so no Anthropic key or phone is needed.
-// Runs Microsoft Edge (playwright-core, channel 'msedge') as an iPhone-sized touch device (390x844).
+// Runs Microsoft Edge (or Chrome where Edge isn't installed; AP_E2E_CHANNEL overrides) as an iPhone-sized touch device (390x844).
 // Screenshots go to docs/screenshots/web-*.png. Every screen is also checked for horizontal overflow at 360px.
 import { chromium } from 'playwright-core';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+
+const CHANNEL = process.env.AP_E2E_CHANNEL
+  || (process.platform === 'win32' || fs.existsSync('/Applications/Microsoft Edge.app') || fs.existsSync('/usr/bin/microsoft-edge') ? 'msedge' : 'chrome');
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(here, '../../..');
@@ -60,7 +63,7 @@ async function main() {
   if (!health || !health.ok) { console.error(`Server not reachable at ${BASE}/api/health. Start it first (see header).`); process.exit(2); }
   console.log(`ApplyPilot web e2e → ${BASE} (server v${health.version})\n`);
 
-  const browser = await chromium.launch({ channel: 'msedge', headless: !HEADED });
+  const browser = await chromium.launch({ channel: CHANNEL, headless: !HEADED });
   const context = await browser.newContext({
     viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true,
     userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1 Edg/130',

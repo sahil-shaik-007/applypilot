@@ -4,6 +4,8 @@ const listeners = new Set();
 ipcRenderer.on('event', (_e, msg) => listeners.forEach((fn) => { try { fn(msg.channel, msg.payload); } catch {} }));
 
 contextBridge.exposeInMainWorld('api', {
+  // 'darwin' | 'win32' | 'linux': the layout keeps clear of that OS's window controls.
+  platform: process.platform,
   // Every call resolves to data or throws with a readable message.
   call: async (channel, ...args) => {
     const r = await ipcRenderer.invoke(channel, ...args);

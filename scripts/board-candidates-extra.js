@@ -1,0 +1,143 @@
+// Candidate boards for the "extra" ATS connectors (Workday, Eightfold, Oracle, Darwinbox, Keka,
+// Zoho Recruit, Freshteam, Personio, Teamtailor, Breezy, BambooHR, JazzHR, Pinpoint, Rippling).
+// `node scripts/verify-boards.js` checks every candidate live through its connector and writes the
+// ones that answer with open jobs to electron/data/boards-extra.json. Add candidates here, never there.
+
+// Indian companies (and Indian arms of global ones). Most use a single slug across HRMS tools, so the
+// same list is tried on Darwinbox, Keka, Freshteam and Zoho Recruit; only real tenants survive.
+const INDIA_SLUGS = [
+  'nobroker', 'jsw', 'jswsteel', 'adani', 'vedanta', 'mahindra', 'bharatpe', 'swiggy', 'zomato', 'paytm', 'bigbasket', 'cars24',
+  'upgrad', 'unacademy', 'meesho', 'olaelectric', 'delhivery', 'nykaa', 'lenskart', 'dream11', 'cred', 'groww', 'zepto',
+  'tataplay', 'tatacapital', 'tatadigital', 'apollohospitals', 'maxhealthcare', 'adityabirla', 'jindal', 'jspl', 'ultratech',
+  'dalmiabharat', 'piramal', 'sunpharma', 'cipla', 'lupin', 'glenmark', 'torrentpharma', 'zyduslife', 'biocon', 'bajajfinserv',
+  'heromotocorp', 'tvsmotor', 'ashokleyland', 'eichermotors', 'royalenfield', 'mrf', 'apollotyres', 'ceat', 'havells', 'polycab',
+  'voltas', 'bluestar', 'godrej', 'marico', 'dabur', 'emami', 'asianpaints', 'bergerpaints', 'pidilite', 'titan', 'ltimindtree',
+  'hexaware', 'mphasis', 'coforge', 'persistent', 'zensar', 'birlasoft', 'kpit', 'tataelxsi', 'cyient', 'tatatechnologies', 'ltts',
+  'sasken', 'happiestminds', 'infoedge', 'makemytrip', 'oyo', 'rapido', 'urbancompany', 'practo', 'pharmeasy', 'policybazaar',
+  'phonepe', 'razorpay', 'juspay', 'chargebee', 'browserstack', 'postman', 'innovaccer', 'sprinklr', 'druva', 'sharechat',
+  'licious', 'boat', 'mamaearth', 'purplle', 'firstcry', 'spinny', 'zetwerk', 'moglix', 'ofbusiness', 'udaan', 'jupiter', 'slice',
+  'khatabook', 'vedantu', 'physicswallah', 'eruditus', 'simplilearn', 'greatlearning', 'scaler', 'apna', 'wingify', 'webential',
+  'hr', 'zeta', 'cleartax', 'clevertap', 'moengage', 'leadsquared', 'capillary', 'darwinbox', 'keka', 'zoho', 'freshworks',
+  'hasura', 'atlan', 'whatfix', 'mindtickle', 'yellowai', 'haptik', 'gupshup', 'exotel', 'knowlarity', 'acko', 'digit', 'navi',
+  'indmoney', 'smallcase', 'zerodha', 'upstox', 'angelone', 'dhan', 'cashfree', 'pinelabs', 'mswipe', 'bharatmatrimony', 'naukri',
+  'ather', 'atherenergy', 'simpleenergy', 'agnikul', 'skyroot', 'pixxel', 'ideaforge', 'tonbo', 'tejas', 'tejasnetworks', 'sterlite',
+  'hfcl', 'dixon', 'amber', 'kaynes', 'syrma', 'bel', 'lntecc', 'kec', 'kalpataru', 'thermax', 'cummins', 'kirloskar', 'bharatforge',
+  'sona', 'sonacomstar', 'uno', 'unominda', 'minda', 'motherson', 'endurance', 'lumax', 'subros', 'jbm', 'jbmgroup',
+];
+
+// Display names for slugs that the ATS feed doesn't name (unknown slugs keep the ATS-reported name).
+const NAMES = {
+  hr: 'Keka', keka: 'Keka', cars24: 'Cars24', jupiter: 'Jupiter', webential: 'Webential', wingify: 'Wingify', bharatforge: 'Bharat Forge',
+  bharatpe: 'BharatPe', haptik: 'Haptik', upgrad: 'upGrad', zetwerk: 'Zetwerk', instabee: 'Instabee', oatly: 'Oatly', storytel: 'Storytel',
+  canopy: 'Canopy', hollandandbarrett: 'Holland & Barrett', thortful: 'thortful', rippling: 'Rippling', personio: 'Personio', mojotech: 'MojoTech',
+};
+const named = (slug) => (NAMES[slug] ? { slug, name: NAMES[slug] } : { slug });
+
+module.exports = {
+  workday: [
+    // Seen posting Graduate Engineer Trainee / early-career roles in India
+    'https://ingrammicro.wd5.myworkdayjobs.com/IngramMicro',
+    'https://rockwellautomation.wd1.myworkdayjobs.com/External-Rockwell-Automation-Early-Careers',
+    'https://rockwellautomation.wd1.myworkdayjobs.com/External_Rockwell_Automation',
+    'https://hillenbrand.wd3.myworkdayjobs.com/global',
+    'https://pitneybowes.wd1.myworkdayjobs.com/PBCareers',
+    'https://flsmidth.wd3.myworkdayjobs.com/FLS_Global',
+    // Large employers with Indian engineering / technology centres
+    'https://salesforce.wd12.myworkdayjobs.com/External_Career_Site',
+    'https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite',
+    'https://accenture.wd103.myworkdayjobs.com/AccentureCareers',
+    'https://adobe.wd5.myworkdayjobs.com/external_experienced',
+    'https://intel.wd1.myworkdayjobs.com/External',
+    'https://dell.wd1.myworkdayjobs.com/External',
+    'https://hp.wd5.myworkdayjobs.com/ExternalCareerSite',
+    'https://philips.wd3.myworkdayjobs.com/jobs-and-careers',
+    'https://mastercard.wd1.myworkdayjobs.com/CorporateCareers',
+    'https://walmart.wd5.myworkdayjobs.com/WalmartExternal',
+    'https://target.wd5.myworkdayjobs.com/targetcareers',
+    'https://micron.wd1.myworkdayjobs.com/External',
+    'https://amat.wd1.myworkdayjobs.com/External',
+    'https://analogdevices.wd1.myworkdayjobs.com/External',
+    'https://nxp.wd3.myworkdayjobs.com/careers',
+    'https://cadence.wd1.myworkdayjobs.com/External_Careers',
+    'https://synopsys.wd1.myworkdayjobs.com/careers',
+    'https://boeing.wd1.myworkdayjobs.com/EXTERNAL_CAREERS',
+    'https://cat.wd5.myworkdayjobs.com/CaterpillarCareers',
+    'https://shell.wd3.myworkdayjobs.com/ShellCareers',
+    'https://chevron.wd5.myworkdayjobs.com/jobs',
+    'https://kla.wd1.myworkdayjobs.com/Search',
+    'https://marvell.wd1.myworkdayjobs.com/MarvellCareers2',
+    'https://lamresearch.wd1.myworkdayjobs.com/LAM',
+    'https://broadcom.wd1.myworkdayjobs.com/External_Career',
+    'https://medtronic.wd1.myworkdayjobs.com/MedtronicCareers',
+    'https://stryker.wd1.myworkdayjobs.com/StrykerCareers',
+    'https://3m.wd1.myworkdayjobs.com/Search',
+    'https://jci.wd5.myworkdayjobs.com/JCI',
+    'https://ciena.wd5.myworkdayjobs.com/Careers',
+    'https://pwc.wd3.myworkdayjobs.com/Global_Experienced_Careers',
+    'https://baxter.wd1.myworkdayjobs.com/baxter',
+    'https://thermofisher.wd5.myworkdayjobs.com/ThermoFisherCareers',
+    'https://gehc.wd5.myworkdayjobs.com/GEHC_ExternalSite',
+    'https://gevernova.wd5.myworkdayjobs.com/Vernova_ExternalSite',
+    'https://geaerospace.wd5.myworkdayjobs.com/GE_ExternalSite',
+    'https://trimble.wd1.myworkdayjobs.com/TrimbleCareers',
+    'https://autodesk.wd1.myworkdayjobs.com/Ext',
+    'https://workday.wd5.myworkdayjobs.com/Workday',
+    'https://paypal.wd1.myworkdayjobs.com/jobs',
+    'https://statestreet.wd1.myworkdayjobs.com/Global',
+    'https://kenvue.wd5.myworkdayjobs.com/KenvueCareers',
+    'https://pfizer.wd1.myworkdayjobs.com/PfizerCareers',
+    'https://novartis.wd3.myworkdayjobs.com/Novartis_Careers',
+    'https://gsk.wd5.myworkdayjobs.com/GSKCareers',
+    'https://aptiv.wd5.myworkdayjobs.com/APTIV_CAREERS',
+    'https://carrier.wd5.myworkdayjobs.com/jobs',
+    'https://globalhr.wd5.myworkdayjobs.com/REC_RTX_Ext_Gateway',
+    'https://westerndigital.wd1.myworkdayjobs.com/WD',
+    'https://redhat.wd5.myworkdayjobs.com/jobs',
+    'https://motorolasolutions.wd5.myworkdayjobs.com/Careers',
+    'https://wabtec.wd1.myworkdayjobs.com/wabtec_careers',
+    'https://harman.wd3.myworkdayjobs.com/HARMAN',
+    'https://zebra.wd1.myworkdayjobs.com/Zebra_Careers',
+    'https://keysight.wd5.myworkdayjobs.com/Keysight',
+    'https://emerson.wd5.myworkdayjobs.com/Emerson_Careers',
+    'https://danaher.wd1.myworkdayjobs.com/DanaherJobs',
+    'https://ssctech.wd5.myworkdayjobs.com/SSCTechnologies',
+    'https://fis.wd5.myworkdayjobs.com/SearchJobs',
+    'https://bnymellon.wd5.myworkdayjobs.com/BNY',
+    'https://morganstanley.wd5.myworkdayjobs.com/External',
+  ].map((url) => ({ url })),
+
+  eightfold: [
+    { slug: 'microsoft', name: 'Microsoft', host: 'apply.careers.microsoft.com', domain: 'microsoft.com' },
+    { slug: 'qualcomm', name: 'Qualcomm', host: 'careers.qualcomm.com', domain: 'qualcomm.com' },
+    { slug: 'paypal', name: 'PayPal', host: 'paypal.eightfold.ai', domain: 'paypal.com' },
+    { slug: 'nutanix', name: 'Nutanix', host: 'nutanix.eightfold.ai', domain: 'nutanix.com' },
+    { slug: 'aexp', name: 'American Express', host: 'aexp.eightfold.ai', domain: 'aexp.com' },
+    { slug: 'amd', name: 'AMD', host: 'careers.amd.com', domain: 'amd.com' },
+    { slug: 'starbucks', name: 'Starbucks', host: 'starbucks.eightfold.ai', domain: 'starbucks.com' },
+    { slug: 'vodafone', name: 'Vodafone', host: 'vodafone.eightfold.ai', domain: 'vodafone.com' },
+    { slug: 'bayer', name: 'Bayer', host: 'bayer.eightfold.ai', domain: 'bayer.com' },
+    { slug: 'eaton', name: 'Eaton', host: 'eaton.eightfold.ai', domain: 'eaton.com' },
+  ],
+
+  oracle: [
+    { slug: 'jpmc', name: 'JPMorganChase', host: 'jpmc.fa.oraclecloud.com', siteNumber: 'CX_1001' },
+    { slug: 'oracle', name: 'Oracle', host: 'eeho.fa.us2.oraclecloud.com', siteNumber: 'CX_45001' },
+  ],
+
+  darwinbox: INDIA_SLUGS.map(named),
+  keka: INDIA_SLUGS.map(named),
+  freshteam: INDIA_SLUGS.map(named),
+  zohorecruit: [
+    { slug: 'zohocorp', name: 'Zoho', host: 'careers.zohocorp.com' },
+    ...INDIA_SLUGS.flatMap((slug) => [{ slug, host: `${slug}.zohorecruit.in` }, { slug, host: `${slug}.zohorecruit.com` }]),
+  ],
+
+  // Mostly European / US companies; examples kept from each connector plus well-known users.
+  personio: ['personio', 'tado', 'flix', 'celonis', 'staffbase', 'sennder', 'raisin', 'commercetools', 'contentful', 'pitch'].map(named),
+  teamtailor: ['instabee', 'kry', 'einride', 'voi', 'mentimeter', 'sinch', 'truecaller', 'epidemicsound', 'storytel', 'oatly'].map(named),
+  breezy: ['acme', 'buffer', 'toggl', 'doist', 'zapier', 'hotjar', 'remote', 'close', 'convertkit', 'wildbit'].map(named),
+  bamboohr: ['canopy', 'bamboohr', 'podium', 'pluralsight', 'lucid', 'qualtrics', 'domo', 'vivint', 'weave', 'entrata'].map(named),
+  jazzhr: ['mojotech', 'thoughtbot', 'sparkbox', 'viget', 'carbonfive', 'hashrocket', 'gorillalogic', 'smartlogic'].map(named),
+  pinpoint: ['hollandandbarrett', 'pinpoint', 'wise', 'bulb', 'gymshark', 'thortful', 'trainline'].map(named),
+  rippling: ['rippling', 'cohere', 'ramp', 'mercury', 'vanta', 'loom', 'whatnot', 'pilot'].map(named),
+};

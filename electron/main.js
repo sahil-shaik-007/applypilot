@@ -79,13 +79,14 @@ const SETTINGS_EDITABLE = new Set([
 function getPlan() { return license.currentPlan(store.license.get()); }
 
 function companies() {
-  let base = {};
-  try { base = require('./data/companies.json'); } catch {}
+  const base = require('./connectors').bundledBoards();
   const custom = store.settings.get().customCompanies || {};
   const out = {};
   for (const k of new Set([...Object.keys(base), ...Object.keys(custom)])) {
     const seen = new Set();
-    out[k] = [...(base[k] || []), ...(custom[k] || [])].filter((c) => c && c.slug && !seen.has(c.slug) && seen.add(c.slug));
+    // Workday boards are identified by their career-site URL, the others by slug (+ host).
+    const key = (c) => c && String(c.url || (c.host ? `${c.host}/${c.slug || ''}` : c.slug) || '').toLowerCase();
+    out[k] = [...(base[k] || []), ...(custom[k] || [])].filter((c) => key(c) && !seen.has(key(c)) && seen.add(key(c)));
   }
   return out;
 }
@@ -158,8 +159,11 @@ function createWindow() {
     show: false,
     title: 'ApplyPilot',
     icon: getIcon(),
+    // The native window controls draw on top of the page: macOS traffic lights top-left, the
+    // Windows/Linux overlay top-right. src/styles.css keeps content out of both (data-platform).
     titleBarStyle: 'hidden',
     titleBarOverlay: { color: '#0a0a0a', symbolColor: '#a3a3a3', height: 40 },
+    ...(process.platform === 'darwin' ? { trafficLightPosition: { x: 16, y: 13 } } : {}),
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'),
       contextIsolation: true,
@@ -246,7 +250,7 @@ function registerIpc() {
     qa: store.qa.get().items,
     activity: store.activity.get().items.slice(0, 200),
     plan: getPlan(),
-    connectors: listConnectors(getSettings().keys),
+    connectors: listConnectors(getSettings().keys, { companies: companies(), careerPages: store.careerPages.get().items }),
     aiModels: ai.MODELS,
     countries: COUNTRIES,
     platformUsage: store.platforms.get().used,
@@ -256,7 +260,7 @@ function registerIpc() {
 
   handle('platforms:list', () => { try { return require('./data/platforms.json'); } catch { return []; } });
   handle('platforms:markUsed', (id) => store.platforms.update((d) => { d.used[id] = new Date().toISOString(); return d.used; }));
-  handle('connectors:list', () => listConnectors(getSettings().keys));
+  handle('connectors:list', () => listConnectors(getSettings().keys, { companies: companies(), careerPages: store.careerPages.get().items }));
   handle('companies:counts', () => Object.fromEntries(Object.entries(companies()).map(([k, v]) => [k, v.length])));
 
   // settings
@@ -284,7 +288,7 @@ function registerIpc() {
   });
   handle('settings:setKey', (name, value) => {
     store.settings.update((s) => { s.keys = { ...(s.keys || {}), [name]: enc((value || '').trim()) }; });
-    return { settings: publicSettings(), connectors: listConnectors(getSettings().keys) };
+    return { settings: publicSettings(), connectors: listConnectors(getSettings().keys, { companies: companies(), careerPages: store.careerPages.get().items }) };
   });
 
   // profile
@@ -685,7 +689,7 @@ function registerIpc() {
     const diag = {
       generatedAt: new Date().toISOString(), version: app.getVersion(), electron: process.versions.electron, platform: `${os.platform()} ${os.release()} ${process.arch}`,
       plan: getPlan().plan, settings: { ...s, keys: Object.fromEntries(Object.keys(s.keys || {}).map((k) => [k, s.keys[k] ? 'set' : ''])), windowState: undefined },
-      counts, applicationsByStatus: byStatus, connectors: listConnectors(getSettings().keys).map((c) => ({ id: c.id, ready: c.ready })),
+      counts, applicationsByStatus: byStatus, connectors: listConnectors(getSettings().keys, { companies: companies(), careerPages: store.careerPages.get().items }).map((c) => ({ id: c.id, ready: c.ready })),
       cloud: cloud ? (({ linked, serverUrl, lastSyncAt, lastError }) => ({ linked, serverUrl, lastSyncAt, lastError }))(cloud.status()) : null,
       recentLog: logLines.slice(-300),
       note: 'Contains no profile, resume, application contents, API keys or license key.',

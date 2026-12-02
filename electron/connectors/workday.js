@@ -162,6 +162,7 @@ module.exports = {
     const loc = String(location || '').trim();
     const useLoc = loc && !/^(remote|anywhere|worldwide|any)$/i.test(loc) && !/[,/]/.test(loc);
     let failed = 0;
+    let lastError = null;
     const lists = await pool(boards, 8, async (b) => {
       try {
         if (!useLoc) return (await fetchBoard(b, { query: query || '', max: 60 })).jobs;
@@ -171,9 +172,11 @@ module.exports = {
         ]);
         const seen = new Set();
         return [...a.jobs, ...c.jobs].filter((j) => !seen.has(j.id) && seen.add(j.id));
-      } catch (e) { failed++; throw e; }
+      } catch (e) { failed++; lastError = e; throw e; }
     });
     if (failed && ctx.log) ctx.log(`workday: ${failed}/${boards.length} boards failed to load`);
+    // Every board failing is an outage or rate limit, not "no jobs"; let the caller report it.
+    if (failed && failed === boards.length && lastError) throw new Error(`all ${failed} Workday boards failed (${lastError.message})`);
     // Multi-location postings only show their first location in the list, so keep them as
     // candidates and re-check the location after the detail call.
     const cand = lists.flat().filter(Boolean)

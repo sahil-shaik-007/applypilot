@@ -661,6 +661,41 @@ async function main() {
     await page.keyboard.press('Escape');
     return code;
   });
+  // Android (edge-to-edge) gets its system-bar sizes as --safe-area-inset-* variables injected by
+  // Capacitor; iOS through env(). Fixed and sticky chrome (top bar, tab bar, sheets) must stay clear
+  // of a 48px status bar / notch and a 34px navigation bar / home indicator, also on a wide screen.
+  await check('safe areas: nothing fixed sits under the status bar, notch or navigation bar', async () => {
+    const bad = [];
+    for (const [w, h] of [[390, 844], [1280, 800]]) {
+      await page.setViewportSize({ width: w, height: h });
+      for (const t of ['home', 'jobs', 'queue', 'applied', 'more']) {
+        await tab(t); await page.waitForTimeout(350);
+        const hits = await page.evaluate(() => {
+          const st = document.documentElement.style;
+          st.setProperty('--safe-area-inset-top', '48px'); st.setProperty('--safe-area-inset-bottom', '34px');
+          st.setProperty('--safe-area-inset-left', '0px'); st.setProperty('--safe-area-inset-right', '0px');
+          const H = innerHeight; const out = [];
+          for (const el of document.querySelectorAll('body *')) {
+            const own = [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()) || /^(BUTTON|INPUT|SELECT|TEXTAREA|IMG|SVG|A)$/.test(el.tagName.toUpperCase());
+            if (!own) continue;
+            let pinned = false;
+            for (let a = el; a && a !== document.body; a = a.parentElement) { const ps = getComputedStyle(a).position; if (ps === 'fixed' || ps === 'sticky') { pinned = true; break; } }
+            if (!pinned) continue; // scrolling content may pass under the bars
+            const r = el.getBoundingClientRect(); const cs = getComputedStyle(el);
+            if (r.width < 1 || r.height < 1 || cs.visibility === 'hidden' || Number(cs.opacity) === 0 || r.bottom <= 0 || r.top >= H) continue;
+            if (r.top < 48 || r.bottom > H - 34) out.push(`${el.tagName.toLowerCase()} "${(el.textContent || '').trim().slice(0, 20)}" ${Math.round(r.top)}-${Math.round(r.bottom)}`);
+            if (out.length >= 3) break;
+          }
+          for (const k of ['top', 'bottom', 'left', 'right']) st.removeProperty(`--safe-area-inset-${k}`);
+          return out;
+        });
+        if (hits.length) bad.push(`${w}px ${t}: ${hits.join('; ')}`);
+      }
+    }
+    await page.setViewportSize({ width: 390, height: 844 });
+    assert(!bad.length, bad.join(' | '));
+  });
+
   await check('platforms directory', async () => {
     await more('platforms');
     await page.locator('[data-testid="platform"]').first().waitFor({ timeout: 15000 });

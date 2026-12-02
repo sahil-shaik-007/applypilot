@@ -20,7 +20,8 @@ function loadConnectors() {
   return cache;
 }
 
-function listConnectors(keys = {}) {
+/** @param ctx {companies?, careerPages?} as passed to searchAll, so `configured` matches what a search runs. */
+function listConnectors(keys = {}, ctx = {}) {
   return loadConnectors().map((c) => ({
     id: c.id,
     name: c.name,
@@ -31,6 +32,8 @@ function listConnectors(keys = {}) {
     requiresKeys: c.requiresKeys || [],
     optionalKeys: c.optionalKeys || [],
     ready: (c.requiresKeys || []).every((k) => !!keys[k]),
+    configured: hasBoards(c, ctx),
+    ...(c.kind === 'ats' && c.id !== 'careerpages' ? { boards: boardList(c, ctx).length } : {}),
   }));
 }
 
@@ -47,20 +50,48 @@ function better(a, b) {
   return (a.description || '').length >= (b.description || '').length ? a : b;
 }
 
+/** Bundled company boards: companies.json (verified by verify-companies.js) + boards-extra.json (verify-boards.js). */
+function bundledBoards() {
+  const read = (f) => { try { return require(path.join(__dirname, '..', 'data', f)); } catch { return {}; } };
+  const a = read('companies.json');
+  const b = read('boards-extra.json');
+  const out = {};
+  for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) out[k] = [...(a[k] || []), ...(b[k] || [])];
+  return out;
+}
+
+// A company-board source with no boards (or Career pages with none added) has nothing to search,
+// so it is left out instead of being reported as "0 jobs".
+function boardList(c, ctx) {
+  const list = ctx.companies && Array.isArray(ctx.companies[c.id]) ? ctx.companies[c.id] : bundledBoards()[c.id];
+  return Array.isArray(list) ? list : [];
+}
+
+function hasBoards(c, ctx) {
+  if (c.id === 'careerpages') return (ctx.careerPages || []).some((p) => p && p.enabled !== false);
+  if (c.kind !== 'ats') return true;
+  return boardList(c, ctx).length > 0;
+}
+
+// Rate limits, outages and timeouts are the source's problem and pass by themselves; they are
+// reported as "temporarily unavailable" rather than as an error.
+const TEMPORARY = /HTTP (408|425|429|5\d\d)\b|timed out|timeout|ETIMEDOUT|ECONNRESET|ECONNREFUSED|ENOTFOUND|EAI_AGAIN|fetch failed|socket hang up|rate.?limit|try again later/i;
+
 /**
  * @param params {query, location, remote, limit}
- * @param opts {sources?: string[], keys, companies, log, onProgress}
+ * @param opts {sources?: string[], keys, companies, careerPages, log, onProgress, timeoutMs}
  */
 async function searchAll(params, opts = {}) {
   const keys = opts.keys || {};
+  const ctx = { keys, companies: opts.companies, careerPages: opts.careerPages || [], log: opts.log || (() => {}) };
   const all = loadConnectors().filter((c) => (c.requiresKeys || []).every((k) => !!keys[k]));
-  const selected = opts.sources && opts.sources.length ? all.filter((c) => opts.sources.includes(c.id)) : all;
+  const selected = (opts.sources && opts.sources.length ? all.filter((c) => opts.sources.includes(c.id)) : all).filter((c) => hasBoards(c, ctx));
   const stats = [];
   const results = await Promise.all(selected.map(async (c) => {
     const t0 = Date.now();
     try {
       const jobs = await Promise.race([
-        c.search({ limit: 60, ...params }, { keys, companies: opts.companies, careerPages: opts.careerPages || [], log: opts.log || (() => {}) }),
+        c.search({ limit: 60, ...params }, ctx),
         new Promise((_, rej) => setTimeout(() => rej(new Error('timed out')), opts.timeoutMs || 90000)),
       ]);
       const list = (jobs || []).filter((j) => j && j.title);
@@ -68,8 +99,10 @@ async function searchAll(params, opts = {}) {
       opts.onProgress && opts.onProgress({ source: c.id, name: c.name, count: list.length });
       return list;
     } catch (e) {
-      stats.push({ id: c.id, name: c.name, count: 0, ms: Date.now() - t0, error: e.message });
-      opts.onProgress && opts.onProgress({ source: c.id, name: c.name, count: 0, error: e.message });
+      const unavailable = TEMPORARY.test(String(e && e.message));
+      const error = unavailable ? `Temporarily unavailable (${String(e.message).replace(/ for https?:\/\/\S+/, '')}). Try again later.` : e.message;
+      stats.push({ id: c.id, name: c.name, count: 0, ms: Date.now() - t0, error, ...(unavailable ? { unavailable: true } : {}) });
+      opts.onProgress && opts.onProgress({ source: c.id, name: c.name, count: 0, error, ...(unavailable ? { unavailable: true } : {}) });
       return [];
     }
   }));
@@ -87,4 +120,4 @@ async function searchAll(params, opts = {}) {
   return { jobs: [...byKey.values()], stats };
 }
 
-module.exports = { loadConnectors, listConnectors, searchAll };
+module.exports = { loadConnectors, listConnectors, searchAll, bundledBoards };

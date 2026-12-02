@@ -1,5 +1,6 @@
 import test, { describe, before, after } from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import { startTestServer } from './helpers.js';
 import { createJobSearch, loadConnectorAggregator } from '../jobs.js';
 import { DEFAULT_LIMITS } from '../config.js';
@@ -56,7 +57,9 @@ describe('job search (stubbed connectors)', () => {
     const r = await t.client().get('/api/jobs/platforms');
     assert.equal(r.status, 200);
     assert.ok(Array.isArray(r.json));
-    assert.equal(r.json.length, 252);
+    // Every entry of the shipped directory (electron/data/platforms.json), currently 800+.
+    assert.equal(r.json.length, JSON.parse(fs.readFileSync(new URL('../../../electron/data/platforms.json', import.meta.url), 'utf8')).length);
+    assert.ok(r.json.length > 800);
     assert.ok(r.json[0].id && r.json[0].name && r.json[0].url);
   });
 });

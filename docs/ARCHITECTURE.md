@@ -49,15 +49,21 @@ module.exports = {
 
 `ctx` = `{ keys, companies, log }`. Build jobs with `makeJob(source, {...})` from `_util.js` (normalised shape: title, company, location, remote, salary*, description, url, applyUrl, ats, atsMeta, tags, postedAt). Use `matchesQuery` / `matchesLocation` when the API can't filter server-side (`matchesLocation` understands aliases such as Bengaluru ↔ Bangalore).
 
-43 connectors in total:
+46 connectors in total:
 
-- **Free (13):** Himalayas, Remote OK, We Work Remotely, Remotive, Arbeitnow, Jobicy, The Muse, HN Who's Hiring, 4 Day Week, Rise, No Fluff Jobs, jobdata API, Working Nomads.
-- **ATS boards and career pages (21):** Greenhouse, Lever, Ashby, Workable, SmartRecruiters, Recruitee (read from `electron/data/companies.json`, 729 verified boards + user-added), plus BambooHR, Breezy HR, Darwinbox, Eightfold, Freshteam, JazzHR, Keka Hire, Oracle Recruiting Cloud, Personio, Pinpoint, Rippling, Teamtailor, Workday, Zoho Recruit and the user's own career pages. Only the first six may ever auto-submit; the rest are search plus assisted filling.
+- **Free (16):** Amazon Jobs, Bundesagentur für Arbeit (Germany, `pc/v6` Jobsuche API), JobTech / Arbetsförmedlingen (Sweden), Landing.jobs, Himalayas, Remote OK, We Work Remotely, Remotive, Arbeitnow, Jobicy, HN Who's Hiring, 4 Day Week, Rise, No Fluff Jobs, jobdata API, Working Nomads.
+- **ATS boards and career pages (21):** Greenhouse, Lever, Ashby, Workable, SmartRecruiters, Recruitee (`electron/data/companies.json`, 729 verified boards), plus BambooHR, Breezy HR, Darwinbox, Eightfold, Freshteam, JazzHR, Keka Hire, Oracle Recruiting Cloud, Personio, Pinpoint, Rippling, Teamtailor, Workday, Zoho Recruit (`electron/data/boards-extra.json`, 37 verified boards) and the user's own career pages. User-added companies are merged on top. Only the first six may ever auto-submit; the rest are search plus assisted filling.
 - **Keyed (9):** JSearch (RapidAPI and OpenWeb Ninja), Adzuna, Jooble, Reed, USAJOBS, Careerjet, SerpApi Google Jobs, Findwork. They appear as "not connected" until the user pastes a key in Settings → Job sources.
+
+A board source with no companies (today Breezy HR and Darwinbox, whose portals answer automated requests with a Cloudflare block), and Career pages with none added, is skipped: it isn't searched, counted or listed. The Muse was removed in 1.10.2: its API now sits behind a Cloudflare bot challenge.
+
+**Query matching** (`matchesQuery` / `queryTerms` in `_util.js`): every role word of the query must be in the title (or title + tags), with word stems ("engineering" ↔ "Engineer"). Entry-level words (graduate, trainee, fresher, junior, intern, apprentice, campus, GET/PGET…) are synonyms: the posting must be entry level by any of its usual names ("Graduate Engineer Trainee", "Engineer Trainee", "GET - Production", "Junior Engineer", "Software Dev Engineer I", "University" hires). APIs that only take one keyword get `queryTerms(q).anchor`; the full query is applied locally.
+
+**Source status:** a source that throws is reported per search. Rate limits, outages and timeouts (HTTP 408/425/429/5xx, network errors) carry `unavailable: true` and show as an amber "busy" badge; anything else is a red error.
 
 To add a source: drop a file in the folder, run `node scripts/test-connectors.js --only <id>`.
 
-To add company boards: add slugs to `scripts/company-candidates.js` and run `node scripts/verify-companies.js` (verifies each against the live ATS API and rewrites `companies.json`).
+To add company boards: for Greenhouse, Lever, Ashby, Workable, SmartRecruiters and Recruitee add slugs to `scripts/company-candidates.js` and run `node scripts/verify-companies.js`; for the other ATSs add candidates to `scripts/board-candidates-extra.js` and run `node scripts/verify-boards.js [--only workday] [--add]`. Both check every candidate against the live ATS and keep only boards with open jobs. Workday throttles bursts per data centre (`wd1`, `wd5`, …), so verify it on its own and use `--add` to merge later runs.
 
 ## Auto-apply engine (`electron/apply/`)
 
@@ -105,6 +111,12 @@ Debounced, atomic (`tmp` + `rename`) JSON collections in `<user-data folder>/dat
 - `components/ui.jsx` — design system primitives; `components/jobs.jsx` — job card, detail drawer, AI results.
 - `pages/` — Dashboard, Jobs, Campaigns, ReviewQueue, Applications, Resumes, Profile, QA, Platforms, AIStudio, Settings, Onboarding.
 - `styles.css` — design tokens modelled on trustmrr.com/acquire: `#0a0a0a` background, Inconsolata, `rgb(26,45,58)` premium cards with the `premium-streak` shimmer, 10 px radii, uppercase 10 px labels, pill badges, gradient CTA.
+
+### Layout rule: never under the OS chrome
+
+- **Desktop:** the window has no title bar (`titleBarStyle: 'hidden'`), so the OS draws its controls over the top 40 px: macOS traffic lights top-left (pinned at `trafficLightPosition` 16, 13, about 84 × 40 kept clear), the Windows/Linux `titleBarOverlay` top-right (about 144 × 40). `preload.js` exposes `api.platform`, `main.jsx` sets `<html data-platform>`, and the "native window controls" block in `styles.css` keeps the sidebar, drawers and dialogs out of that OS's zone. Anything new that is pinned to the top of the window must stay out of both zones.
+- **Phone and web (`web/client`):** every edge-anchored element uses `--safe-top/-bottom/-left/-right`, which read Capacitor's injected `--safe-area-inset-*` (Android edge-to-edge) and fall back to `env(safe-area-inset-*)` (iOS, browsers).
+- **Guards:** `scripts/e2e.js` checks every page at 4 window sizes plus onboarding, a drawer and a dialog against both desktop zones, and where macOS really draws the traffic lights; `web/client/e2e/mobile.e2e.mjs` checks fixed and sticky chrome against a simulated 48 px status bar and 34 px navigation bar on phone and wide layouts.
 
 ## Trial
 

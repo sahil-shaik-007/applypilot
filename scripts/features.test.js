@@ -266,6 +266,33 @@ function mockServer(port) {
     assert.strictEqual(makeJob('t', { externalId: '2', url: 'https://jobs.lever.co/a/1' }).ats, 'lever');
   });
 
+  const { matchesQuery } = require(path.join(ROOT, 'electron', 'connectors', '_util'));
+  const m = (title, q) => matchesQuery({ title, tags: [] }, q);
+  await check('entry-level searches match every usual wording of the role', () => {
+    const q = 'graduate engineer trainee';
+    for (const t of ['Graduate Engineer Trainee - Mechanical', 'Engineer Trainee', 'Trainee Engineer (Electrical)', 'GET - Production', 'PGET Electrical', 'Junior Software Engineer', 'Engineering Intern', 'Software Dev Engineer I, University Talent']) {
+      assert.ok(m(t, q), `should match: ${t}`);
+    }
+    for (const t of ['Senior Software Engineer', 'Software Engineer II', 'Graduate Trainee - Operations', 'Get Started: Sales Engineer']) {
+      assert.ok(!m(t, q), `should not match: ${t}`);
+    }
+    assert.ok(m('Summer Internship 2027', 'intern') && m('Fresher - Customer Support', 'fresher') && !m('Analyst', 'fresher'));
+  });
+  await check('ordinary searches still need every role word (with word stems)', () => {
+    assert.ok(m('Senior Backend Engineer', 'backend engineer') && m('Data Engineer', 'data engineering') && m('Frontend Developer', 'front end'));
+    assert.ok(!m('Backend Engineer', 'java developer') && !m('GET - Production', 'software engineer'));
+  });
+
+  const agg = require(path.join(ROOT, 'electron', 'connectors'));
+  await check('board sources with no companies are not searched or counted', async () => {
+    const list = agg.listConnectors({}, { companies: { workday: [] }, careerPages: [] });
+    assert.strictEqual(list.find((c) => c.id === 'workday').configured, false);
+    assert.strictEqual(list.find((c) => c.id === 'careerpages').configured, false);
+    assert.ok(list.find((c) => c.id === 'greenhouse').boards > 100);
+    const r = await agg.searchAll({ query: 'x' }, { sources: ['workday', 'careerpages'], companies: { workday: [] }, careerPages: [] });
+    assert.deepStrictEqual(r.stats, []);
+  });
+
   console.log(`\n${passed} passed, ${failures.length} failed`);
   process.exitCode = failures.length ? 1 : 0;
 })();

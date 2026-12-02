@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Search, MapPin, Loader2, Check, CircleAlert, SearchX, Rocket, Sparkles } from 'lucide-react';
+import { Search, MapPin, Loader2, Check, CircleAlert, Clock, SearchX, Rocket, Sparkles } from 'lucide-react';
 import { useApp } from '../lib/store';
 import { Button, Seg, Empty, Switch, Progress, PeriodPicker } from '../components/ui';
 import { JobCard, JobDrawer, AUTO_ATS } from '../components/jobs';
@@ -46,7 +46,7 @@ export default function Jobs({ params }) {
   const [discovery, setDiscovery] = useState(null);
   const [sort, setSort] = useState('score');
   const searchId = useRef(null);
-  const free = app.connectors.filter((c) => c.ready);
+  const free = app.connectors.filter((c) => c.ready && c.configured !== false);
 
   useEffect(() => { app.run('jobs:list', [{ limit: 600 }]).then(setJobs).catch(() => {}); }, []); // eslint-disable-line
   useEffect(() => app.onSearchProgress((p) => { if (p.searchId === searchId.current) setProgress((x) => [...x, p]); }), [app]);
@@ -141,8 +141,8 @@ export default function Jobs({ params }) {
             <Progress value={(progress.length / Math.max(1, free.length)) * 100} indeterminate={loading && !progress.length} />
             <div className="chips" style={{ marginTop: 12 }}>
               {(stats || progress).map((p) => (
-                <span key={p.id || p.source} className={`badge ${p.error ? 'red' : p.count ? 'green' : ''}`} title={p.error || ''}>
-                  {p.error ? <CircleAlert size={10} /> : <Check size={10} />}{p.name} · {p.count}
+                <span key={p.id || p.source} className={`badge ${p.unavailable ? 'amber' : p.error ? 'red' : p.count ? 'green' : ''}`} title={p.error || ''}>
+                  {p.unavailable ? <Clock size={10} /> : p.error ? <CircleAlert size={10} /> : <Check size={10} />}{p.name} · {p.unavailable ? 'busy' : p.count}
                 </span>
               ))}
             </div>

@@ -93,7 +93,8 @@ function Sources() {
     const next = on ? [...new Set([...cur, id])] : cur.filter((x) => x !== id);
     app.set({ settings: await app.run('settings:update', [{ enabledSources: next.length === all.length ? null : next }]) });
   };
-  const free = app.connectors.filter((c) => !c.requiresKeys.length);
+  // Company-board sources with no companies have nothing to search; they're hidden until some exist.
+  const free = app.connectors.filter((c) => !c.requiresKeys.length && c.configured !== false);
   const keyed = app.connectors.filter((c) => c.requiresKeys.length);
   return (
     <div className="col" style={{ gap: 22 }}>
@@ -102,7 +103,7 @@ function Sources() {
         <div className="grid g2">
           {free.map((c) => (
             <div key={c.id} className="card" style={{ padding: 14 }}>
-              <div className="row between"><span style={{ fontWeight: 700 }}>{c.name}</span><Switch on={isOn(c.id)} onChange={(v) => toggle(c.id, v)} /></div>
+              <div className="row between"><span style={{ fontWeight: 700 }}>{c.name}{c.boards ? <span className="badge" style={{ marginLeft: 8 }}>{c.boards} {c.boards === 1 ? 'company' : 'companies'}</span> : null}</span><Switch on={isOn(c.id)} onChange={(v) => toggle(c.id, v)} /></div>
               <div className="small muted" style={{ marginTop: 4, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{c.description}</div>
             </div>
           ))}

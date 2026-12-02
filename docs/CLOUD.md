@@ -70,7 +70,7 @@ Authentication is either the session cookie (web) or `Authorization: Bearer <dev
 | `GET /api/blobs/:id` | any | → raw bytes |
 | `DELETE /api/blobs/:id` | any | → `{ ok }` |
 | `GET /api/jobs/search?q=&location=&remote=any\|remote\|onsite&sources=` | any | → `{ jobs: [...normalized Job], stats }`. Public data only, 15-min cache per query, rate-limited |
-| `GET /api/jobs/platforms` | none | → the 252-platform directory |
+| `GET /api/jobs/platforms` | none | → the job-platform directory (838 sites) |
 | `POST /api/devices/link-code` | session | → `{ code, expiresAt }` |
 | `POST /api/devices/redeem` | none | `{ code, name }` → `{ deviceToken, user }` |
 | `GET /api/devices` | session | → `{ devices: [{ id, name, createdAt, lastSeenAt }] }` |

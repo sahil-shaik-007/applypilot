@@ -7,6 +7,7 @@ import { Logo, Empty, Switch } from '../components/ui.jsx';
 import { buildPlatformUrl } from '../lib/apply.js';
 
 const REGIONS = { all: 'All regions', global: 'Global', india: 'India', us: 'USA', uk: 'UK', europe: 'Europe', canada: 'Canada', australia: 'Australia', 'middle-east': 'Middle East', asia: 'Asia', latam: 'LatAm', africa: 'Africa' };
+const CATEGORY_LABELS = { 'fresher-internship': 'freshers & internships', 'company-careers': 'company careers', 'ats-search': 'ATS search trick', 'ai-ml': 'AI / ML', nonprofit: 'non-profit' };
 let cache = null;
 
 export default function Platforms() {
@@ -40,7 +41,7 @@ export default function Platforms() {
         <div className="search-wrap"><MapPin size={16} /><input className="input" style={{ height: 44 }} value={loc} onChange={(e) => setLoc(e.target.value)} placeholder="Location" aria-label="Location" /></div>
         <div className="grid g2">
           <select className="select" value={region} onChange={(e) => setRegion(e.target.value)} aria-label="Region">{Object.entries(REGIONS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select>
-          <select className="select" value={cat} onChange={(e) => setCat(e.target.value)} aria-label="Category">{cats.map((c) => <option key={c} value={c}>{c === 'all' ? 'All categories' : c}</option>)}</select>
+          <select className="select" value={cat} onChange={(e) => setCat(e.target.value)} aria-label="Category">{cats.map((c) => <option key={c} value={c}>{c === 'all' ? 'All categories' : CATEGORY_LABELS[c] || c}</option>)}</select>
         </div>
         <div className="row between" style={{ minHeight: 44 }}><span className="small">Remote only</span><Switch on={remote} onChange={setRemote} label="Remote only" /></div>
         <input className="input" value={text} onChange={(e) => setText(e.target.value)} placeholder="Filter boards…" aria-label="Filter boards" />
@@ -57,7 +58,7 @@ export default function Platforms() {
                   <div className="ellipsis" style={{ fontWeight: 700 }}>{x.name}</div>
                   <div className="row wrap" style={{ gap: 5, marginTop: 3 }}>
                     <span className="badge">{REGIONS[x.region] || x.region}</span>
-                    {x.category && <span className="badge">{x.category}</span>}
+                    {x.category && <span className="badge">{CATEGORY_LABELS[x.category] || x.category}</span>}
                     {x.applyStyle === 'easy-apply' && <span className="badge green"><Zap size={9} />easy apply</span>}
                   </div>
                 </div>

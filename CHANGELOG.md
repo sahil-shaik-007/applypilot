@@ -2,9 +2,28 @@
 
 All notable changes to ApplyPilot. Format based on [Keep a Changelog](https://keepachangelog.com/).
 
-## [Unreleased]
+## [1.10.2] — 2026-12-02
+
+Job search that actually finds jobs: "Graduate Engineer Trainee" in India went from 1 result to about 70 from 9 sources, and no source shows a red error.
+
+### Fixed
+- **Multi-word searches threw away most real postings.** A title had to contain every word typed, so "Graduate Engineer Trainee" missed "Engineer Trainee", "Trainee Engineer", "GET - Production" and "Junior Engineer". Entry-level words (graduate, trainee, fresher, junior, intern, apprentice, campus, GET/PGET, "Engineer I", University hires) now match each other, and word stems match ("engineering" ↔ "Engineer").
+- **14 company-board sources searched nothing.** Workday, Eightfold, Oracle, Keka, Freshteam, Zoho Recruit, Personio, Teamtailor, BambooHR, JazzHR, Pinpoint, Rippling, Breezy and Darwinbox read their companies from `electron/data/boards-extra.json`, which was never shipped, so they returned 0 instantly while counting as sources. The file now holds 37 live-verified companies (Microsoft, Qualcomm, PayPal, JPMorganChase, Salesforce, Philips, Novartis, Shell, PwC, Cars24, Wingify, Bharat Forge, BharatPe, upGrad, Zetwerk, Zoho and more). Adding a custom company to one of these ATSs no longer hides the bundled ones.
+- **Red sources:** jobdata (403: anonymous requests now accept a one-word title only; it sends the most specific word and filters locally), The Muse (removed: its API is behind a Cloudflare bot challenge), Rise (its server answers 504).
+- Rate limits, outages and timeouts are shown as an amber "busy" badge, not a red error; red now means a real problem. Workday reports "busy" when every board is rate-limited instead of a silent 0.
+- Sources with nothing to search (a board source with no companies, Career pages with none added) are no longer searched, counted or listed in Settings.
+
+- **macOS: the window buttons (close / minimize / zoom) covered the ApplyPilot logo.** The window has no title bar, so the OS draws its controls over the page; the layout only made room for the Windows controls (top-right). The traffic lights now sit at a fixed spot (16, 13) and the sidebar starts below them; drawers and dialogs start below the 40px title-bar strip on every OS, so the Windows overlay can't cover a drawer's close button either. The interface knows the OS (`data-platform`) and keeps a clear zone for each.
+- **Android: the phone app's header and tab bar could sit under the status and navigation bars.** Android 15+ draws apps edge to edge, and Capacitor reports the bar sizes as `--safe-area-inset-*` variables that the styles ignored (only iOS's `env()` was read). Both are used now, and the wide-screen rail and logo respect them too.
+- **Regression guards:** the desktop E2E now fails if any text, button, link or icon sits under the macOS or Windows/Linux window controls, on every page at four window sizes plus onboarding, a drawer and a dialog, and checks where macOS really draws the traffic lights. The mobile E2E fails if fixed chrome sits under a 48px status bar / notch or a 34px navigation bar on phone and wide layouts.
+- The desktop app dropped every bundled Workday company (they're identified by URL, not slug) when merging them with your custom companies, so Workday searched nothing.
 
 ### Added
+- **Job platforms directory: 252 → 838 sites.** 586 portals from the worldwide job-portal list (`scripts/data/job-portals-worldwide.json`, 832 rows from `job_portals_worldwide_1.xlsx`), each checked reachable before adding (about 70 dead or misconfigured sites left out; a wrong `/careers` path falls back to the homepage). India now has 403 sites: central and state government boards, PSUs that hire Graduate Engineer Trainees (many through GATE), state PSCs, banks, defence, campus and fresher sites, healthcare, pharma and engineering employers, and the careers sites of large employers. New categories: Company careers, Engineering & manufacturing, Education & research. The Platforms page renders 120 cards at a time with "Show more", and category names read naturally. `node scripts/import-portals.js` re-imports; `node scripts/build-platforms-doc.js` regenerates `docs/JOB_PLATFORMS.md` from the data.
+- **4 new free sources:** Amazon Jobs (every Amazon/AWS role worldwide; 15 entry-level engineering roles in India on the day of release), Bundesagentur für Arbeit (Germany's federal job board, `pc/v6` API), JobTech / Arbetsförmedlingen (Sweden) and Landing.jobs (Europe). 46 sources in total.
+- Settings → Job sources shows how many companies each board source covers.
+- `scripts/verify-boards.js` + `scripts/board-candidates-extra.js`: verify candidate companies for the extra ATSs live and write `boards-extra.json` (`--only`, `--add`, `--dry-run`).
+- Tests: feature units 33 (entry-level matching, stems, unconfigured sources), desktop E2E adds the "Graduate Engineer Trainee in India" search (≥ 5 jobs, no red source) and the Job sources company counts.
 - **One-step launcher:** `start.command` (macOS/Linux) and `start.cmd` (Windows). It identifies the machine, installs Node.js 24 if needed (checksum-verified, per user), installs dependencies and rebuilds the interface only when something changed or the folder was set up on another OS or processor, then starts ApplyPilot in the background. It never opens a second copy: a running app is brought to the front, and simultaneous launches start one app. Options: `--status`, `--stop`, `--foreground`, `--rebuild`.
 
 ## [1.10.1] — 2026-11-30

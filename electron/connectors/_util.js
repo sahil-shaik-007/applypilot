@@ -47,16 +47,53 @@ function htmlToText(html) {
     .trim();
 }
 
-// Loose relevance test: every word of the query must appear in the title (or, failing that,
-// all words appear somewhere in title + tags). Keeps results on-target for multi-word roles.
+// Query words that only say "entry level". Employers word it many ways ("Graduate Engineer Trainee",
+// "Engineer Trainee", "GET - Mechanical", "Junior Engineer"), so these words match each other
+// instead of all being required.
+const ENTRY_WORDS = new Set(['graduate', 'graduates', 'grad', 'grads', 'newgrad', 'trainee', 'trainees', 'fresher', 'freshers',
+  'entry', 'junior', 'jr', 'intern', 'interns', 'internship', 'internships', 'apprentice', 'apprentices', 'apprenticeship',
+  'campus', 'get', 'gets', 'pget', 'gt', 'nqt', 'beginner']);
+const ENTRY_TITLE = /\b(graduates?|grads?|trainees?|freshers?|entry[\s-]*level|junior|jr\.?|interns?|internships?|apprentices?|apprenticeship|campus|university|early[\s-]*careers?|new[\s-]*grads?|nqt|beginners?|0\s*[-–]\s*[12]\s*(?:years?|yrs))\b/i;
+// Case-sensitive: "GET" (Graduate Engineer Trainee), not "get"; and the level-one titles large
+// employers use for new graduates ("Software Dev Engineer I", "Data Analyst 1", "SDE-1").
+const ENTRY_ACRONYM = /\b(GETs?|PGETs?|GTs?)\b|\b(?:Engineer|Developer|Analyst|Scientist|Associate|Technician|Consultant)\s+(?:I|1)\b(?![IV\d.])|\bSDE[\s-]?(?:I|1)\b(?![IV\d])/;
+const QUERY_STOP = new Set(['and', 'or', 'the', 'an', 'in', 'at', 'for', 'of', 'with', 'to', 'on', 'job', 'jobs', 'role', 'roles',
+  'position', 'positions', 'opening', 'openings', 'vacancy', 'vacancies', 'hiring', 'level', 'career', 'careers', 'early', 'new', 'program', 'programme']);
+
+/** Splits a search into role words (all must match) and entry-level words (any synonym matches). */
+function queryTerms(query) {
+  const words = String(query || '').toLowerCase().split(/[^a-z0-9+#.]+/).filter((w) => w.length > 1);
+  const entry = words.filter((w) => ENTRY_WORDS.has(w));
+  const role = words.filter((w) => !ENTRY_WORDS.has(w) && !QUERY_STOP.has(w));
+  // One word for APIs that only accept a single keyword: the most specific one.
+  const anchor = role.slice().sort((a, b) => b.length - a.length)[0] || entry.find((w) => /trainee|graduate|intern|apprentice|fresher/.test(w)) || entry[0] || '';
+  return { words, role, entry, anchor, roleQuery: role.join(' ') };
+}
+
+function wordIn(text, w) {
+  if (text.includes(w)) return true;
+  // "engineering" in the query also matches "Engineer" in the title
+  return w.length >= 6 && text.split(/[^a-z0-9+#.]+/).some((t) => t.length >= 5 && w.startsWith(t));
+}
+
+function isEntryLevel(job) {
+  const t = `${job.title || ''} ${(job.tags || []).join(' ')}`;
+  return ENTRY_TITLE.test(t) || ENTRY_ACRONYM.test(job.title || '');
+}
+
+// Relevance test: every role word of the query must appear in the title (or in title + tags), and
+// when the query asks for an entry-level role, the posting must be one by any of its usual names.
 function matchesQuery(job, query) {
   if (!query) return true;
-  const words = query.toLowerCase().split(/[^a-z0-9+#.]+/).filter((w) => w.length > 1);
+  const { words, role, entry } = queryTerms(query);
   if (!words.length) return true;
-  const title = (job.title || '').toLowerCase();
-  if (words.every((w) => title.includes(w))) return true;
+  if (entry.length && !isEntryLevel(job)) return false;
+  if (!role.length) return entry.length > 0;
+  // "GET" / "PGET" are Graduate / Post-Graduate Engineer Trainee
+  const title = `${job.title || ''}${/\bP?GETs?\b/.test(job.title || '') ? ' graduate engineer trainee' : ''}`.toLowerCase();
+  if (role.every((w) => wordIn(title, w))) return true;
   const hay = `${title} ${(job.tags || []).join(' ')}`.toLowerCase();
-  return words.every((w) => hay.includes(w));
+  return role.every((w) => wordIn(hay, w));
 }
 
 // City / region aliases so "Bengaluru" also matches "Bangalore", "NYC" matches "New York", etc.
@@ -173,4 +210,4 @@ async function pool(items, concurrency, fn) {
   return out;
 }
 
-module.exports = { UA, fetchJson, fetchText, htmlToText, matchesQuery, matchesLocation, makeJob, detectAts, hostOnAts, httpUrl, ATS_HOSTS, pool };
+module.exports = { UA, fetchJson, fetchText, htmlToText, matchesQuery, queryTerms, isEntryLevel, matchesLocation, makeJob, detectAts, hostOnAts, httpUrl, ATS_HOSTS, pool };

@@ -1,0 +1,7490 @@
+[
+ {
+  "sheet": "Worldwide",
+  "region": "Global",
+  "country": "Global",
+  "portal": "LinkedIn Jobs",
+  "url": "https://www.linkedin.com/jobs",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Global",
+  "country": "Global",
+  "portal": "Indeed Worldwide",
+  "url": "https://www.indeed.com",
+  "bestFor": "Both",
+  "type": "Aggregator"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Global",
+  "country": "Global",
+  "portal": "Glassdoor",
+  "url": "https://www.glassdoor.com",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Global",
+  "country": "Global",
+  "portal": "ZipRecruiter",
+  "url": "https://www.ziprecruiter.com",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Global",
+  "country": "Global",
+  "portal": "Monster",
+  "url": "https://www.monster.com",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Global",
+  "country": "Global",
+  "portal": "Google Jobs",
+  "url": "https://jobs.google.com",
+  "bestFor": "Both",
+  "type": "Aggregator"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Global",
+  "country": "Global",
+  "portal": "SimplyHired",
+  "url": "https://www.simplyhired.com",
+  "bestFor": "Both",
+  "type": "Aggregator"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Global",
+  "country": "Global",
+  "portal": "CareerBuilder",
+  "url": "https://www.careerbuilder.com",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Global",
+  "country": "Global",
+  "portal": "Jooble",
+  "url": "https://jooble.org",
+  "bestFor": "Both",
+  "type": "Aggregator"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Global",
+  "country": "Global",
+  "portal": "Adzuna",
+  "url": "https://www.adzuna.com",
+  "bestFor": "Both",
+  "type": "Aggregator"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Global",
+  "country": "Global",
+  "portal": "Jobrapido",
+  "url": "https://www.jobrapido.com",
+  "bestFor": "Both",
+  "type": "Aggregator"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Global",
+  "country": "Global",
+  "portal": "Talent.com",
+  "url": "https://www.talent.com",
+  "bestFor": "Both",
+  "type": "Aggregator"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Global",
+  "country": "Global",
+  "portal": "Trovit",
+  "url": "https://www.trovit.com",
+  "bestFor": "Both",
+  "type": "Aggregator"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Global",
+  "country": "Global",
+  "portal": "Gigajob",
+  "url": "https://www.gigajob.com",
+  "bestFor": "Both",
+  "type": "Aggregator"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Global",
+  "country": "Global",
+  "portal": "Careerjet",
+  "url": "https://www.careerjet.com",
+  "bestFor": "Both",
+  "type": "Aggregator"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Global",
+  "country": "Global",
+  "portal": "Neuvoo",
+  "url": "https://neuvoo.com",
+  "bestFor": "Both",
+  "type": "Aggregator"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Global",
+  "country": "Global",
+  "portal": "JobisJob",
+  "url": "https://www.jobisjob.com",
+  "bestFor": "Both",
+  "type": "Aggregator"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Global",
+  "country": "Global",
+  "portal": "Jobleads",
+  "url": "https://www.jobleads.com",
+  "bestFor": "Both",
+  "type": "Aggregator"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Global",
+  "country": "Global",
+  "portal": "iHire",
+  "url": "https://www.ihire.com",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Global",
+  "country": "Global",
+  "portal": "The Muse",
+  "url": "https://www.themuse.com",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Global",
+  "country": "Global",
+  "portal": "Ladders",
+  "url": "https://www.theladders.com",
+  "bestFor": "Experienced",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Global",
+  "country": "Global",
+  "portal": "Dice",
+  "url": "https://www.dice.com",
+  "bestFor": "Experienced",
+  "type": "Tech"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Global",
+  "country": "Global",
+  "portal": "Built In",
+  "url": "https://builtin.com",
+  "bestFor": "Experienced",
+  "type": "Tech"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Global",
+  "country": "Global",
+  "portal": "Vettery",
+  "url": "https://vettery.com",
+  "bestFor": "Experienced",
+  "type": "Tech"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Global",
+  "country": "Global",
+  "portal": "Wellfound (AngelList Talent)",
+  "url": "https://wellfound.com",
+  "bestFor": "Both",
+  "type": "Startup"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Global",
+  "country": "Global",
+  "portal": "Y Combinator Work at a Startup",
+  "url": "https://www.workatastartup.com",
+  "bestFor": "Both",
+  "type": "Startup"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Global",
+  "country": "Global",
+  "portal": "Welcome to the Jungle",
+  "url": "https://www.welcometothejungle.com",
+  "bestFor": "Both",
+  "type": "Startup"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Global",
+  "country": "Global",
+  "portal": "Hacker News Who Is Hiring",
+  "url": "https://news.ycombinator.com/jobs",
+  "bestFor": "Both",
+  "type": "Tech"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Global",
+  "country": "Global",
+  "portal": "Levels.fyi Jobs",
+  "url": "https://www.levels.fyi/jobs",
+  "bestFor": "Experienced",
+  "type": "Tech"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Global",
+  "country": "Global",
+  "portal": "Arc.dev",
+  "url": "https://arc.dev",
+  "bestFor": "Experienced",
+  "type": "Tech"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Global",
+  "country": "Global",
+  "portal": "Web3.career",
+  "url": "https://web3.career",
+  "bestFor": "Both",
+  "type": "Tech"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Global",
+  "country": "Global",
+  "portal": "CryptoJobsList",
+  "url": "https://cryptojobslist.com",
+  "bestFor": "Both",
+  "type": "Tech"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Global",
+  "country": "Global",
+  "portal": "AI-Jobs",
+  "url": "https://ai-jobs.net",
+  "bestFor": "Both",
+  "type": "Tech"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Global",
+  "country": "Global",
+  "portal": "Handshake",
+  "url": "https://joinhandshake.com",
+  "bestFor": "Freshers",
+  "type": "Campus"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Global",
+  "country": "Global",
+  "portal": "Graduateland",
+  "url": "https://www.graduateland.com",
+  "bestFor": "Freshers",
+  "type": "Campus"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Global",
+  "country": "Global",
+  "portal": "Unstop",
+  "url": "https://unstop.com",
+  "bestFor": "Freshers",
+  "type": "Campus"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Global",
+  "country": "Global",
+  "portal": "GradConnection",
+  "url": "https://www.gradconnection.com",
+  "bestFor": "Freshers",
+  "type": "Campus"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Global",
+  "country": "Global",
+  "portal": "WayUp",
+  "url": "https://www.wayup.com",
+  "bestFor": "Freshers",
+  "type": "Campus"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Global",
+  "country": "Global",
+  "portal": "Internships.com",
+  "url": "https://www.internships.com",
+  "bestFor": "Freshers",
+  "type": "Campus"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Global",
+  "country": "Global",
+  "portal": "Simplify",
+  "url": "https://simplify.jobs",
+  "bestFor": "Freshers",
+  "type": "Campus"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Global",
+  "country": "Global",
+  "portal": "FlexJobs",
+  "url": "https://www.flexjobs.com",
+  "bestFor": "Both",
+  "type": "Remote"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Global",
+  "country": "Global",
+  "portal": "We Work Remotely",
+  "url": "https://weworkremotely.com",
+  "bestFor": "Both",
+  "type": "Remote"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Global",
+  "country": "Global",
+  "portal": "Remote OK",
+  "url": "https://remoteok.com",
+  "bestFor": "Both",
+  "type": "Remote"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Global",
+  "country": "Global",
+  "portal": "Remotive",
+  "url": "https://remotive.com",
+  "bestFor": "Both",
+  "type": "Remote"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Global",
+  "country": "Global",
+  "portal": "Remote.co",
+  "url": "https://remote.co",
+  "bestFor": "Both",
+  "type": "Remote"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Global",
+  "country": "Global",
+  "portal": "Working Nomads",
+  "url": "https://www.workingnomads.com",
+  "bestFor": "Both",
+  "type": "Remote"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Global",
+  "country": "Global",
+  "portal": "Himalayas",
+  "url": "https://himalayas.app",
+  "bestFor": "Both",
+  "type": "Remote"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Global",
+  "country": "Global",
+  "portal": "Dynamite Jobs",
+  "url": "https://dynamitejobs.com",
+  "bestFor": "Both",
+  "type": "Remote"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Global",
+  "country": "Global",
+  "portal": "Upwork",
+  "url": "https://www.upwork.com",
+  "bestFor": "Both",
+  "type": "Freelance"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Global",
+  "country": "Global",
+  "portal": "Freelancer.com",
+  "url": "https://www.freelancer.com",
+  "bestFor": "Both",
+  "type": "Freelance"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Global",
+  "country": "Global",
+  "portal": "Toptal",
+  "url": "https://www.toptal.com",
+  "bestFor": "Experienced",
+  "type": "Freelance"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Global",
+  "country": "Global",
+  "portal": "Guru",
+  "url": "https://www.guru.com",
+  "bestFor": "Both",
+  "type": "Freelance"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Global",
+  "country": "Global",
+  "portal": "PeoplePerHour",
+  "url": "https://www.peopleperhour.com",
+  "bestFor": "Both",
+  "type": "Freelance"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Global",
+  "country": "Global",
+  "portal": "Contra",
+  "url": "https://contra.com",
+  "bestFor": "Experienced",
+  "type": "Freelance"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Global",
+  "country": "Global",
+  "portal": "Devex",
+  "url": "https://www.devex.com",
+  "bestFor": "Experienced",
+  "type": "NGO"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Global",
+  "country": "Global",
+  "portal": "ReliefWeb Jobs",
+  "url": "https://reliefweb.int/jobs",
+  "bestFor": "Both",
+  "type": "NGO"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Global",
+  "country": "Global",
+  "portal": "ImpactPool",
+  "url": "https://www.impactpool.org",
+  "bestFor": "Both",
+  "type": "NGO"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Global",
+  "country": "Global",
+  "portal": "Idealist",
+  "url": "https://www.idealist.org",
+  "bestFor": "Both",
+  "type": "NGO"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Global",
+  "country": "Global",
+  "portal": "UNJobs",
+  "url": "https://unjobs.org",
+  "bestFor": "Both",
+  "type": "NGO"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Global",
+  "country": "Global",
+  "portal": "UN Careers",
+  "url": "https://careers.un.org",
+  "bestFor": "Both",
+  "type": "Govt"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Global",
+  "country": "Global",
+  "portal": "World Bank Careers",
+  "url": "https://www.worldbank.org/en/about/careers",
+  "bestFor": "Both",
+  "type": "Govt"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Global",
+  "country": "Global",
+  "portal": "WHO Careers",
+  "url": "https://www.who.int/careers",
+  "bestFor": "Both",
+  "type": "Govt"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Global",
+  "country": "Global",
+  "portal": "EU Careers (EPSO)",
+  "url": "https://eu-careers.europa.eu",
+  "bestFor": "Both",
+  "type": "Govt"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Global",
+  "country": "Global",
+  "portal": "EURES (EU Job Mobility Portal)",
+  "url": "https://eures.ec.europa.eu",
+  "bestFor": "Both",
+  "type": "Govt"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Global",
+  "country": "Global",
+  "portal": "Euraxess (Research Jobs)",
+  "url": "https://euraxess.ec.europa.eu",
+  "bestFor": "Experienced",
+  "type": "Academia"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Global",
+  "country": "Global",
+  "portal": "Nature Careers",
+  "url": "https://www.nature.com/naturecareers",
+  "bestFor": "Both",
+  "type": "Academia"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Global",
+  "country": "Global",
+  "portal": "Science Careers",
+  "url": "https://www.science.org/careers",
+  "bestFor": "Both",
+  "type": "Academia"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Global",
+  "country": "Global",
+  "portal": "AcademicKeys",
+  "url": "https://www.academickeys.com",
+  "bestFor": "Both",
+  "type": "Academia"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Global",
+  "country": "Global",
+  "portal": "Authentic Jobs",
+  "url": "https://authenticjobs.com",
+  "bestFor": "Both",
+  "type": "Creative"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Global",
+  "country": "Global",
+  "portal": "Dribbble Jobs",
+  "url": "https://dribbble.com/jobs",
+  "bestFor": "Both",
+  "type": "Creative"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Global",
+  "country": "Global",
+  "portal": "Behance Joblist",
+  "url": "https://www.behance.net/joblist",
+  "bestFor": "Both",
+  "type": "Creative"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Global",
+  "country": "Global",
+  "portal": "Journalism Jobs",
+  "url": "https://www.journalismjobs.com",
+  "bestFor": "Both",
+  "type": "Media"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Global",
+  "country": "Global",
+  "portal": "Mediabistro",
+  "url": "https://www.mediabistro.com",
+  "bestFor": "Both",
+  "type": "Media"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Global",
+  "country": "Global",
+  "portal": "eFinancialCareers",
+  "url": "https://www.efinancialcareers.com",
+  "bestFor": "Experienced",
+  "type": "Finance"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Global",
+  "country": "Global",
+  "portal": "Hosco (Hospitality)",
+  "url": "https://www.hosco.com",
+  "bestFor": "Both",
+  "type": "Hospitality"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Global",
+  "country": "Global",
+  "portal": "Aviation Job Search",
+  "url": "https://www.aviationjobsearch.com",
+  "bestFor": "Both",
+  "type": "Aviation"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Global",
+  "country": "Global",
+  "portal": "TES Teaching Jobs",
+  "url": "https://www.tes.com/jobs",
+  "bestFor": "Both",
+  "type": "Education"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Global",
+  "country": "Global",
+  "portal": "Teach Away",
+  "url": "https://www.teachaway.com",
+  "bestFor": "Both",
+  "type": "Education"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "India",
+  "country": "India",
+  "portal": "Naukri.com",
+  "url": "https://www.naukri.com",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "India",
+  "country": "India",
+  "portal": "Foundit (formerly Monster India)",
+  "url": "https://www.foundit.in",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "India",
+  "country": "India",
+  "portal": "Indeed India",
+  "url": "https://in.indeed.com",
+  "bestFor": "Both",
+  "type": "Aggregator"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "India",
+  "country": "India",
+  "portal": "Shine.com",
+  "url": "https://www.shine.com",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "India",
+  "country": "India",
+  "portal": "TimesJobs",
+  "url": "https://www.timesjobs.com",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "India",
+  "country": "India",
+  "portal": "Apna",
+  "url": "https://apna.co",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "India",
+  "country": "India",
+  "portal": "Hirect",
+  "url": "https://www.hirect.in",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "India",
+  "country": "India",
+  "portal": "AmbitionBox",
+  "url": "https://www.ambitionbox.com",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "India",
+  "country": "India",
+  "portal": "Careernet",
+  "url": "https://www.careernet.in",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "India",
+  "country": "India",
+  "portal": "Quikr Jobs",
+  "url": "https://www.quikr.com/jobs",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "India",
+  "country": "India",
+  "portal": "WorkIndia",
+  "url": "https://www.workindia.in",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "India",
+  "country": "India",
+  "portal": "NLB Services",
+  "url": "https://www.nlbservices.com",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "India",
+  "country": "India",
+  "portal": "JobsForHer",
+  "url": "https://www.jobsforher.com",
+  "bestFor": "Both",
+  "type": "Women"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "India",
+  "country": "India",
+  "portal": "Freshersworld",
+  "url": "https://www.freshersworld.com",
+  "bestFor": "Freshers",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "India",
+  "country": "India",
+  "portal": "Internshala",
+  "url": "https://internshala.com",
+  "bestFor": "Freshers",
+  "type": "Campus"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "India",
+  "country": "India",
+  "portal": "LetsIntern",
+  "url": "https://www.letsintern.com",
+  "bestFor": "Freshers",
+  "type": "Campus"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "India",
+  "country": "India",
+  "portal": "Naukri Campus",
+  "url": "https://www.naukri.com/campus",
+  "bestFor": "Freshers",
+  "type": "Campus"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "India",
+  "country": "India",
+  "portal": "FreshersLive",
+  "url": "https://www.fresherslive.com",
+  "bestFor": "Freshers",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "India",
+  "country": "India",
+  "portal": "FreshersNow",
+  "url": "https://www.freshersnow.com",
+  "bestFor": "Freshers",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "India",
+  "country": "India",
+  "portal": "iimjobs",
+  "url": "https://www.iimjobs.com",
+  "bestFor": "Experienced",
+  "type": "Management"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "India",
+  "country": "India",
+  "portal": "Instahyre",
+  "url": "https://www.instahyre.com",
+  "bestFor": "Experienced",
+  "type": "Tech"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "India",
+  "country": "India",
+  "portal": "Cutshort",
+  "url": "https://cutshort.io",
+  "bestFor": "Experienced",
+  "type": "Tech"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "India",
+  "country": "India",
+  "portal": "Hirist",
+  "url": "https://www.hirist.tech",
+  "bestFor": "Experienced",
+  "type": "Tech"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "India",
+  "country": "India",
+  "portal": "NCS National Career Service",
+  "url": "https://www.ncs.gov.in",
+  "bestFor": "Both",
+  "type": "Govt"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "India",
+  "country": "India",
+  "portal": "Employment News",
+  "url": "https://www.employmentnews.gov.in",
+  "bestFor": "Both",
+  "type": "Govt"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "India",
+  "country": "India",
+  "portal": "Sarkari Result",
+  "url": "https://www.sarkariresult.com",
+  "bestFor": "Both",
+  "type": "Govt"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "India",
+  "country": "India",
+  "portal": "FreeJobAlert",
+  "url": "https://www.freejobalert.com",
+  "bestFor": "Both",
+  "type": "Govt"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "India",
+  "country": "India",
+  "portal": "IndGovtJobs",
+  "url": "https://www.indgovtjobs.in",
+  "bestFor": "Both",
+  "type": "Govt"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "India",
+  "country": "India",
+  "portal": "SSC Staff Selection Commission",
+  "url": "https://ssc.gov.in",
+  "bestFor": "Both",
+  "type": "Govt"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "India",
+  "country": "India",
+  "portal": "UPSC",
+  "url": "https://upsc.gov.in",
+  "bestFor": "Both",
+  "type": "Govt"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "India",
+  "country": "India",
+  "portal": "IBPS",
+  "url": "https://www.ibps.in",
+  "bestFor": "Both",
+  "type": "Govt"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "India",
+  "country": "India",
+  "portal": "Indian Railways RRB CEN",
+  "url": "https://www.rrbcdg.gov.in",
+  "bestFor": "Both",
+  "type": "Govt"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "North America",
+  "country": "USA",
+  "portal": "USAJOBS",
+  "url": "https://www.usajobs.gov",
+  "bestFor": "Both",
+  "type": "Govt"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "North America",
+  "country": "USA",
+  "portal": "CareerOneStop",
+  "url": "https://www.careeronestop.org",
+  "bestFor": "Both",
+  "type": "Govt"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "North America",
+  "country": "USA",
+  "portal": "Governmentjobs.com",
+  "url": "https://www.governmentjobs.com",
+  "bestFor": "Both",
+  "type": "Govt"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "North America",
+  "country": "USA",
+  "portal": "Snagajob",
+  "url": "https://www.snagajob.com",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "North America",
+  "country": "USA",
+  "portal": "Jobcase",
+  "url": "https://www.jobcase.com",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "North America",
+  "country": "USA",
+  "portal": "Vault",
+  "url": "https://www.vault.com",
+  "bestFor": "Freshers",
+  "type": "Career"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "North America",
+  "country": "USA",
+  "portal": "RippleMatch",
+  "url": "https://ripplematch.com",
+  "bestFor": "Freshers",
+  "type": "Campus"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "North America",
+  "country": "USA",
+  "portal": "College Recruiter",
+  "url": "https://www.collegerecruiter.com",
+  "bestFor": "Freshers",
+  "type": "Campus"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "North America",
+  "country": "USA",
+  "portal": "Symplicity",
+  "url": "https://www.symplicity.com",
+  "bestFor": "Freshers",
+  "type": "Campus"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "North America",
+  "country": "USA",
+  "portal": "Nurse.com",
+  "url": "https://www.nurse.com",
+  "bestFor": "Both",
+  "type": "Healthcare"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "North America",
+  "country": "USA",
+  "portal": "HigherEdJobs",
+  "url": "https://www.higheredjobs.com",
+  "bestFor": "Both",
+  "type": "Academia"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "North America",
+  "country": "USA",
+  "portal": "Teachers Hire K12JobSpot",
+  "url": "https://www.k12jobspot.com",
+  "bestFor": "Both",
+  "type": "Education"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "North America",
+  "country": "USA",
+  "portal": "SchoolSpring",
+  "url": "https://www.schoolspring.com",
+  "bestFor": "Both",
+  "type": "Education"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "North America",
+  "country": "USA",
+  "portal": "Hire Heroes USA (Veterans)",
+  "url": "https://www.hireheroesusa.org",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "North America",
+  "country": "Canada",
+  "portal": "Indeed Canada",
+  "url": "https://ca.indeed.com",
+  "bestFor": "Both",
+  "type": "Aggregator"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "North America",
+  "country": "Canada",
+  "portal": "Job Bank Canada",
+  "url": "https://www.jobbank.gc.ca",
+  "bestFor": "Both",
+  "type": "Govt"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "North America",
+  "country": "Canada",
+  "portal": "WorkBC",
+  "url": "https://www.workbc.ca",
+  "bestFor": "Both",
+  "type": "Govt"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "North America",
+  "country": "Canada",
+  "portal": "Eluta",
+  "url": "https://www.eluta.ca",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "North America",
+  "country": "Canada",
+  "portal": "Jobboom",
+  "url": "https://www.jobboom.com",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "North America",
+  "country": "Canada",
+  "portal": "Monster Canada",
+  "url": "https://www.monster.ca",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "North America",
+  "country": "Canada",
+  "portal": "Charity Village",
+  "url": "https://charityvillage.com",
+  "bestFor": "Both",
+  "type": "NGO"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "UK & Ireland",
+  "country": "UK",
+  "portal": "Reed",
+  "url": "https://www.reed.co.uk",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "UK & Ireland",
+  "country": "UK",
+  "portal": "Totaljobs",
+  "url": "https://www.totaljobs.com",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "UK & Ireland",
+  "country": "UK",
+  "portal": "CV-Library",
+  "url": "https://www.cv-library.co.uk",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "UK & Ireland",
+  "country": "UK",
+  "portal": "Indeed UK",
+  "url": "https://uk.indeed.com",
+  "bestFor": "Both",
+  "type": "Aggregator"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "UK & Ireland",
+  "country": "UK",
+  "portal": "Jobsite",
+  "url": "https://www.jobsite.co.uk",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "UK & Ireland",
+  "country": "UK",
+  "portal": "Guardian Jobs",
+  "url": "https://jobs.theguardian.com",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "UK & Ireland",
+  "country": "UK",
+  "portal": "Find a Job (DWP)",
+  "url": "https://findajob.dwp.gov.uk",
+  "bestFor": "Both",
+  "type": "Govt"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "UK & Ireland",
+  "country": "UK",
+  "portal": "Find an Apprenticeship",
+  "url": "https://www.findapprenticeship.service.gov.uk",
+  "bestFor": "Freshers",
+  "type": "Govt"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "UK & Ireland",
+  "country": "UK",
+  "portal": "NHS Jobs",
+  "url": "https://www.jobs.nhs.uk",
+  "bestFor": "Both",
+  "type": "Healthcare"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "UK & Ireland",
+  "country": "UK",
+  "portal": "Milkround",
+  "url": "https://www.milkround.com",
+  "bestFor": "Freshers",
+  "type": "Campus"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "UK & Ireland",
+  "country": "UK",
+  "portal": "Prospects",
+  "url": "https://www.prospects.ac.uk",
+  "bestFor": "Freshers",
+  "type": "Campus"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "UK & Ireland",
+  "country": "UK",
+  "portal": "TARGETjobs",
+  "url": "https://targetjobs.co.uk",
+  "bestFor": "Freshers",
+  "type": "Campus"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "UK & Ireland",
+  "country": "UK",
+  "portal": "Gradcracker",
+  "url": "https://www.gradcracker.com",
+  "bestFor": "Freshers",
+  "type": "Campus"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "UK & Ireland",
+  "country": "UK",
+  "portal": "jobs.ac.uk",
+  "url": "https://www.jobs.ac.uk",
+  "bestFor": "Both",
+  "type": "Academia"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "UK & Ireland",
+  "country": "UK",
+  "portal": "CharityJob",
+  "url": "https://www.charityjob.co.uk",
+  "bestFor": "Both",
+  "type": "NGO"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "UK & Ireland",
+  "country": "UK",
+  "portal": "Bond (International Development)",
+  "url": "https://www.bond.org.uk",
+  "bestFor": "Both",
+  "type": "NGO"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "UK & Ireland",
+  "country": "UK",
+  "portal": "EngineeringJobs",
+  "url": "https://www.engineeringjobs.co.uk",
+  "bestFor": "Both",
+  "type": "Engineering"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "UK & Ireland",
+  "country": "UK",
+  "portal": "Caterer",
+  "url": "https://www.caterer.com",
+  "bestFor": "Both",
+  "type": "Hospitality"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "UK & Ireland",
+  "country": "Ireland",
+  "portal": "Jobs.ie",
+  "url": "https://www.jobs.ie",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "UK & Ireland",
+  "country": "Ireland",
+  "portal": "IrishJobs",
+  "url": "https://www.irishjobs.ie",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "UK & Ireland",
+  "country": "Ireland",
+  "portal": "Indeed Ireland",
+  "url": "https://ie.indeed.com",
+  "bestFor": "Both",
+  "type": "Aggregator"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "UK & Ireland",
+  "country": "Ireland",
+  "portal": "Gradireland",
+  "url": "https://gradireland.com",
+  "bestFor": "Freshers",
+  "type": "Campus"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Europe",
+  "country": "Germany",
+  "portal": "StepStone",
+  "url": "https://www.stepstone.de",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Europe",
+  "country": "Germany",
+  "portal": "Indeed Germany",
+  "url": "https://de.indeed.com",
+  "bestFor": "Both",
+  "type": "Aggregator"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Europe",
+  "country": "Germany",
+  "portal": "Xing Jobs",
+  "url": "https://www.xing.com/jobs",
+  "bestFor": "Both",
+  "type": "Professional"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Europe",
+  "country": "Germany",
+  "portal": "Jobware",
+  "url": "https://www.jobware.de",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Europe",
+  "country": "Germany",
+  "portal": "Stellenanzeigen.de",
+  "url": "https://www.stellenanzeigen.de",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Europe",
+  "country": "Germany",
+  "portal": "Monster Germany",
+  "url": "https://www.monster.de",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Europe",
+  "country": "Germany",
+  "portal": "Arbeitsagentur (Federal Employment Agency)",
+  "url": "https://www.arbeitsagentur.de",
+  "bestFor": "Both",
+  "type": "Govt"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Europe",
+  "country": "Germany",
+  "portal": "Absolventa",
+  "url": "https://www.absolventa.de",
+  "bestFor": "Freshers",
+  "type": "Campus"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Europe",
+  "country": "Germany",
+  "portal": "Praktikum.info",
+  "url": "https://www.praktikum.info",
+  "bestFor": "Freshers",
+  "type": "Campus"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Europe",
+  "country": "Germany",
+  "portal": "Berufsstart",
+  "url": "https://www.berufsstart.de",
+  "bestFor": "Freshers",
+  "type": "Campus"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Europe",
+  "country": "Germany",
+  "portal": "Freelancermap",
+  "url": "https://www.freelancermap.com",
+  "bestFor": "Experienced",
+  "type": "Freelance"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Europe",
+  "country": "Austria",
+  "portal": "Karriere.at",
+  "url": "https://www.karriere.at",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Europe",
+  "country": "Austria",
+  "portal": "StepStone Austria",
+  "url": "https://www.stepstone.at",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Europe",
+  "country": "Austria",
+  "portal": "AMS Arbeitsmarktservice",
+  "url": "https://www.ams.at",
+  "bestFor": "Both",
+  "type": "Govt"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Europe",
+  "country": "Switzerland",
+  "portal": "Jobs.ch",
+  "url": "https://www.jobs.ch",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Europe",
+  "country": "Switzerland",
+  "portal": "JobScout24",
+  "url": "https://www.jobscout24.ch",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Europe",
+  "country": "Switzerland",
+  "portal": "Job-Room (Public Employment)",
+  "url": "https://www.job-room.ch",
+  "bestFor": "Both",
+  "type": "Govt"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Europe",
+  "country": "Switzerland",
+  "portal": "Indeed Switzerland",
+  "url": "https://ch.indeed.com",
+  "bestFor": "Both",
+  "type": "Aggregator"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Europe",
+  "country": "France",
+  "portal": "Indeed France",
+  "url": "https://fr.indeed.com",
+  "bestFor": "Both",
+  "type": "Aggregator"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Europe",
+  "country": "France",
+  "portal": "France Travail (formerly Pole Emploi)",
+  "url": "https://www.francetravail.fr",
+  "bestFor": "Both",
+  "type": "Govt"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Europe",
+  "country": "France",
+  "portal": "APEC (Executives)",
+  "url": "https://www.apec.fr",
+  "bestFor": "Experienced",
+  "type": "Executive"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Europe",
+  "country": "France",
+  "portal": "Cadremploi",
+  "url": "https://www.cadremploi.fr",
+  "bestFor": "Experienced",
+  "type": "Executive"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Europe",
+  "country": "France",
+  "portal": "HelloWork",
+  "url": "https://www.hellowork.com",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Europe",
+  "country": "France",
+  "portal": "Jobijoba",
+  "url": "https://www.jobijoba.com",
+  "bestFor": "Both",
+  "type": "Aggregator"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Europe",
+  "country": "France",
+  "portal": "Regionsjob",
+  "url": "https://www.regionsjob.com",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Europe",
+  "country": "France",
+  "portal": "Keljob",
+  "url": "https://www.keljob.com",
+  "bestFor": "Freshers",
+  "type": "Campus"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Europe",
+  "country": "France",
+  "portal": "Monster France",
+  "url": "https://www.monster.fr",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Europe",
+  "country": "France",
+  "portal": "Malt",
+  "url": "https://www.malt.fr",
+  "bestFor": "Experienced",
+  "type": "Freelance"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Europe",
+  "country": "France",
+  "portal": "Codeur",
+  "url": "https://www.codeur.com",
+  "bestFor": "Both",
+  "type": "Freelance"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Europe",
+  "country": "Belgium",
+  "portal": "Jobat",
+  "url": "https://www.jobat.be",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Europe",
+  "country": "Belgium",
+  "portal": "VDAB",
+  "url": "https://www.vdab.be",
+  "bestFor": "Both",
+  "type": "Govt"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Europe",
+  "country": "Belgium",
+  "portal": "Le Forem",
+  "url": "https://www.leforem.be",
+  "bestFor": "Both",
+  "type": "Govt"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Europe",
+  "country": "Belgium",
+  "portal": "Indeed Belgium",
+  "url": "https://be.indeed.com",
+  "bestFor": "Both",
+  "type": "Aggregator"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Europe",
+  "country": "Spain",
+  "portal": "InfoJobs",
+  "url": "https://www.infojobs.net",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Europe",
+  "country": "Spain",
+  "portal": "Indeed Spain",
+  "url": "https://es.indeed.com",
+  "bestFor": "Both",
+  "type": "Aggregator"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Europe",
+  "country": "Spain",
+  "portal": "Infoempleo",
+  "url": "https://www.infoempleo.com",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Europe",
+  "country": "Spain",
+  "portal": "Tecnoempleo",
+  "url": "https://www.tecnoempleo.com",
+  "bestFor": "Experienced",
+  "type": "Tech"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Europe",
+  "country": "Spain",
+  "portal": "Trabajos.com",
+  "url": "https://www.trabajos.com",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Europe",
+  "country": "Spain",
+  "portal": "SEPE Public Employment Service",
+  "url": "https://www.sepe.es",
+  "bestFor": "Both",
+  "type": "Govt"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Europe",
+  "country": "Portugal",
+  "portal": "Sapo Emprego",
+  "url": "https://emprego.sapo.pt",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Europe",
+  "country": "Portugal",
+  "portal": "Net-Empregos",
+  "url": "https://www.net-empregos.com",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Europe",
+  "country": "Portugal",
+  "portal": "Indeed Portugal",
+  "url": "https://pt.indeed.com",
+  "bestFor": "Both",
+  "type": "Aggregator"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Europe",
+  "country": "Portugal",
+  "portal": "IEFP",
+  "url": "https://www.iefp.pt",
+  "bestFor": "Both",
+  "type": "Govt"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Europe",
+  "country": "Italy",
+  "portal": "Indeed Italy",
+  "url": "https://it.indeed.com",
+  "bestFor": "Both",
+  "type": "Aggregator"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Europe",
+  "country": "Italy",
+  "portal": "Monster Italy",
+  "url": "https://www.monster.it",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Europe",
+  "country": "Italy",
+  "portal": "InfoJobs Italia",
+  "url": "https://www.infojobs.it",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Europe",
+  "country": "Italy",
+  "portal": "Cliclavoro (ANPAL)",
+  "url": "https://www.cliclavoro.gov.it",
+  "bestFor": "Both",
+  "type": "Govt"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Europe",
+  "country": "Greece",
+  "portal": "Kariera.gr",
+  "url": "https://www.kariera.gr",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Europe",
+  "country": "Greece",
+  "portal": "Indeed Greece",
+  "url": "https://gr.indeed.com",
+  "bestFor": "Both",
+  "type": "Aggregator"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Europe",
+  "country": "Netherlands",
+  "portal": "Nationale Vacaturebank",
+  "url": "https://www.nationalevacaturebank.nl",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Europe",
+  "country": "Netherlands",
+  "portal": "Indeed Netherlands",
+  "url": "https://nl.indeed.com",
+  "bestFor": "Both",
+  "type": "Aggregator"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Europe",
+  "country": "Netherlands",
+  "portal": "Werk.nl",
+  "url": "https://www.werk.nl",
+  "bestFor": "Both",
+  "type": "Govt"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Europe",
+  "country": "Netherlands",
+  "portal": "StudentJob",
+  "url": "https://www.studentjob.nl",
+  "bestFor": "Freshers",
+  "type": "Campus"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Europe",
+  "country": "Netherlands",
+  "portal": "Monsterboard",
+  "url": "https://www.monsterboard.nl",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Europe",
+  "country": "Sweden",
+  "portal": "Platsbanken (Arbetsformedlingen)",
+  "url": "https://arbetsformedlingen.se",
+  "bestFor": "Both",
+  "type": "Govt"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Europe",
+  "country": "Sweden",
+  "portal": "Jobbsafari",
+  "url": "https://www.jobbsafari.se",
+  "bestFor": "Both",
+  "type": "Aggregator"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Europe",
+  "country": "Sweden",
+  "portal": "Indeed Sweden",
+  "url": "https://se.indeed.com",
+  "bestFor": "Both",
+  "type": "Aggregator"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Europe",
+  "country": "Sweden",
+  "portal": "Monster Sweden",
+  "url": "https://www.monster.se",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Europe",
+  "country": "Norway",
+  "portal": "NAV Arbeidsplassen",
+  "url": "https://arbeidsplassen.nav.no",
+  "bestFor": "Both",
+  "type": "Govt"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Europe",
+  "country": "Norway",
+  "portal": "FINN Jobs",
+  "url": "https://www.finn.no/job",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Europe",
+  "country": "Norway",
+  "portal": "JobbNorge",
+  "url": "https://jobbnorge.no",
+  "bestFor": "Both",
+  "type": "Govt"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Europe",
+  "country": "Denmark",
+  "portal": "Jobindex",
+  "url": "https://www.jobindex.dk",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Europe",
+  "country": "Denmark",
+  "portal": "Job.dk",
+  "url": "https://www.job.dk",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Europe",
+  "country": "Denmark",
+  "portal": "Indeed Denmark",
+  "url": "https://dk.indeed.com",
+  "bestFor": "Both",
+  "type": "Aggregator"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Europe",
+  "country": "Finland",
+  "portal": "Oikotie Tyopaikat",
+  "url": "https://tyopaikat.oikotie.fi",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Europe",
+  "country": "Finland",
+  "portal": "Duunitori",
+  "url": "https://duunitori.fi",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Europe",
+  "country": "Finland",
+  "portal": "TE-palvelut",
+  "url": "https://www.te-palvelut.fi",
+  "bestFor": "Both",
+  "type": "Govt"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Europe",
+  "country": "Finland",
+  "portal": "Indeed Finland",
+  "url": "https://fi.indeed.com",
+  "bestFor": "Both",
+  "type": "Aggregator"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Europe",
+  "country": "Poland",
+  "portal": "Pracuj.pl",
+  "url": "https://www.pracuj.pl",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Europe",
+  "country": "Poland",
+  "portal": "OLX Praca",
+  "url": "https://www.olx.pl/praca",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Europe",
+  "country": "Poland",
+  "portal": "Praca.pl",
+  "url": "https://www.praca.pl",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Europe",
+  "country": "Poland",
+  "portal": "GoWork.pl",
+  "url": "https://www.gowork.pl",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Europe",
+  "country": "Poland",
+  "portal": "Indeed Poland",
+  "url": "https://pl.indeed.com",
+  "bestFor": "Both",
+  "type": "Aggregator"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Europe",
+  "country": "Czechia",
+  "portal": "Jobs.cz",
+  "url": "https://www.jobs.cz",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Europe",
+  "country": "Czechia",
+  "portal": "Profesia.cz",
+  "url": "https://www.profesia.cz",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Europe",
+  "country": "Czechia",
+  "portal": "Indeed Czechia",
+  "url": "https://cz.indeed.com",
+  "bestFor": "Both",
+  "type": "Aggregator"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Europe",
+  "country": "Slovakia",
+  "portal": "Profesia.sk",
+  "url": "https://www.profesia.sk",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Europe",
+  "country": "Slovakia",
+  "portal": "Indeed Slovakia",
+  "url": "https://sk.indeed.com",
+  "bestFor": "Both",
+  "type": "Aggregator"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Europe",
+  "country": "Hungary",
+  "portal": "Profession.hu",
+  "url": "https://www.profession.hu",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Europe",
+  "country": "Hungary",
+  "portal": "Indeed Hungary",
+  "url": "https://hu.indeed.com",
+  "bestFor": "Both",
+  "type": "Aggregator"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Europe",
+  "country": "Romania",
+  "portal": "eJobs",
+  "url": "https://www.ejobs.ro",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Europe",
+  "country": "Romania",
+  "portal": "BestJobs",
+  "url": "https://www.bestjobs.eu",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Europe",
+  "country": "Romania",
+  "portal": "Hipo",
+  "url": "https://www.hipo.ro",
+  "bestFor": "Freshers",
+  "type": "Campus"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Europe",
+  "country": "Romania",
+  "portal": "Indeed Romania",
+  "url": "https://ro.indeed.com",
+  "bestFor": "Both",
+  "type": "Aggregator"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Europe",
+  "country": "Bulgaria",
+  "portal": "Jobs.bg",
+  "url": "https://www.jobs.bg",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Europe",
+  "country": "Bulgaria",
+  "portal": "Zaplata.bg",
+  "url": "https://www.zaplata.bg",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Europe",
+  "country": "Bulgaria",
+  "portal": "Indeed Bulgaria",
+  "url": "https://bg.indeed.com",
+  "bestFor": "Both",
+  "type": "Aggregator"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Europe",
+  "country": "Croatia",
+  "portal": "Posao.hr",
+  "url": "https://www.posao.hr",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Europe",
+  "country": "Croatia",
+  "portal": "Moj-posao",
+  "url": "https://www.moj-posao.net",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Europe",
+  "country": "Croatia",
+  "portal": "Indeed Croatia",
+  "url": "https://hr.indeed.com",
+  "bestFor": "Both",
+  "type": "Aggregator"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Europe",
+  "country": "Serbia",
+  "portal": "Infostud Poslovi",
+  "url": "https://poslovi.infostud.com",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Europe",
+  "country": "Slovenia",
+  "portal": "Moje Delo",
+  "url": "https://www.moje-delo.com",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Europe",
+  "country": "Baltics",
+  "portal": "CV.lt (Lithuania)",
+  "url": "https://www.cv.lt",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Europe",
+  "country": "Baltics",
+  "portal": "CVKeskus (Estonia)",
+  "url": "https://www.cvkeskus.ee",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Europe",
+  "country": "Baltics",
+  "portal": "CV.lv (Latvia)",
+  "url": "https://www.cv.lv",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Europe",
+  "country": "Ukraine",
+  "portal": "Work.ua",
+  "url": "https://www.work.ua",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Europe",
+  "country": "Ukraine",
+  "portal": "Robota.ua",
+  "url": "https://robota.ua",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Europe",
+  "country": "Ukraine",
+  "portal": "DOU Jobs (IT)",
+  "url": "https://jobs.dou.ua",
+  "bestFor": "Experienced",
+  "type": "Tech"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Europe",
+  "country": "Russia",
+  "portal": "HeadHunter (hh.ru)",
+  "url": "https://hh.ru",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Europe",
+  "country": "Russia",
+  "portal": "SuperJob",
+  "url": "https://www.superjob.ru",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Europe",
+  "country": "Turkey",
+  "portal": "Kariyer.net",
+  "url": "https://www.kariyer.net",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Europe",
+  "country": "Turkey",
+  "portal": "Yenibiris",
+  "url": "https://www.yenibiris.com",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Europe",
+  "country": "Turkey",
+  "portal": "SecretCV",
+  "url": "https://www.secretcv.com",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Europe",
+  "country": "Turkey",
+  "portal": "Indeed Turkey",
+  "url": "https://tr.indeed.com",
+  "bestFor": "Both",
+  "type": "Aggregator"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Europe",
+  "country": "Turkey",
+  "portal": "ISKUR (Public Employment)",
+  "url": "https://www.iskur.gov.tr",
+  "bestFor": "Both",
+  "type": "Govt"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Europe",
+  "country": "Europe-wide",
+  "portal": "Europe Language Jobs",
+  "url": "https://www.europelanguagejobs.com",
+  "bestFor": "Both",
+  "type": "Niche"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Europe",
+  "country": "Europe-wide",
+  "portal": "Graduate Europe (Graduateland)",
+  "url": "https://www.graduateland.com/europe",
+  "bestFor": "Freshers",
+  "type": "Campus"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Europe",
+  "country": "Europe-wide",
+  "portal": "Malt (Freelance Europe)",
+  "url": "https://www.malt.com",
+  "bestFor": "Experienced",
+  "type": "Freelance"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Middle East",
+  "country": "UAE",
+  "portal": "Bayt",
+  "url": "https://www.bayt.com",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Middle East",
+  "country": "UAE",
+  "portal": "GulfTalent",
+  "url": "https://www.gulftalent.com",
+  "bestFor": "Experienced",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Middle East",
+  "country": "UAE",
+  "portal": "NaukriGulf",
+  "url": "https://www.naukrigulf.com",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Middle East",
+  "country": "UAE",
+  "portal": "Dubizzle Jobs",
+  "url": "https://dubizzle.com",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Middle East",
+  "country": "UAE",
+  "portal": "Indeed UAE",
+  "url": "https://ae.indeed.com",
+  "bestFor": "Both",
+  "type": "Aggregator"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Middle East",
+  "country": "UAE",
+  "portal": "Monster Gulf",
+  "url": "https://www.monstergulf.com",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Middle East",
+  "country": "Saudi Arabia",
+  "portal": "Qiwa (Labour Platform)",
+  "url": "https://qiwa.sa",
+  "bestFor": "Both",
+  "type": "Govt"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Middle East",
+  "country": "Saudi Arabia",
+  "portal": "Indeed Saudi Arabia",
+  "url": "https://sa.indeed.com",
+  "bestFor": "Both",
+  "type": "Aggregator"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Middle East",
+  "country": "Levant",
+  "portal": "Akhtaboot",
+  "url": "https://www.akhtaboot.com",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Middle East",
+  "country": "MENA",
+  "portal": "Laimoon",
+  "url": "https://www.laimoon.com",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Middle East",
+  "country": "Egypt",
+  "portal": "Wuzzuf",
+  "url": "https://wuzzuf.net",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Middle East",
+  "country": "Iran",
+  "portal": "Jobinja",
+  "url": "https://jobinja.ir",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Middle East",
+  "country": "Israel",
+  "portal": "Drushim",
+  "url": "https://www.drushim.co.il",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Middle East",
+  "country": "Israel",
+  "portal": "AllJobs",
+  "url": "https://www.alljobs.co.il",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Middle East",
+  "country": "Israel",
+  "portal": "Jobmaster",
+  "url": "https://www.jobmaster.co.il",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Middle East",
+  "country": "Morocco",
+  "portal": "Rekrute",
+  "url": "https://www.rekrute.com",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Middle East",
+  "country": "Algeria",
+  "portal": "Emploitic",
+  "url": "https://www.emploitic.com",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Middle East",
+  "country": "Tunisia",
+  "portal": "Tanitjobs",
+  "url": "https://www.tanitjobs.com",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Africa",
+  "country": "South Africa",
+  "portal": "Pnet",
+  "url": "https://www.pnet.co.za",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Africa",
+  "country": "South Africa",
+  "portal": "CareerJunction",
+  "url": "https://www.careerjunction.co.za",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Africa",
+  "country": "South Africa",
+  "portal": "Careers24",
+  "url": "https://www.careers24.com",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Africa",
+  "country": "South Africa",
+  "portal": "Indeed South Africa",
+  "url": "https://za.indeed.com",
+  "bestFor": "Both",
+  "type": "Aggregator"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Africa",
+  "country": "South Africa",
+  "portal": "Gumtree Jobs",
+  "url": "https://www.gumtree.co.za",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Africa",
+  "country": "Pan-Africa",
+  "portal": "MyJobMag",
+  "url": "https://www.myjobmag.com",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Africa",
+  "country": "Nigeria",
+  "portal": "Jobberman",
+  "url": "https://www.jobberman.com",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Africa",
+  "country": "Nigeria",
+  "portal": "NgCareers",
+  "url": "https://www.ngcareers.com",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Africa",
+  "country": "Nigeria",
+  "portal": "Hot Nigerian Jobs",
+  "url": "https://hotnigerianjobs.com",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Africa",
+  "country": "Kenya",
+  "portal": "BrighterMonday",
+  "url": "https://www.brightermonday.co.ke",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Africa",
+  "country": "Kenya",
+  "portal": "Fuzu",
+  "url": "https://fuzu.com",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Africa",
+  "country": "Ethiopia",
+  "portal": "Ethiojobs",
+  "url": "https://www.ethiojobs.net",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Asia-Pacific",
+  "country": "Singapore",
+  "portal": "JobStreet",
+  "url": "https://www.jobstreet.com",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Asia-Pacific",
+  "country": "Hong Kong",
+  "portal": "JobsDB",
+  "url": "https://www.jobsdb.com",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Asia-Pacific",
+  "country": "Singapore",
+  "portal": "MyCareersFuture (Govt)",
+  "url": "https://www.mycareersfuture.gov.sg",
+  "bestFor": "Both",
+  "type": "Govt"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Asia-Pacific",
+  "country": "Singapore",
+  "portal": "Indeed Singapore",
+  "url": "https://sg.indeed.com",
+  "bestFor": "Both",
+  "type": "Aggregator"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Asia-Pacific",
+  "country": "Singapore",
+  "portal": "Glints",
+  "url": "https://glints.com",
+  "bestFor": "Freshers",
+  "type": "Campus"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Asia-Pacific",
+  "country": "Malaysia",
+  "portal": "Hiredly",
+  "url": "https://hiredly.com",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Asia-Pacific",
+  "country": "Malaysia",
+  "portal": "Indeed Malaysia",
+  "url": "https://my.indeed.com",
+  "bestFor": "Both",
+  "type": "Aggregator"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Asia-Pacific",
+  "country": "Philippines",
+  "portal": "Kalibrr",
+  "url": "https://www.kalibrr.com",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Asia-Pacific",
+  "country": "Philippines",
+  "portal": "OnlineJobs.ph",
+  "url": "https://www.onlinejobs.ph",
+  "bestFor": "Both",
+  "type": "Remote"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Asia-Pacific",
+  "country": "Philippines",
+  "portal": "Indeed Philippines",
+  "url": "https://ph.indeed.com",
+  "bestFor": "Both",
+  "type": "Aggregator"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Asia-Pacific",
+  "country": "Indonesia",
+  "portal": "Karir.com",
+  "url": "https://www.karir.com",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Asia-Pacific",
+  "country": "Indonesia",
+  "portal": "Indeed Indonesia",
+  "url": "https://id.indeed.com",
+  "bestFor": "Both",
+  "type": "Aggregator"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Asia-Pacific",
+  "country": "Vietnam",
+  "portal": "VietnamWorks",
+  "url": "https://www.vietnamworks.com",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Asia-Pacific",
+  "country": "Vietnam",
+  "portal": "TopCV",
+  "url": "https://www.topcv.vn",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Asia-Pacific",
+  "country": "Vietnam",
+  "portal": "ITviec (IT)",
+  "url": "https://itviec.com",
+  "bestFor": "Experienced",
+  "type": "Tech"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Asia-Pacific",
+  "country": "Vietnam",
+  "portal": "CareerBuilder Vietnam",
+  "url": "https://careerbuilder.vn",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Asia-Pacific",
+  "country": "Vietnam",
+  "portal": "Indeed Vietnam",
+  "url": "https://vn.indeed.com",
+  "bestFor": "Both",
+  "type": "Aggregator"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Asia-Pacific",
+  "country": "Thailand",
+  "portal": "JobThai",
+  "url": "https://www.jobthai.com",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Asia-Pacific",
+  "country": "Thailand",
+  "portal": "Indeed Thailand",
+  "url": "https://th.indeed.com",
+  "bestFor": "Both",
+  "type": "Aggregator"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "East Asia",
+  "country": "Japan",
+  "portal": "Rikunabi (Graduates)",
+  "url": "https://www.rikunabi.com",
+  "bestFor": "Freshers",
+  "type": "Campus"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "East Asia",
+  "country": "Japan",
+  "portal": "Mynavi (Graduates)",
+  "url": "https://www.mynavi.jp",
+  "bestFor": "Freshers",
+  "type": "Campus"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "East Asia",
+  "country": "Japan",
+  "portal": "Doda (Experienced)",
+  "url": "https://doda.jp",
+  "bestFor": "Experienced",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "East Asia",
+  "country": "Japan",
+  "portal": "Type (Experienced)",
+  "url": "https://type.jp",
+  "bestFor": "Experienced",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "East Asia",
+  "country": "Japan",
+  "portal": "en Japan",
+  "url": "https://employment.en-japan.com",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "East Asia",
+  "country": "Japan",
+  "portal": "Daijob (English)",
+  "url": "https://www.daijob.com",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "East Asia",
+  "country": "Japan",
+  "portal": "CareerCross (English)",
+  "url": "https://www.careercross.com",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "East Asia",
+  "country": "Japan",
+  "portal": "GaijinPot Jobs (English)",
+  "url": "https://jobs.gaijinpot.com",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "East Asia",
+  "country": "Japan",
+  "portal": "Wantedly",
+  "url": "https://www.wantedly.com",
+  "bestFor": "Both",
+  "type": "Startup"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "East Asia",
+  "country": "Japan",
+  "portal": "HelloWork (Public Employment)",
+  "url": "https://www.hellowork.mhlw.go.jp",
+  "bestFor": "Both",
+  "type": "Govt"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "East Asia",
+  "country": "Japan",
+  "portal": "Indeed Japan",
+  "url": "https://jp.indeed.com",
+  "bestFor": "Both",
+  "type": "Aggregator"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "East Asia",
+  "country": "South Korea",
+  "portal": "Saramin",
+  "url": "https://www.saramin.co.kr",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "East Asia",
+  "country": "South Korea",
+  "portal": "Jobkorea",
+  "url": "https://www.jobkorea.co.kr",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "East Asia",
+  "country": "South Korea",
+  "portal": "Incruit",
+  "url": "https://www.incruit.com",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "East Asia",
+  "country": "South Korea",
+  "portal": "Catch",
+  "url": "https://www.catch.co.kr",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "East Asia",
+  "country": "South Korea",
+  "portal": "Wanted (Tech)",
+  "url": "https://www.wanted.co.kr",
+  "bestFor": "Experienced",
+  "type": "Tech"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "East Asia",
+  "country": "South Korea",
+  "portal": "WorkNet (Public Employment)",
+  "url": "https://www.work.go.kr",
+  "bestFor": "Both",
+  "type": "Govt"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "East Asia",
+  "country": "China",
+  "portal": "Zhaopin",
+  "url": "https://www.zhaopin.com",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "East Asia",
+  "country": "China",
+  "portal": "51job",
+  "url": "https://www.51job.com",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "East Asia",
+  "country": "China",
+  "portal": "Liepin",
+  "url": "https://www.liepin.com",
+  "bestFor": "Experienced",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "East Asia",
+  "country": "China",
+  "portal": "BOSS Zhipin",
+  "url": "https://www.zhipin.com",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "East Asia",
+  "country": "China",
+  "portal": "Lagou",
+  "url": "https://www.lagou.com",
+  "bestFor": "Experienced",
+  "type": "Tech"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "East Asia",
+  "country": "China",
+  "portal": "Chinahr",
+  "url": "https://www.chinahr.com",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "East Asia",
+  "country": "Taiwan",
+  "portal": "104 Job Bank",
+  "url": "https://www.104.com.tw",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "East Asia",
+  "country": "Taiwan",
+  "portal": "1111 Job Bank",
+  "url": "https://www.1111.com.tw",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "East Asia",
+  "country": "Taiwan",
+  "portal": "Yes123",
+  "url": "https://www.yes123.com.tw",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "East Asia",
+  "country": "Taiwan",
+  "portal": "Cake (Startups)",
+  "url": "https://www.cake.me",
+  "bestFor": "Both",
+  "type": "Startup"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "East Asia",
+  "country": "Hong Kong",
+  "portal": "CTgoodjobs",
+  "url": "https://www.ctgoodjobs.hk",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "East Asia",
+  "country": "Hong Kong",
+  "portal": "Indeed Hong Kong",
+  "url": "https://hk.indeed.com",
+  "bestFor": "Both",
+  "type": "Aggregator"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Oceania",
+  "country": "Australia",
+  "portal": "SEEK",
+  "url": "https://www.seek.com.au",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Oceania",
+  "country": "Australia",
+  "portal": "Indeed Australia",
+  "url": "https://au.indeed.com",
+  "bestFor": "Both",
+  "type": "Aggregator"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Oceania",
+  "country": "Australia",
+  "portal": "Jora",
+  "url": "https://www.jora.com",
+  "bestFor": "Both",
+  "type": "Aggregator"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Oceania",
+  "country": "Australia",
+  "portal": "CareerOne",
+  "url": "https://www.careerone.com.au",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Oceania",
+  "country": "Australia",
+  "portal": "JobSearch (Australian Government)",
+  "url": "https://www.jobsearch.gov.au",
+  "bestFor": "Both",
+  "type": "Govt"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Oceania",
+  "country": "Australia",
+  "portal": "GradConnection AU",
+  "url": "https://www.gradconnection.com/australia",
+  "bestFor": "Freshers",
+  "type": "Campus"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Oceania",
+  "country": "New Zealand",
+  "portal": "SEEK New Zealand",
+  "url": "https://www.seek.co.nz",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Oceania",
+  "country": "New Zealand",
+  "portal": "Trade Me Jobs",
+  "url": "https://www.trademe.co.nz",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Oceania",
+  "country": "New Zealand",
+  "portal": "Jobs.govt.nz",
+  "url": "https://www.jobs.govt.nz",
+  "bestFor": "Both",
+  "type": "Govt"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Latin America",
+  "country": "Mexico",
+  "portal": "Computrabajo Mexico",
+  "url": "https://www.computrabajo.com.mx",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Latin America",
+  "country": "Mexico",
+  "portal": "Indeed Mexico",
+  "url": "https://mx.indeed.com",
+  "bestFor": "Both",
+  "type": "Aggregator"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Latin America",
+  "country": "Mexico",
+  "portal": "OCC Mundial",
+  "url": "https://www.occ.com.mx",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Latin America",
+  "country": "Mexico",
+  "portal": "Bumeran Mexico",
+  "url": "https://www.bumeran.com.mx",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Latin America",
+  "country": "Mexico",
+  "portal": "Empleo.gob.mx (Govt)",
+  "url": "https://www.empleo.gob.mx",
+  "bestFor": "Both",
+  "type": "Govt"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Latin America",
+  "country": "Argentina",
+  "portal": "Zonajobs",
+  "url": "https://www.zonajobs.com.ar",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Latin America",
+  "country": "Argentina",
+  "portal": "Bumeran Argentina",
+  "url": "https://www.bumeran.com.ar",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Latin America",
+  "country": "Argentina",
+  "portal": "Laborum",
+  "url": "https://www.laborum.com",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Latin America",
+  "country": "Argentina",
+  "portal": "Indeed Argentina",
+  "url": "https://ar.indeed.com",
+  "bestFor": "Both",
+  "type": "Aggregator"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Latin America",
+  "country": "Chile",
+  "portal": "Trabajando.com",
+  "url": "https://www.trabajando.com",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Latin America",
+  "country": "Chile",
+  "portal": "Chiletrabajos",
+  "url": "https://www.chiletrabajos.cl",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Latin America",
+  "country": "Colombia",
+  "portal": "Elempleo",
+  "url": "https://www.elempleo.com",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Latin America",
+  "country": "Colombia",
+  "portal": "Magneto365",
+  "url": "https://www.magneto365.com",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Latin America",
+  "country": "Colombia",
+  "portal": "Indeed Colombia",
+  "url": "https://co.indeed.com",
+  "bestFor": "Both",
+  "type": "Aggregator"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Latin America",
+  "country": "Uruguay",
+  "portal": "Gallito",
+  "url": "https://www.gallito.com.uy",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Latin America",
+  "country": "Brazil",
+  "portal": "Indeed Brazil",
+  "url": "https://br.indeed.com",
+  "bestFor": "Both",
+  "type": "Aggregator"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Latin America",
+  "country": "Brazil",
+  "portal": "Vagas.com.br",
+  "url": "https://www.vagas.com.br",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Latin America",
+  "country": "Brazil",
+  "portal": "Catho",
+  "url": "https://www.catho.com.br",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Latin America",
+  "country": "Brazil",
+  "portal": "InfoJobs Brasil",
+  "url": "https://www.infojobs.com.br",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Latin America",
+  "country": "Brazil",
+  "portal": "Gupy",
+  "url": "https://www.gupy.io",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Latin America",
+  "country": "Brazil",
+  "portal": "Emprega Brasil (Govt)",
+  "url": "https://empregabrasil.mte.gov.br",
+  "bestFor": "Both",
+  "type": "Govt"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Latin America",
+  "country": "Brazil",
+  "portal": "99Freelas",
+  "url": "https://www.99freelas.com.br",
+  "bestFor": "Both",
+  "type": "Freelance"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Latin America",
+  "country": "LATAM",
+  "portal": "Computrabajo (Latin America)",
+  "url": "https://www.computrabajo.com",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Latin America",
+  "country": "LATAM",
+  "portal": "Workana (Freelance)",
+  "url": "https://www.workana.com",
+  "bestFor": "Both",
+  "type": "Freelance"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Global",
+  "country": "Global",
+  "portal": "BioSpace (Pharma and Biotech Jobs)",
+  "url": "https://www.biospace.com",
+  "bestFor": "Experienced",
+  "type": "Healthcare"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Global",
+  "country": "Global",
+  "portal": "PharmiWeb Jobs",
+  "url": "https://www.pharmiweb.com/jobs",
+  "bestFor": "Experienced",
+  "type": "Pharma"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Global",
+  "country": "Global",
+  "portal": "Locum Tenens (Medical Staffing)",
+  "url": "https://www.locumtenens.com",
+  "bestFor": "Experienced",
+  "type": "Healthcare"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Global",
+  "country": "Global",
+  "portal": "Oil Careers (Oil and Gas)",
+  "url": "https://www.oilcareers.com",
+  "bestFor": "Both",
+  "type": "Engineering"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Global",
+  "country": "Global",
+  "portal": "Rigzone Jobs (Energy)",
+  "url": "https://www.rigzone.com/jobs",
+  "bestFor": "Both",
+  "type": "Engineering"
+ },
+ {
+  "sheet": "Worldwide",
+  "region": "Global",
+  "country": "Global",
+  "portal": "Engineer Jobs (Global)",
+  "url": "https://www.engineerjobs.com",
+  "bestFor": "Both",
+  "type": "Engineering"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Vahan (blue-collar)",
+  "url": "https://www.vahan.co",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Sulekha Jobs",
+  "url": "https://www.sulekha.com/jobs",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Jooble India",
+  "url": "https://in.jooble.org",
+  "bestFor": "Both",
+  "type": "Aggregator"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Adzuna India",
+  "url": "https://www.adzuna.in",
+  "bestFor": "Both",
+  "type": "Aggregator"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Talent.com India",
+  "url": "https://in.talent.com",
+  "bestFor": "Both",
+  "type": "Aggregator"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Careerjet India",
+  "url": "https://www.careerjet.co.in",
+  "bestFor": "Both",
+  "type": "Aggregator"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Techgig",
+  "url": "https://www.techgig.com",
+  "bestFor": "Experienced",
+  "type": "Tech"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Truelancer (Freelance)",
+  "url": "https://www.truelancer.com",
+  "bestFor": "Both",
+  "type": "Freelance"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Flexing It (Freelance IT)",
+  "url": "https://www.flexingit.com",
+  "bestFor": "Experienced",
+  "type": "Freelance"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Bankers Adda (Banking)",
+  "url": "https://www.bankersadda.com",
+  "bestFor": "Both",
+  "type": "Banking"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Adda247 (Govt and Banking Jobs)",
+  "url": "https://www.adda247.com",
+  "bestFor": "Both",
+  "type": "Govt"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Jagran Josh (Govt Jobs)",
+  "url": "https://www.jagranjosh.com",
+  "bestFor": "Both",
+  "type": "Govt"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Sarkari Exam",
+  "url": "https://www.sarkariexam.com",
+  "bestFor": "Both",
+  "type": "Govt"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Apprenticeship India (NATS / NAPS)",
+  "url": "https://www.apprenticeshipindia.gov.in",
+  "bestFor": "Freshers",
+  "type": "Govt"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "PM Internship Scheme",
+  "url": "https://pminternship.mca.gov.in",
+  "bestFor": "Freshers",
+  "type": "Govt"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "AICTE Internship Portal",
+  "url": "https://internship.aicte-india.org",
+  "bestFor": "Freshers",
+  "type": "Govt"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Skill India Digital Hub",
+  "url": "https://www.skillindiadigital.gov.in",
+  "bestFor": "Both",
+  "type": "Govt"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "NATS (National Apprenticeship Training Scheme)",
+  "url": "https://mhrdnats.gov.in",
+  "bestFor": "Freshers",
+  "type": "Govt"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "SBI Careers",
+  "url": "https://sbi.co.in/web/careers",
+  "bestFor": "Both",
+  "type": "Banking"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "RBI Careers",
+  "url": "https://www.rbi.org.in/Scripts/Recruitment.aspx",
+  "bestFor": "Both",
+  "type": "Banking"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Indian Army Recruitment",
+  "url": "https://joinindianarmy.nic.in",
+  "bestFor": "Both",
+  "type": "Defence"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Indian Navy Recruitment",
+  "url": "https://joinindiannavy.gov.in",
+  "bestFor": "Both",
+  "type": "Defence"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Indian Air Force Careers",
+  "url": "https://careerindianairforce.cdac.in",
+  "bestFor": "Both",
+  "type": "Defence"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Indian Coast Guard Recruitment",
+  "url": "https://joincoastguard.gov.in",
+  "bestFor": "Both",
+  "type": "Defence"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "DRDO",
+  "url": "https://www.drdo.gov.in",
+  "bestFor": "Both",
+  "type": "Defence"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "ISRO",
+  "url": "https://www.isro.gov.in",
+  "bestFor": "Both",
+  "type": "Government Research"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "BARC",
+  "url": "https://www.barc.gov.in",
+  "bestFor": "Both",
+  "type": "Government Research"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "India Post (GDS Recruitment)",
+  "url": "https://www.indiapost.gov.in",
+  "bestFor": "Both",
+  "type": "Govt"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Income Tax Department",
+  "url": "https://incometaxindia.gov.in",
+  "bestFor": "Both",
+  "type": "Govt"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "CBI",
+  "url": "https://cbi.gov.in",
+  "bestFor": "Both",
+  "type": "Govt"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "NIC (National Informatics Centre)",
+  "url": "https://www.nic.in",
+  "bestFor": "Experienced",
+  "type": "Govt"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Food Corporation of India (FCI)",
+  "url": "https://fci.gov.in",
+  "bestFor": "Both",
+  "type": "Govt"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "NHM (National Health Mission)",
+  "url": "https://nhm.gov.in",
+  "bestFor": "Both",
+  "type": "Healthcare"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "ONGC Careers",
+  "url": "https://ongcindia.com",
+  "bestFor": "Both",
+  "type": "PSU"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Indian Oil (IOCL) Careers",
+  "url": "https://iocl.com",
+  "bestFor": "Both",
+  "type": "PSU"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "BHEL Careers",
+  "url": "https://www.bhel.com",
+  "bestFor": "Both",
+  "type": "PSU"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "GAIL Careers",
+  "url": "https://gailonline.com",
+  "bestFor": "Both",
+  "type": "PSU"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "NTPC Careers",
+  "url": "https://www.ntpc.co.in",
+  "bestFor": "Both",
+  "type": "PSU"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Coal India Careers",
+  "url": "https://www.coalindia.in",
+  "bestFor": "Both",
+  "type": "PSU"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "SAIL Careers",
+  "url": "https://www.sail.co.in",
+  "bestFor": "Both",
+  "type": "PSU"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "HAL Careers",
+  "url": "https://hal-india.co.in",
+  "bestFor": "Both",
+  "type": "PSU"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "BEL Careers",
+  "url": "https://bel-india.in",
+  "bestFor": "Both",
+  "type": "PSU"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "TSPSC / TGPSC (Telangana)",
+  "url": "https://www.tgpsc.gov.in",
+  "bestFor": "Both",
+  "type": "State PSC"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "APPSC (Andhra Pradesh)",
+  "url": "https://psc.ap.gov.in",
+  "bestFor": "Both",
+  "type": "State PSC"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "KPSC (Karnataka)",
+  "url": "https://kpsc.kar.nic.in",
+  "bestFor": "Both",
+  "type": "State PSC"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "TNPSC (Tamil Nadu)",
+  "url": "https://www.tnpsc.gov.in",
+  "bestFor": "Both",
+  "type": "State PSC"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "KPSC Kerala PSC",
+  "url": "https://www.keralapsc.gov.in",
+  "bestFor": "Both",
+  "type": "State PSC"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "MPSC (Maharashtra)",
+  "url": "https://mpsc.gov.in",
+  "bestFor": "Both",
+  "type": "State PSC"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "GPSC (Gujarat)",
+  "url": "https://gpsc.gujarat.gov.in",
+  "bestFor": "Both",
+  "type": "State PSC"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "UPPSC (Uttar Pradesh)",
+  "url": "https://uppsc.up.nic.in",
+  "bestFor": "Both",
+  "type": "State PSC"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "BPSC (Bihar)",
+  "url": "https://bpsc.bih.nic.in",
+  "bestFor": "Both",
+  "type": "State PSC"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "RPSC (Rajasthan)",
+  "url": "https://rpsc.rajasthan.gov.in",
+  "bestFor": "Both",
+  "type": "State PSC"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "WBPSC (West Bengal)",
+  "url": "https://wbpsc.gov.in",
+  "bestFor": "Both",
+  "type": "State PSC"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "OPSC (Odisha)",
+  "url": "https://opsc.gov.in",
+  "bestFor": "Both",
+  "type": "State PSC"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "HPSC (Haryana)",
+  "url": "https://hpsc.gov.in",
+  "bestFor": "Both",
+  "type": "State PSC"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "JPSC (Jharkhand)",
+  "url": "https://jpsc.gov.in",
+  "bestFor": "Both",
+  "type": "State PSC"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "PPSC (Punjab)",
+  "url": "https://ppsc.gov.in",
+  "bestFor": "Both",
+  "type": "State PSC"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "AP Skill Development Corporation",
+  "url": "https://www.apssdc.in",
+  "bestFor": "Both",
+  "type": "State Govt"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Naan Mudhalvan (Tamil Nadu)",
+  "url": "https://naanmudhalvan.tn.gov.in",
+  "bestFor": "Both",
+  "type": "State Govt"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "MahaJobs (Maharashtra)",
+  "url": "https://mahajobs.maharashtra.gov.in",
+  "bestFor": "Both",
+  "type": "State Govt"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: TCS",
+  "url": "https://www.tcs.com/careers",
+  "bestFor": "Both",
+  "type": "Company Careers"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Infosys",
+  "url": "https://www.infosys.com/careers",
+  "bestFor": "Both",
+  "type": "Company Careers"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Wipro",
+  "url": "https://careers.wipro.com",
+  "bestFor": "Both",
+  "type": "Company Careers"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: HCLTech",
+  "url": "https://www.hcltech.com/careers",
+  "bestFor": "Both",
+  "type": "Company Careers"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Tech Mahindra",
+  "url": "https://careers.techmahindra.com",
+  "bestFor": "Both",
+  "type": "Company Careers"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Cognizant India",
+  "url": "https://careers.cognizant.com",
+  "bestFor": "Both",
+  "type": "Company Careers"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Accenture India",
+  "url": "https://www.accenture.com/in-en/careers",
+  "bestFor": "Both",
+  "type": "Company Careers"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Capgemini India",
+  "url": "https://www.capgemini.com/in-en/careers",
+  "bestFor": "Both",
+  "type": "Company Careers"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: IBM India",
+  "url": "https://www.ibm.com/careers",
+  "bestFor": "Both",
+  "type": "Company Careers"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Amazon Jobs",
+  "url": "https://www.amazon.jobs",
+  "bestFor": "Both",
+  "type": "Company Careers"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Microsoft Careers",
+  "url": "https://careers.microsoft.com",
+  "bestFor": "Both",
+  "type": "Company Careers"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Google Careers",
+  "url": "https://www.google.com/about/careers/applications",
+  "bestFor": "Both",
+  "type": "Company Careers"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Flipkart",
+  "url": "https://www.flipkartcareers.com",
+  "bestFor": "Both",
+  "type": "Company Careers"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Reliance Industries",
+  "url": "https://www.ril.com/careers",
+  "bestFor": "Both",
+  "type": "Company Careers"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Tata Motors",
+  "url": "https://www.tatamotors.com/careers",
+  "bestFor": "Both",
+  "type": "Company Careers"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Mahindra",
+  "url": "https://www.mahindra.com/careers",
+  "bestFor": "Both",
+  "type": "Company Careers"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Larsen and Toubro (L&T)",
+  "url": "https://www.larsentoubro.com/corporate/careers",
+  "bestFor": "Both",
+  "type": "Company Careers"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Hyundai India",
+  "url": "https://www.hyundai.com/in/en/about-us/careers.html",
+  "bestFor": "Both",
+  "type": "Company Careers"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Bosch India",
+  "url": "https://www.bosch.in/careers",
+  "bestFor": "Both",
+  "type": "Company Careers"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Siemens India",
+  "url": "https://www.siemens.com/in/en/company/jobs.html",
+  "bestFor": "Both",
+  "type": "Company Careers"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Deloitte India",
+  "url": "https://www2.deloitte.com/in/en/careers.html",
+  "bestFor": "Both",
+  "type": "Company Careers"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: EY India",
+  "url": "https://www.ey.com/en_in/careers",
+  "bestFor": "Both",
+  "type": "Company Careers"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: PwC India",
+  "url": "https://www.pwc.in/careers.html",
+  "bestFor": "Both",
+  "type": "Company Careers"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: KPMG India",
+  "url": "https://www.kpmgcareers.in",
+  "bestFor": "Both",
+  "type": "Company Careers"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: HDFC Bank",
+  "url": "https://www.hdfcbank.com/personal/about-us/careers",
+  "bestFor": "Both",
+  "type": "Company Careers"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: ICICI Bank",
+  "url": "https://www.icicicareers.com",
+  "bestFor": "Both",
+  "type": "Company Careers"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Axis Bank",
+  "url": "https://www.axisbank.com/careers",
+  "bestFor": "Both",
+  "type": "Company Careers"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Aditya Birla Group",
+  "url": "https://www.adityabirla.com/careers",
+  "bestFor": "Both",
+  "type": "Company Careers"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Zomato",
+  "url": "https://www.zomato.com/careers",
+  "bestFor": "Both",
+  "type": "Company Careers"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Swiggy",
+  "url": "https://careers.swiggy.com",
+  "bestFor": "Both",
+  "type": "Company Careers"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Paytm",
+  "url": "https://paytm.com/careers",
+  "bestFor": "Both",
+  "type": "Company Careers"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Byju's",
+  "url": "https://byjus.com/careers",
+  "bestFor": "Both",
+  "type": "Company Careers"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "LinkedIn Jobs India",
+  "url": "https://in.linkedin.com/jobs",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Glassdoor India",
+  "url": "https://www.glassdoor.co.in",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "SimplyHired India",
+  "url": "https://www.simplyhired.co.in",
+  "bestFor": "Both",
+  "type": "Aggregator"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "OLX Jobs India",
+  "url": "https://www.olx.in/jobs_c4",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "GrabJobs India",
+  "url": "https://grabjobs.co/india",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Prosple India (Graduate Jobs)",
+  "url": "https://in.prosple.com",
+  "bestFor": "Freshers",
+  "type": "Campus"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "FirstNaukri",
+  "url": "https://www.firstnaukri.com",
+  "bestFor": "Freshers",
+  "type": "Campus"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "HelloIntern",
+  "url": "https://www.hellointern.com",
+  "bestFor": "Freshers",
+  "type": "Campus"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Youth4work",
+  "url": "https://www.youth4work.com",
+  "bestFor": "Freshers",
+  "type": "Campus"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "OffCampusJobs4u",
+  "url": "https://www.offcampusjobs4u.com",
+  "bestFor": "Freshers",
+  "type": "Campus"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Hasjob (Startups)",
+  "url": "https://hasjob.co",
+  "bestFor": "Both",
+  "type": "Tech"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "HackerEarth Jobs",
+  "url": "https://www.hackerearth.com/jobs",
+  "bestFor": "Experienced",
+  "type": "Tech"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "HackerRank Jobs",
+  "url": "https://www.hackerrank.com/jobs",
+  "bestFor": "Experienced",
+  "type": "Tech"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Turing (Remote Tech)",
+  "url": "https://www.turing.com/jobs",
+  "bestFor": "Experienced",
+  "type": "Tech"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "GeeksforGeeks Jobs",
+  "url": "https://www.geeksforgeeks.org/jobs",
+  "bestFor": "Both",
+  "type": "Tech"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: LTIMindtree",
+  "url": "https://www.ltimindtree.com/careers/",
+  "bestFor": "Both",
+  "type": "Company Careers"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Mphasis",
+  "url": "https://careers.mphasis.com/",
+  "bestFor": "Both",
+  "type": "Company Careers"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Persistent Systems",
+  "url": "https://www.persistent.com/careers/",
+  "bestFor": "Both",
+  "type": "Company Careers"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Coforge",
+  "url": "https://www.coforge.com/careers",
+  "bestFor": "Both",
+  "type": "Company Careers"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Zensar",
+  "url": "https://www.zensar.com/careers",
+  "bestFor": "Both",
+  "type": "Company Careers"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Hexaware",
+  "url": "https://jobs.hexaware.com/",
+  "bestFor": "Both",
+  "type": "Company Careers"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Birlasoft",
+  "url": "https://www.birlasoft.com/careers",
+  "bestFor": "Both",
+  "type": "Company Careers"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: KPIT",
+  "url": "https://www.kpit.com/careers/",
+  "bestFor": "Both",
+  "type": "Company Careers"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Tata Elxsi",
+  "url": "https://www.tataelxsi.com/careers",
+  "bestFor": "Both",
+  "type": "Company Careers"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Cyient",
+  "url": "https://www.cyient.com/careers",
+  "bestFor": "Both",
+  "type": "Company Careers"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Genpact",
+  "url": "https://www.genpact.com/careers",
+  "bestFor": "Both",
+  "type": "Company Careers"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: EXL",
+  "url": "https://www.exlservice.com/careers",
+  "bestFor": "Both",
+  "type": "Company Careers"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: WNS",
+  "url": "https://www.wns.com/careers",
+  "bestFor": "Both",
+  "type": "Company Careers"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Firstsource",
+  "url": "https://www.firstsource.com/careers/",
+  "bestFor": "Both",
+  "type": "Company Careers"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Apple",
+  "url": "https://jobs.apple.com/en-in/search",
+  "bestFor": "Both",
+  "type": "Company Careers"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Meta",
+  "url": "https://www.metacareers.com/locations/bangalore/",
+  "bestFor": "Both",
+  "type": "Company Careers"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Adobe",
+  "url": "https://www.adobe.com/in/careers.html",
+  "bestFor": "Both",
+  "type": "Company Careers"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Oracle",
+  "url": "https://www.oracle.com/in/careers/",
+  "bestFor": "Both",
+  "type": "Company Careers"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: SAP",
+  "url": "https://www.sap.com/india/about/careers.html",
+  "bestFor": "Both",
+  "type": "Company Careers"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Cisco",
+  "url": "https://jobs.cisco.com/",
+  "bestFor": "Both",
+  "type": "Company Careers"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Intel",
+  "url": "https://jobs.intel.com/en/location/india-jobs/",
+  "bestFor": "Both",
+  "type": "Company Careers"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Qualcomm",
+  "url": "https://careers.qualcomm.com/careers",
+  "bestFor": "Both",
+  "type": "Company Careers"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: NVIDIA",
+  "url": "https://www.nvidia.com/en-in/about-nvidia/careers/",
+  "bestFor": "Both",
+  "type": "Company Careers"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: AMD",
+  "url": "https://careers.amd.com/",
+  "bestFor": "Both",
+  "type": "Company Careers"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Texas Instruments",
+  "url": "https://careers.ti.com/",
+  "bestFor": "Both",
+  "type": "Company Careers"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Salesforce",
+  "url": "https://careers.salesforce.com/en/locations/india/",
+  "bestFor": "Both",
+  "type": "Company Careers"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: ServiceNow",
+  "url": "https://careers.servicenow.com/",
+  "bestFor": "Both",
+  "type": "Company Careers"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Broadcom (VMware)",
+  "url": "https://www.broadcom.com/company/careers",
+  "bestFor": "Both",
+  "type": "Company Careers"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Zoho",
+  "url": "https://www.zoho.com/careers/",
+  "bestFor": "Both",
+  "type": "Company Careers"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Freshworks",
+  "url": "https://www.freshworks.com/company/careers/",
+  "bestFor": "Both",
+  "type": "Company Careers"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Myntra",
+  "url": "https://careers.myntra.com/",
+  "bestFor": "Both",
+  "type": "Company Careers"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: PhonePe",
+  "url": "https://www.phonepe.com/careers/",
+  "bestFor": "Both",
+  "type": "Company Careers"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Razorpay",
+  "url": "https://razorpay.com/jobs/",
+  "bestFor": "Both",
+  "type": "Company Careers"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: CRED",
+  "url": "https://careers.cred.club/",
+  "bestFor": "Both",
+  "type": "Company Careers"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Ola",
+  "url": "https://www.olacabs.com/careers",
+  "bestFor": "Both",
+  "type": "Company Careers"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Uber India",
+  "url": "https://www.uber.com/in/en/careers/",
+  "bestFor": "Both",
+  "type": "Company Careers"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: JPMorgan Chase India",
+  "url": "https://careers.jpmorgan.com/in/en/home",
+  "bestFor": "Both",
+  "type": "Company Careers"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Goldman Sachs India",
+  "url": "https://www.goldmansachs.com/careers/",
+  "bestFor": "Both",
+  "type": "Company Careers"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Morgan Stanley India",
+  "url": "https://www.morganstanley.com/people-opportunities/students-graduates",
+  "bestFor": "Both",
+  "type": "Company Careers"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Barclays India",
+  "url": "https://search.jobs.barclays/",
+  "bestFor": "Both",
+  "type": "Company Careers"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: HSBC India",
+  "url": "https://www.hsbc.co.in/careers/",
+  "bestFor": "Both",
+  "type": "Company Careers"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Wells Fargo India",
+  "url": "https://www.wellsfargojobs.com/en/locations/india/",
+  "bestFor": "Both",
+  "type": "Company Careers"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: American Express India",
+  "url": "https://www.americanexpress.com/en-us/careers/",
+  "bestFor": "Both",
+  "type": "Company Careers"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Kotak Mahindra Bank",
+  "url": "https://www.kotak.com/en/careers.html",
+  "bestFor": "Both",
+  "type": "Company Careers"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Bajaj Finserv",
+  "url": "https://www.bajajfinserv.in/careers",
+  "bestFor": "Both",
+  "type": "Company Careers"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Tata Steel",
+  "url": "https://www.tatasteel.com/careers/",
+  "bestFor": "Both",
+  "type": "Company Careers"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Adani Group",
+  "url": "https://www.adani.com/careers",
+  "bestFor": "Both",
+  "type": "Company Careers"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: JSW Group",
+  "url": "https://www.jsw.in/careers",
+  "bestFor": "Both",
+  "type": "Company Careers"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: ITC",
+  "url": "https://www.itcportal.com/careers/",
+  "bestFor": "Both",
+  "type": "Company Careers"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Godrej Group",
+  "url": "https://www.godrejcareers.com/",
+  "bestFor": "Both",
+  "type": "Company Careers"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: ABB India",
+  "url": "https://careers.abb/",
+  "bestFor": "Both",
+  "type": "Company Careers"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Schneider Electric India",
+  "url": "https://www.se.com/in/en/about-us/careers/overview.jsp",
+  "bestFor": "Both",
+  "type": "Company Careers"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Honeywell India",
+  "url": "https://careers.honeywell.com/",
+  "bestFor": "Both",
+  "type": "Company Careers"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "NCS State Employment Portals",
+  "url": "https://ncs.gov.in/devPortalList",
+  "bestFor": "Both",
+  "type": "Govt"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "PNB Careers (Punjab National Bank)",
+  "url": "https://www.pnbindia.in/careers",
+  "bestFor": "Both",
+  "type": "Banking"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Canara Bank Careers",
+  "url": "https://www.canarabank.com/careers",
+  "bestFor": "Both",
+  "type": "Banking"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Bank of Baroda Careers",
+  "url": "https://www.bankofbaroda.in/career",
+  "bestFor": "Both",
+  "type": "Banking"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Union Bank of India Careers",
+  "url": "https://www.unionbankofindia.co.in/careers",
+  "bestFor": "Both",
+  "type": "Banking"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Indian Bank Careers",
+  "url": "https://www.indianbank.in/careers",
+  "bestFor": "Both",
+  "type": "Banking"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "LIC Careers",
+  "url": "https://licindia.in/careers",
+  "bestFor": "Both",
+  "type": "Insurance"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "New India Assurance Careers",
+  "url": "https://www.newindia.co.in/careers",
+  "bestFor": "Both",
+  "type": "Insurance"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Zerodha Careers",
+  "url": "https://zerodha.com/careers",
+  "bestFor": "Both",
+  "type": "Fintech"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Groww Careers",
+  "url": "https://groww.in/careers",
+  "bestFor": "Both",
+  "type": "Fintech"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "NHPC Careers",
+  "url": "https://www.nhpcindia.com",
+  "bestFor": "Both",
+  "type": "PSU"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Power Grid Careers",
+  "url": "https://www.powergrid.in/careers",
+  "bestFor": "Both",
+  "type": "PSU"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "NMDC Careers",
+  "url": "https://www.nmdc.co.in/careers",
+  "bestFor": "Both",
+  "type": "PSU"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Oil India Careers",
+  "url": "https://www.oil-india.com/careers",
+  "bestFor": "Both",
+  "type": "PSU"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "BPCL Careers",
+  "url": "https://www.bharatpetroleum.in/careers",
+  "bestFor": "Both",
+  "type": "PSU"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "HPCL Careers",
+  "url": "https://www.hindustanpetroleum.com/careers",
+  "bestFor": "Both",
+  "type": "PSU"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "BEML Careers",
+  "url": "https://www.bemlindia.in/careers",
+  "bestFor": "Both",
+  "type": "PSU"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "BSNL",
+  "url": "https://www.bsnl.co.in",
+  "bestFor": "Both",
+  "type": "PSU"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Sun Pharma",
+  "url": "https://www.sunpharma.com/careers",
+  "bestFor": "Both",
+  "type": "Pharma"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Dr. Reddy's Laboratories",
+  "url": "https://www.drreddys.com/careers",
+  "bestFor": "Both",
+  "type": "Pharma"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Cipla",
+  "url": "https://www.cipla.com/careers",
+  "bestFor": "Both",
+  "type": "Pharma"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Biocon",
+  "url": "https://www.biocon.com/careers",
+  "bestFor": "Both",
+  "type": "Pharma"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Aurobindo Pharma",
+  "url": "https://www.aurobindo.com/careers",
+  "bestFor": "Both",
+  "type": "Pharma"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Lupin",
+  "url": "https://www.lupin.com/careers",
+  "bestFor": "Both",
+  "type": "Pharma"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Laurus Labs",
+  "url": "https://www.lauruslabs.com/careers",
+  "bestFor": "Both",
+  "type": "Pharma"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Divi's Laboratories",
+  "url": "https://www.divislabs.com/careers",
+  "bestFor": "Both",
+  "type": "Pharma"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Hyderabad Metro Rail",
+  "url": "https://www.hyderabadmetro.in",
+  "bestFor": "Both",
+  "type": "State Govt"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Telangana State Police",
+  "url": "https://www.tspolice.gov.in",
+  "bestFor": "Both",
+  "type": "State Govt"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Maruti Suzuki",
+  "url": "https://www.marutisuzuki.com/careers",
+  "bestFor": "Both",
+  "type": "Automotive"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Ashok Leyland",
+  "url": "https://www.ashokleyland.com/careers",
+  "bestFor": "Both",
+  "type": "Automotive"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: TVS Motor",
+  "url": "https://www.tvsmotor.com/careers",
+  "bestFor": "Both",
+  "type": "Automotive"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Bajaj Auto",
+  "url": "https://www.bajajauto.com/careers",
+  "bestFor": "Both",
+  "type": "Automotive"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Hero MotoCorp",
+  "url": "https://www.heromotocorp.com/careers",
+  "bestFor": "Both",
+  "type": "Automotive"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Valeo India",
+  "url": "https://www.valeo.com/en/careers/",
+  "bestFor": "Both",
+  "type": "Automotive"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Hindustan Unilever",
+  "url": "https://www.hul.co.in/careers",
+  "bestFor": "Both",
+  "type": "Company Careers"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Meesho",
+  "url": "https://www.meesho.com/careers",
+  "bestFor": "Both",
+  "type": "Company Careers"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: OYO",
+  "url": "https://www.oyorooms.com/careers",
+  "bestFor": "Both",
+  "type": "Company Careers"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Assam Public Service Commission (APSC)",
+  "url": "https://apsc.gov.in",
+  "bestFor": "Both",
+  "type": "State PSC"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Chhattisgarh Public Service Commission",
+  "url": "https://psc.cg.gov.in",
+  "bestFor": "Both",
+  "type": "State PSC"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Goa Public Service Commission",
+  "url": "https://goapsc.goa.gov.in",
+  "bestFor": "Both",
+  "type": "State PSC"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Himachal Pradesh Public Service Commission",
+  "url": "https://hppsc.hp.gov.in",
+  "bestFor": "Both",
+  "type": "State PSC"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Jammu and Kashmir Public Service Commission",
+  "url": "https://jkpsc.nic.in",
+  "bestFor": "Both",
+  "type": "State PSC"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Manipur Public Service Commission",
+  "url": "https://mpscmanipur.gov.in",
+  "bestFor": "Both",
+  "type": "State PSC"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Nagaland Public Service Commission",
+  "url": "https://npsc.nagaland.gov.in",
+  "bestFor": "Both",
+  "type": "State PSC"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Sikkim Public Service Commission",
+  "url": "https://spscskm.gov.in",
+  "bestFor": "Both",
+  "type": "State PSC"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Tripura Public Service Commission",
+  "url": "https://tpsc.tripura.gov.in",
+  "bestFor": "Both",
+  "type": "State PSC"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Uttarakhand Public Service Commission",
+  "url": "https://ukpsc.gov.in",
+  "bestFor": "Both",
+  "type": "State PSC"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Andhra Pradesh PSC (alternate domain)",
+  "url": "https://www.apspsc.gov.in",
+  "bestFor": "Both",
+  "type": "State PSC"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "UP Rozgar Sangam (Uttar Pradesh)",
+  "url": "https://rojgaarsangam.up.gov.in",
+  "bestFor": "Both",
+  "type": "State Govt"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Mahaswayam Rojgar Portal (Maharashtra)",
+  "url": "https://rojgar.mahaswayam.gov.in",
+  "bestFor": "Both",
+  "type": "State Govt"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "PGRKAM Ghar Ghar Rozgar (Punjab)",
+  "url": "https://www.pgrkam.com",
+  "bestFor": "Both",
+  "type": "State Govt"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Rozgar Bazaar (Delhi)",
+  "url": "https://jobs.delhi.gov.in",
+  "bestFor": "Both",
+  "type": "State Govt"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Delhi Online Employment Portal",
+  "url": "https://onlineemploymentportal.delhi.gov.in",
+  "bestFor": "Both",
+  "type": "State Govt"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Uttarakhand Rojgar Portal",
+  "url": "https://rojgar.uk.gov.in",
+  "bestFor": "Both",
+  "type": "State Govt"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Rajasthan Skill and Livelihoods (Employment Registration)",
+  "url": "https://rssa.rajasthan.gov.in",
+  "bestFor": "Both",
+  "type": "State Govt"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "West Bengal Rojgar Seva",
+  "url": "https://wb.gov.in",
+  "bestFor": "Both",
+  "type": "State Govt"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Central Bank of India Careers",
+  "url": "https://www.centralbankofindia.co.in/careers",
+  "bestFor": "Both",
+  "type": "Banking"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Indian Overseas Bank Careers",
+  "url": "https://www.iob.in/careers",
+  "bestFor": "Both",
+  "type": "Banking"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "UCO Bank Careers",
+  "url": "https://www.ucobank.com/careers",
+  "bestFor": "Both",
+  "type": "Banking"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Bank of India Careers",
+  "url": "https://www.bankofindia.co.in/careers",
+  "bestFor": "Both",
+  "type": "Banking"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Bank of Maharashtra Careers",
+  "url": "https://www.bankofmaharashtra.in/careers",
+  "bestFor": "Both",
+  "type": "Banking"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Punjab and Sind Bank Careers",
+  "url": "https://www.psbindia.com/careers",
+  "bestFor": "Both",
+  "type": "Banking"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "SBI Careers (bank.sbi)",
+  "url": "https://bank.sbi/careers",
+  "bestFor": "Both",
+  "type": "Banking"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Bandhan Bank Careers",
+  "url": "https://bandhanbank.com/careers",
+  "bestFor": "Both",
+  "type": "Banking"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "CSB Bank Careers",
+  "url": "https://www.csb.co.in/careers",
+  "bestFor": "Both",
+  "type": "Banking"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "City Union Bank Careers",
+  "url": "https://www.cityunionbank.com/careers",
+  "bestFor": "Both",
+  "type": "Banking"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "DCB Bank Careers",
+  "url": "https://www.dcbbank.com/careers",
+  "bestFor": "Both",
+  "type": "Banking"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Federal Bank Careers",
+  "url": "https://www.federalbank.co.in/careers",
+  "bestFor": "Both",
+  "type": "Banking"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "YES Bank Careers",
+  "url": "https://www.yesbank.in/careers",
+  "bestFor": "Both",
+  "type": "Banking"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "IDBI Bank Careers",
+  "url": "https://www.idbibank.in/careers",
+  "bestFor": "Both",
+  "type": "Banking"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "AU Small Finance Bank Careers",
+  "url": "https://www.aubank.in/careers",
+  "bestFor": "Both",
+  "type": "Banking"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Capital Small Finance Bank Careers",
+  "url": "https://www.capitalbank.co.in/careers",
+  "bestFor": "Both",
+  "type": "Banking"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Unity Small Finance Bank Careers",
+  "url": "https://www.unitybank.co.in/careers",
+  "bestFor": "Both",
+  "type": "Banking"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "India Post Payments Bank Careers",
+  "url": "https://www.ippbonline.com/careers",
+  "bestFor": "Both",
+  "type": "Banking"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "SIDBI Careers",
+  "url": "https://www.sidbi.in/careers",
+  "bestFor": "Both",
+  "type": "Banking"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "EXIM Bank Careers",
+  "url": "https://www.eximbankindia.in/careers",
+  "bestFor": "Both",
+  "type": "Banking"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "NABARD Careers",
+  "url": "https://www.nabard.org/careers",
+  "bestFor": "Both",
+  "type": "Banking"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "SEBI Careers",
+  "url": "https://www.sebi.gov.in",
+  "bestFor": "Both",
+  "type": "Govt"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "RRB Ajmer",
+  "url": "https://rrbajmer.gov.in",
+  "bestFor": "Both",
+  "type": "Govt"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "RRB Ahmedabad",
+  "url": "https://rrbahmedabad.gov.in",
+  "bestFor": "Both",
+  "type": "Govt"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "RRB Bengaluru",
+  "url": "https://rrbbnc.gov.in",
+  "bestFor": "Both",
+  "type": "Govt"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "RRB Bhopal",
+  "url": "https://rrbbhopal.gov.in",
+  "bestFor": "Both",
+  "type": "Govt"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "RRB Bhubaneswar",
+  "url": "https://rrbbbs.gov.in",
+  "bestFor": "Both",
+  "type": "Govt"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "RRB Chandigarh",
+  "url": "https://rrbchandigarh.gov.in",
+  "bestFor": "Both",
+  "type": "Govt"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "RRB Chennai",
+  "url": "https://rrbchennai.gov.in",
+  "bestFor": "Both",
+  "type": "Govt"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "RRB Gorakhpur",
+  "url": "https://rrbgkp.gov.in",
+  "bestFor": "Both",
+  "type": "Govt"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "RRB Guwahati",
+  "url": "https://rrbguwahati.gov.in",
+  "bestFor": "Both",
+  "type": "Govt"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "RRB Jammu",
+  "url": "https://rrbjammu.nic.in",
+  "bestFor": "Both",
+  "type": "Govt"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "RRB Kolkata",
+  "url": "https://rrbkolkata.gov.in",
+  "bestFor": "Both",
+  "type": "Govt"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "RRB Malda",
+  "url": "https://rrbmalda.gov.in",
+  "bestFor": "Both",
+  "type": "Govt"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "RRB Mumbai",
+  "url": "https://rrbmumbai.gov.in",
+  "bestFor": "Both",
+  "type": "Govt"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "RRB Muzaffarpur",
+  "url": "https://rrbmuzaffarpur.gov.in",
+  "bestFor": "Both",
+  "type": "Govt"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "RRB Patna",
+  "url": "https://rrbpatna.gov.in",
+  "bestFor": "Both",
+  "type": "Govt"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "RRB Ranchi",
+  "url": "https://rrbranchi.gov.in",
+  "bestFor": "Both",
+  "type": "Govt"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "RRB Secunderabad (Hyderabad region)",
+  "url": "https://rrbsecunderabad.gov.in",
+  "bestFor": "Both",
+  "type": "Govt"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "RRB Siliguri",
+  "url": "https://rrbsiliguri.gov.in",
+  "bestFor": "Both",
+  "type": "Govt"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "RRB Thiruvananthapuram",
+  "url": "https://rrbthiruvananthapuram.gov.in",
+  "bestFor": "Both",
+  "type": "Govt"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "RRB Prayagraj (Allahabad)",
+  "url": "https://rrbald.gov.in",
+  "bestFor": "Both",
+  "type": "Govt"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Jobipo (AI Job Portal)",
+  "url": "https://jobipo.com",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Peerlist Startup Jobs India",
+  "url": "https://peerlist.io/jobs/location/India",
+  "bestFor": "Both",
+  "type": "Startup"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Y Combinator Jobs India",
+  "url": "https://www.ycombinator.com/jobs/location/india",
+  "bestFor": "Both",
+  "type": "Startup"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Wellfound Jobs India",
+  "url": "https://wellfound.com/location/india",
+  "bestFor": "Both",
+  "type": "Startup"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Tata Power",
+  "url": "https://www.tatapower.com/careers",
+  "bestFor": "Both",
+  "type": "Company Careers"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Motherson",
+  "url": "https://www.motherson.com/careers",
+  "bestFor": "Both",
+  "type": "Automotive"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Eicher Motors",
+  "url": "https://www.eichermotors.com/careers",
+  "bestFor": "Both",
+  "type": "Automotive"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Continental India",
+  "url": "https://www.continental-corporation.com/en/careers",
+  "bestFor": "Both",
+  "type": "Automotive"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Hindalco",
+  "url": "https://www.hindalco.com/careers",
+  "bestFor": "Both",
+  "type": "Company Careers"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Vedanta",
+  "url": "https://www.vedantalimited.com/careers",
+  "bestFor": "Both",
+  "type": "Company Careers"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: UltraTech Cement",
+  "url": "https://www.ultratechcement.com/careers",
+  "bestFor": "Both",
+  "type": "Company Careers"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Ambuja Cements",
+  "url": "https://www.ambujacement.com/careers",
+  "bestFor": "Both",
+  "type": "Company Careers"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Asian Paints",
+  "url": "https://www.asianpaints.com/more/careers.html",
+  "bestFor": "Both",
+  "type": "Company Careers"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Titan",
+  "url": "https://www.titancompany.in/careers",
+  "bestFor": "Both",
+  "type": "Company Careers"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Havells",
+  "url": "https://www.havells.com/careers",
+  "bestFor": "Both",
+  "type": "Company Careers"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Nykaa",
+  "url": "https://www.nykaa.com/careers",
+  "bestFor": "Both",
+  "type": "Company Careers"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Dream Sports",
+  "url": "https://www.dreamsports.group/careers",
+  "bestFor": "Both",
+  "type": "Company Careers"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: upGrad",
+  "url": "https://www.upgrad.com/careers",
+  "bestFor": "Both",
+  "type": "Company Careers"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Unacademy",
+  "url": "https://unacademy.com/careers",
+  "bestFor": "Both",
+  "type": "Company Careers"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Info Edge (Naukri parent)",
+  "url": "https://www.infoedge.in/careers",
+  "bestFor": "Both",
+  "type": "Company Careers"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Lenskart",
+  "url": "https://www.lenskart.com/careers",
+  "bestFor": "Both",
+  "type": "Company Careers"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: CARS24",
+  "url": "https://www.cars24.com/careers",
+  "bestFor": "Both",
+  "type": "Company Careers"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Ather Energy",
+  "url": "https://www.atherenergy.com/careers",
+  "bestFor": "Both",
+  "type": "Company Careers"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Hetero (Hyderabad)",
+  "url": "https://www.hetero.com/careers",
+  "bestFor": "Both",
+  "type": "Pharma"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Bharat Biotech (Hyderabad)",
+  "url": "https://www.bharatbiotech.com/careers",
+  "bestFor": "Both",
+  "type": "Pharma"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Biological E (Hyderabad)",
+  "url": "https://www.biologicale.com/careers",
+  "bestFor": "Both",
+  "type": "Pharma"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Megha Engineering (Hyderabad)",
+  "url": "https://www.meghaengg.com/careers",
+  "bestFor": "Both",
+  "type": "Engineering"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Sify Technologies",
+  "url": "https://www.sify.com/careers",
+  "bestFor": "Both",
+  "type": "Company Careers"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Jobslly (Healthcare Jobs)",
+  "url": "https://www.jobslly.com",
+  "bestFor": "Both",
+  "type": "Healthcare"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Jobsora India",
+  "url": "https://in.jobsora.com",
+  "bestFor": "Both",
+  "type": "General"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Engineering Job Alerts (Unacademy)",
+  "url": "https://unacademy.com/content/civil-engineering-job-alerts",
+  "bestFor": "Freshers",
+  "type": "Engineering"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "ConstructionPlacements (Civil and Construction Jobs)",
+  "url": "https://www.constructionplacements.com",
+  "bestFor": "Both",
+  "type": "Engineering"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "CivilJobsHub (Civil Engineering)",
+  "url": "https://civiljobshub.com",
+  "bestFor": "Both",
+  "type": "Engineering"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "CareerForFreshers",
+  "url": "https://careerforfreshers.com",
+  "bestFor": "Freshers",
+  "type": "General"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "AIIMS (New Delhi Careers)",
+  "url": "https://www.aiims.edu",
+  "bestFor": "Both",
+  "type": "Healthcare"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "AIIMS Recruitment Exams",
+  "url": "https://www.aiimsexams.ac.in",
+  "bestFor": "Both",
+  "type": "Healthcare"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "PGIMER Chandigarh Recruitment",
+  "url": "https://pgimer.edu.in",
+  "bestFor": "Both",
+  "type": "Healthcare"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "ESIC (Employees State Insurance Corporation)",
+  "url": "https://www.esic.gov.in",
+  "bestFor": "Both",
+  "type": "Healthcare"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Tata Memorial Centre Recruitment",
+  "url": "https://tmc.gov.in",
+  "bestFor": "Both",
+  "type": "Healthcare"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Apollo Hospitals",
+  "url": "https://www.apollohospitals.com/careers",
+  "bestFor": "Both",
+  "type": "Healthcare"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Fortis Healthcare",
+  "url": "https://www.fortishealthcare.com/careers",
+  "bestFor": "Both",
+  "type": "Healthcare"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Max Healthcare",
+  "url": "https://www.maxhealthcare.in/careers",
+  "bestFor": "Both",
+  "type": "Healthcare"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Narayana Health",
+  "url": "https://www.narayanahealth.org/careers",
+  "bestFor": "Both",
+  "type": "Healthcare"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Manipal Hospitals",
+  "url": "https://www.manipalhospitals.com/careers",
+  "bestFor": "Both",
+  "type": "Healthcare"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Medanta",
+  "url": "https://www.medanta.org/careers",
+  "bestFor": "Both",
+  "type": "Healthcare"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: KIMS Hospitals",
+  "url": "https://www.kimshealth.org/careers",
+  "bestFor": "Both",
+  "type": "Healthcare"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Yashoda Hospitals",
+  "url": "https://www.yashodahospitals.com/careers",
+  "bestFor": "Both",
+  "type": "Healthcare"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Global Hospitals",
+  "url": "https://www.globalhospitalsindia.com/careers",
+  "bestFor": "Both",
+  "type": "Healthcare"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: CARE Hospitals (Hyderabad)",
+  "url": "https://www.carehospitals.com/careers",
+  "bestFor": "Both",
+  "type": "Healthcare"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Dr Lal PathLabs",
+  "url": "https://www.drlalpathlabs.com/careers",
+  "bestFor": "Both",
+  "type": "Diagnostics"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Metropolis Healthcare",
+  "url": "https://www.metropolisindia.com/careers",
+  "bestFor": "Both",
+  "type": "Diagnostics"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Thyrocare",
+  "url": "https://www.thyrocare.com/careers",
+  "bestFor": "Both",
+  "type": "Diagnostics"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Parexel India",
+  "url": "https://www.parexel.com/careers",
+  "bestFor": "Both",
+  "type": "Clinical Research"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: IQVIA India",
+  "url": "https://www.iqvia.com/careers",
+  "bestFor": "Both",
+  "type": "Clinical Research"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Syneos Health",
+  "url": "https://www.syneoshealth.com/careers",
+  "bestFor": "Both",
+  "type": "Clinical Research"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: ICON India",
+  "url": "https://www.iconplc.com/careers",
+  "bestFor": "Both",
+  "type": "Clinical Research"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Glenmark Pharmaceuticals",
+  "url": "https://www.glenmarkpharma.com/careers",
+  "bestFor": "Both",
+  "type": "Pharma"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Torrent Pharma",
+  "url": "https://www.torrentpharma.com/careers",
+  "bestFor": "Both",
+  "type": "Pharma"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Alkem Laboratories",
+  "url": "https://www.alkem.com/careers",
+  "bestFor": "Both",
+  "type": "Pharma"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Zydus Lifesciences",
+  "url": "https://www.zyduslife.com/careers",
+  "bestFor": "Both",
+  "type": "Pharma"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Mankind Pharma",
+  "url": "https://www.mankindpharma.com/careers",
+  "bestFor": "Both",
+  "type": "Pharma"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Abbott India",
+  "url": "https://www.abbott.co.in/careers",
+  "bestFor": "Both",
+  "type": "Pharma"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Pfizer",
+  "url": "https://www.pfizer.com/careers",
+  "bestFor": "Both",
+  "type": "Pharma"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: GSK",
+  "url": "https://www.gsk.com/careers",
+  "bestFor": "Both",
+  "type": "Pharma"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Novartis",
+  "url": "https://www.novartis.com/careers",
+  "bestFor": "Both",
+  "type": "Pharma"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Sanofi",
+  "url": "https://careers.sanofi.com",
+  "bestFor": "Both",
+  "type": "Pharma"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Ipca Laboratories",
+  "url": "https://www.ipca.co.in/careers",
+  "bestFor": "Both",
+  "type": "Pharma"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Tata Projects",
+  "url": "https://www.tataprojects.com/careers",
+  "bestFor": "Both",
+  "type": "Construction"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Shapoorji Pallonji",
+  "url": "https://www.shapoorjipallonji.com/careers",
+  "bestFor": "Both",
+  "type": "Construction"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Afcons Infrastructure",
+  "url": "https://www.afcons.com/careers",
+  "bestFor": "Both",
+  "type": "Construction"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Gammon India",
+  "url": "https://www.gammonindia.com/careers",
+  "bestFor": "Both",
+  "type": "Construction"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: NCC Limited",
+  "url": "https://www.nccltd.in/careers",
+  "bestFor": "Both",
+  "type": "Construction"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Ashoka Buildcon",
+  "url": "https://www.ashokabuildcon.com/careers",
+  "bestFor": "Both",
+  "type": "Construction"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Hindustan Construction Company (HCC)",
+  "url": "https://www.hccindia.com/careers",
+  "bestFor": "Both",
+  "type": "Construction"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: KEC International",
+  "url": "https://www.kecrpg.com/careers",
+  "bestFor": "Both",
+  "type": "Construction"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Kalpataru Projects",
+  "url": "https://www.kalpatarupower.com/careers",
+  "bestFor": "Both",
+  "type": "Construction"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: GMR Group (Hyderabad Airport)",
+  "url": "https://www.gmrgroup.in/careers",
+  "bestFor": "Both",
+  "type": "Aviation"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: MEIL (Megha Engineering)",
+  "url": "https://www.meil.co.in/careers",
+  "bestFor": "Both",
+  "type": "Construction"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Engineers India Limited (EIL)",
+  "url": "https://www.engineersindia.com",
+  "bestFor": "Both",
+  "type": "PSU"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "NHIDCL (National Highways Infra)",
+  "url": "https://nhidcl.com",
+  "bestFor": "Both",
+  "type": "PSU"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "CPWD (Central Public Works Dept)",
+  "url": "https://cpwd.gov.in",
+  "bestFor": "Both",
+  "type": "Govt"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "IRCON International",
+  "url": "https://www.ircon.org/careers",
+  "bestFor": "Both",
+  "type": "PSU"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "RITES",
+  "url": "https://www.rites.com/careers",
+  "bestFor": "Both",
+  "type": "PSU"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "RVNL (Rail Vikas Nigam)",
+  "url": "https://www.rvnl.org/careers",
+  "bestFor": "Both",
+  "type": "PSU"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "NBCC India",
+  "url": "https://www.nbccindia.in",
+  "bestFor": "Both",
+  "type": "PSU"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Cummins India",
+  "url": "https://www.cummins.com/careers",
+  "bestFor": "Both",
+  "type": "Mechanical"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Caterpillar India",
+  "url": "https://careers.caterpillar.com",
+  "bestFor": "Both",
+  "type": "Mechanical"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: John Deere India",
+  "url": "https://www.deere.com/en/our-company/careers",
+  "bestFor": "Both",
+  "type": "Mechanical"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Kirloskar Group",
+  "url": "https://www.kirloskar.com/careers",
+  "bestFor": "Both",
+  "type": "Mechanical"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Greaves Cotton",
+  "url": "https://www.greavescotton.com/careers",
+  "bestFor": "Both",
+  "type": "Mechanical"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Thermax",
+  "url": "https://www.thermaxglobal.com/careers",
+  "bestFor": "Both",
+  "type": "Mechanical"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Crompton Greaves",
+  "url": "https://www.crompton.co.in/careers",
+  "bestFor": "Both",
+  "type": "Electrical"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Hitachi Energy India",
+  "url": "https://www.hitachienergy.com/careers",
+  "bestFor": "Both",
+  "type": "Electrical"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: GE Vernova India",
+  "url": "https://www.gevernova.com/careers",
+  "bestFor": "Both",
+  "type": "Electrical"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Escorts Kubota",
+  "url": "https://www.escortskubota.com/careers",
+  "bestFor": "Both",
+  "type": "Mechanical"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Bharat Forge",
+  "url": "https://www.bharatforge.com/careers",
+  "bestFor": "Both",
+  "type": "Mechanical"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Sona Comstar",
+  "url": "https://www.sonacomstar.com/careers",
+  "bestFor": "Both",
+  "type": "Automotive"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Schaeffler India",
+  "url": "https://www.schaeffler.com/in/en/careers",
+  "bestFor": "Both",
+  "type": "Automotive"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Adani Power",
+  "url": "https://www.adanipower.com/careers",
+  "bestFor": "Both",
+  "type": "Power"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Torrent Power",
+  "url": "https://www.torrentpower.com/careers",
+  "bestFor": "Both",
+  "type": "Power"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Suzlon Energy",
+  "url": "https://www.suzlon.com/careers",
+  "bestFor": "Both",
+  "type": "Power"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Waaree Energies",
+  "url": "https://www.waaree.com/careers",
+  "bestFor": "Both",
+  "type": "Power"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Pidilite",
+  "url": "https://www.pidilite.com/careers",
+  "bestFor": "Both",
+  "type": "Chemicals"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: UPL",
+  "url": "https://www.upl-ltd.com/careers",
+  "bestFor": "Both",
+  "type": "Chemicals"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: SRF Limited",
+  "url": "https://www.srfltd.com/careers",
+  "bestFor": "Both",
+  "type": "Chemicals"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: PI Industries",
+  "url": "https://www.piindustries.com/careers",
+  "bestFor": "Both",
+  "type": "Chemicals"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Taj Hotels (IHCL)",
+  "url": "https://www.ihcltata.com/careers",
+  "bestFor": "Both",
+  "type": "Hospitality"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: ITC Hotels",
+  "url": "https://www.itchotels.com/careers",
+  "bestFor": "Both",
+  "type": "Hospitality"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: The Oberoi Group",
+  "url": "https://www.oberoihotels.com/careers",
+  "bestFor": "Both",
+  "type": "Hospitality"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Lemon Tree Hotels",
+  "url": "https://www.lemontreehotels.com/careers",
+  "bestFor": "Both",
+  "type": "Hospitality"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Marriott India",
+  "url": "https://www.marriott.com/careers",
+  "bestFor": "Both",
+  "type": "Hospitality"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Hyatt India",
+  "url": "https://www.hyatt.com/careers",
+  "bestFor": "Both",
+  "type": "Hospitality"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: IndiGo",
+  "url": "https://www.goindigo.in/careers",
+  "bestFor": "Both",
+  "type": "Aviation"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Air India",
+  "url": "https://www.airindia.com/careers",
+  "bestFor": "Both",
+  "type": "Aviation"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: SpiceJet",
+  "url": "https://www.spicejet.com/careers",
+  "bestFor": "Both",
+  "type": "Aviation"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: DMart (Avenue Supermarts)",
+  "url": "https://www.dmart.in/careers",
+  "bestFor": "Both",
+  "type": "Retail"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Shoppers Stop",
+  "url": "https://www.shoppersstop.com/careers",
+  "bestFor": "Both",
+  "type": "Retail"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Bata India",
+  "url": "https://www.bata.in/careers",
+  "bestFor": "Both",
+  "type": "Retail"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Britannia",
+  "url": "https://www.britannia.co.in/careers",
+  "bestFor": "Both",
+  "type": "FMCG"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Dabur",
+  "url": "https://www.dabur.com/careers",
+  "bestFor": "Both",
+  "type": "FMCG"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Marico",
+  "url": "https://www.marico.com/careers",
+  "bestFor": "Both",
+  "type": "FMCG"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Procter and Gamble India",
+  "url": "https://www.pg.com/careers",
+  "bestFor": "Both",
+  "type": "FMCG"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Delhivery",
+  "url": "https://www.delhivery.com/careers",
+  "bestFor": "Both",
+  "type": "Logistics"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Blue Dart",
+  "url": "https://www.bluedart.com/careers",
+  "bestFor": "Both",
+  "type": "Logistics"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Safexpress",
+  "url": "https://www.safexpress.com/careers",
+  "bestFor": "Both",
+  "type": "Logistics"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Teleperformance India",
+  "url": "https://www.teleperformance.com/en-us/careers",
+  "bestFor": "Both",
+  "type": "BPO"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: TaskUs India",
+  "url": "https://www.taskus.com/careers",
+  "bestFor": "Both",
+  "type": "BPO"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Concentrix India",
+  "url": "https://www.concentrix.com/careers",
+  "bestFor": "Both",
+  "type": "BPO"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Startek India",
+  "url": "https://www.startek.com/careers",
+  "bestFor": "Both",
+  "type": "BPO"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Sutherland Global",
+  "url": "https://www.sutherlandglobal.com/careers",
+  "bestFor": "Both",
+  "type": "BPO"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Teach For India",
+  "url": "https://www.teachforindia.org/careers",
+  "bestFor": "Both",
+  "type": "Education"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Vedantu Careers",
+  "url": "https://www.vedantu.com/careers",
+  "bestFor": "Both",
+  "type": "Education"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Kendriya Vidyalaya Sangathan (KVS)",
+  "url": "https://kvsangathan.nic.in",
+  "bestFor": "Both",
+  "type": "Education"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Navodaya Vidyalaya Samiti (NVS)",
+  "url": "https://navodaya.gov.in",
+  "bestFor": "Both",
+  "type": "Education"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "UGC (University Grants Commission)",
+  "url": "https://www.ugc.gov.in",
+  "bestFor": "Both",
+  "type": "Education"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "NCERT",
+  "url": "https://ncert.nic.in",
+  "bestFor": "Both",
+  "type": "Education"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "NTA (National Testing Agency)",
+  "url": "https://nta.ac.in",
+  "bestFor": "Both",
+  "type": "Exams"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "NEET UG Information",
+  "url": "https://neet.nta.nic.in",
+  "bestFor": "Both",
+  "type": "Exams"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "JEE Main (NTA)",
+  "url": "https://jeemain.nta.nic.in",
+  "bestFor": "Both",
+  "type": "Exams"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "CUET UG (NTA)",
+  "url": "https://cuet.samarth.ac.in",
+  "bestFor": "Both",
+  "type": "Exams"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "CAT (Common Admission Test)",
+  "url": "https://iimcat.ac.in",
+  "bestFor": "Both",
+  "type": "Exams"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "CTET (Central Teacher Eligibility Test)",
+  "url": "https://ctet.nic.in",
+  "bestFor": "Both",
+  "type": "Exams"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "CRPF Recruitment",
+  "url": "https://crpf.gov.in",
+  "bestFor": "Both",
+  "type": "Defence"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "BSF Recruitment",
+  "url": "https://rectt.bsf.gov.in",
+  "bestFor": "Both",
+  "type": "Defence"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "CISF Recruitment",
+  "url": "https://cisfrectt.in",
+  "bestFor": "Both",
+  "type": "Defence"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "ITBP Recruitment",
+  "url": "https://itbpolice.nic.in",
+  "bestFor": "Both",
+  "type": "Defence"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "SSB (Sashastra Seema Bal) Recruitment",
+  "url": "https://ssbrectt.gov.in",
+  "bestFor": "Both",
+  "type": "Defence"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Assam Rifles Recruitment",
+  "url": "https://assamrifles.gov.in",
+  "bestFor": "Both",
+  "type": "Defence"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Delhi Police Recruitment",
+  "url": "https://www.delhipolice.gov.in",
+  "bestFor": "Both",
+  "type": "Govt"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Supreme Court of India Recruitment",
+  "url": "https://www.sci.gov.in",
+  "bestFor": "Both",
+  "type": "Law"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Telangana High Court Recruitment",
+  "url": "https://tshc.gov.in",
+  "bestFor": "Both",
+  "type": "Law"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "IIT Hyderabad Careers",
+  "url": "https://www.iith.ac.in/careers",
+  "bestFor": "Both",
+  "type": "Education"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "IIT Bombay Careers",
+  "url": "https://www.iitb.ac.in/en/careers",
+  "bestFor": "Both",
+  "type": "Education"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "IIT Madras Careers",
+  "url": "https://www.iitm.ac.in/careers",
+  "bestFor": "Both",
+  "type": "Education"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "BITS Pilani Careers",
+  "url": "https://www.bits-pilani.ac.in/careers",
+  "bestFor": "Both",
+  "type": "Education"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Central Warehousing Corporation",
+  "url": "https://www.cewacor.nic.in",
+  "bestFor": "Both",
+  "type": "PSU"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Bharat Dynamics",
+  "url": "https://bdl-india.in/careers",
+  "bestFor": "Both",
+  "type": "PSU"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "NMDC Steel",
+  "url": "https://www.nmdc.co.in",
+  "bestFor": "Both",
+  "type": "PSU"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Coal India Subsidiaries Careers",
+  "url": "https://www.coalindia.in/en-us/career-page",
+  "bestFor": "Both",
+  "type": "PSU"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "National Medical Commission (NMC)",
+  "url": "https://www.nmc.org.in",
+  "bestFor": "Both",
+  "type": "Healthcare"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "National Board of Examinations (NBE)",
+  "url": "https://natboard.edu.in",
+  "bestFor": "Both",
+  "type": "Healthcare"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "JIPMER Puducherry Recruitment",
+  "url": "https://jipmer.edu.in",
+  "bestFor": "Both",
+  "type": "Healthcare"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "CMC Vellore Careers",
+  "url": "https://www.cmch-vellore.edu",
+  "bestFor": "Both",
+  "type": "Healthcare"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "NIMHANS Recruitment",
+  "url": "https://nimhans.ac.in",
+  "bestFor": "Both",
+  "type": "Healthcare"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "ICMR (Indian Council of Medical Research)",
+  "url": "https://www.icmr.gov.in",
+  "bestFor": "Both",
+  "type": "Healthcare"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Siemens Healthineers",
+  "url": "https://www.siemens-healthineers.com/careers",
+  "bestFor": "Both",
+  "type": "Medical Devices"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: GE HealthCare India",
+  "url": "https://www.gehealthcare.com/careers",
+  "bestFor": "Both",
+  "type": "Medical Devices"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Philips India",
+  "url": "https://www.philips.co.in/careers",
+  "bestFor": "Both",
+  "type": "Medical Devices"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Medtronic India",
+  "url": "https://www.medtronic.com/us-en/careers.html",
+  "bestFor": "Both",
+  "type": "Medical Devices"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Johnson and Johnson India",
+  "url": "https://www.jnj.com/careers",
+  "bestFor": "Both",
+  "type": "Medical Devices"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: Boston Scientific India",
+  "url": "https://www.bostonscientific.com/en-US/careers.html",
+  "bestFor": "Both",
+  "type": "Medical Devices"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Company Careers: BD (Becton Dickinson) India",
+  "url": "https://www.bd.com/en-us/careers",
+  "bestFor": "Both",
+  "type": "Medical Devices"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "National Skill Development Corporation (NSDC)",
+  "url": "https://nsdcindia.org",
+  "bestFor": "Both",
+  "type": "Skilled Trades"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "DGT (Directorate General of Training",
+  "url": "ITI)",
+  "bestFor": "https://dgt.gov.in",
+  "type": "Both"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "ITI Jobs and Trade Apprenticeship",
+  "url": "https://apprenticeshipindia.gov.in",
+  "bestFor": "Freshers",
+  "type": "Skilled Trades"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Pharmacist Jobs (Jooble India)",
+  "url": "https://in.jooble.org/jobs-pharmacist",
+  "bestFor": "Both",
+  "type": "Pharmacy"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Nursing Jobs (Jooble India)",
+  "url": "https://in.jooble.org/jobs-nurse",
+  "bestFor": "Both",
+  "type": "Nursing"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Doctor Jobs (Indeed India)",
+  "url": "https://in.indeed.com/Doctor-jobs",
+  "bestFor": "Both",
+  "type": "Healthcare"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Nursing Jobs (Indeed India)",
+  "url": "https://in.indeed.com/browsejobs/Title/Nursing",
+  "bestFor": "Both",
+  "type": "Nursing"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Mechanical Engineer Jobs (Indeed India)",
+  "url": "https://in.indeed.com/Mechanical-Engineer-jobs",
+  "bestFor": "Both",
+  "type": "Mechanical"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Civil Engineer Jobs (Indeed India)",
+  "url": "https://in.indeed.com/Civil-Engineer-jobs",
+  "bestFor": "Both",
+  "type": "Civil"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Fresh Graduate Engineer Jobs (Indeed India)",
+  "url": "https://in.indeed.com/Fresh-Graduate-Engineer-jobs",
+  "bestFor": "Freshers",
+  "type": "Engineering"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Hospital Jobs (Apna)",
+  "url": "https://apna.co/jobs/hospital-jobs",
+  "bestFor": "Both",
+  "type": "Healthcare"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Medical Coder Jobs (Naukri)",
+  "url": "https://www.naukri.com/medical-coder-jobs",
+  "bestFor": "Both",
+  "type": "Healthcare"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Pharma Jobs (Naukri)",
+  "url": "https://www.naukri.com/pharma-jobs",
+  "bestFor": "Both",
+  "type": "Pharma"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Mechanical Engineer Jobs (Naukri)",
+  "url": "https://www.naukri.com/mechanical-engineer-jobs",
+  "bestFor": "Both",
+  "type": "Mechanical"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Civil Engineer Jobs (Naukri)",
+  "url": "https://www.naukri.com/civil-engineer-jobs",
+  "bestFor": "Both",
+  "type": "Civil"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Teaching Jobs (Naukri)",
+  "url": "https://www.naukri.com/teaching-jobs",
+  "bestFor": "Both",
+  "type": "Education"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Hotel and Hospitality Jobs (Naukri)",
+  "url": "https://www.naukri.com/hotel-jobs",
+  "bestFor": "Both",
+  "type": "Hospitality"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Banking Jobs (Naukri)",
+  "url": "https://www.naukri.com/banking-jobs",
+  "bestFor": "Both",
+  "type": "Banking"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Government Jobs (Naukri)",
+  "url": "https://www.naukri.com/government-jobs",
+  "bestFor": "Both",
+  "type": "Govt"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Law Jobs (Naukri)",
+  "url": "https://www.naukri.com/law-jobs",
+  "bestFor": "Both",
+  "type": "Law"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Design Jobs (Naukri)",
+  "url": "https://www.naukri.com/design-jobs",
+  "bestFor": "Both",
+  "type": "Creative"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Sales Jobs (Naukri)",
+  "url": "https://www.naukri.com/sales-jobs",
+  "bestFor": "Both",
+  "type": "Sales"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Chartered Accountant Jobs (Naukri)",
+  "url": "https://www.naukri.com/ca-jobs",
+  "bestFor": "Both",
+  "type": "Finance"
+ },
+ {
+  "sheet": "India",
+  "region": "India",
+  "country": "India",
+  "portal": "Work from Home Jobs (Naukri)",
+  "url": "https://www.naukri.com/work-from-home-jobs",
+  "bestFor": "Both",
+  "type": "Remote"
+ }
+]

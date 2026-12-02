@@ -5,6 +5,8 @@ import { useApp } from '../lib/store';
 import { Button, Logo, Empty, timeAgo } from '../components/ui';
 
 const REGIONS = { all: 'All regions', global: 'Global', india: 'India', us: 'USA', uk: 'UK', europe: 'Europe', canada: 'Canada', australia: 'Australia', 'middle-east': 'Middle East', asia: 'Asia', latam: 'LatAm', africa: 'Africa' };
+const CATEGORY_LABELS = { 'fresher-internship': 'freshers & internships', 'company-careers': 'company careers', 'ats-search': 'ATS search trick', 'ai-ml': 'AI / ML', nonprofit: 'non-profit' };
+const PAGE = 120; // cards rendered at a time; the directory has 800+
 
 function buildUrl(p, q, loc, remote) {
   const tpl = (remote && p.remoteSearchUrl) || p.searchUrl;
@@ -23,8 +25,10 @@ export default function Platforms() {
   const [remote, setRemote] = useState(false);
   const [used, setUsed] = useState(app.platformUsage || {});
   const [text, setText] = useState('');
+  const [limit, setLimit] = useState(PAGE);
 
   useEffect(() => { app.run('platforms:list').then(setList).catch(() => {}); }, []); // eslint-disable-line
+  useEffect(() => setLimit(PAGE), [region, cat, text]);
   const cats = useMemo(() => ['all', ...new Set(list.map((p) => p.category))], [list]);
   const shown = useMemo(() => list
     .filter((p) => (region === 'all' || p.region === region || p.region === 'global') && (cat === 'all' || p.category === cat) && (!text || `${p.name} ${p.notes}`.toLowerCase().includes(text.toLowerCase())))
@@ -42,23 +46,24 @@ export default function Platforms() {
   return (
     <div className="page">
       <div className="hero" style={{ paddingTop: 8 }}>
-        <h1 style={{ fontSize: 38 }}>{list.length || 250} job platforms.<br />One click each.</h1>
-        <p>Big boards, niche boards, India, remote, government, freelance and hidden-job tricks — opened straight on your search. ApplyPilot remembers which you've covered today.</p>
+        <h1 style={{ fontSize: 38 }}>{list.length || 800} job platforms.<br />One click each.</h1>
+        <p>Big boards, niche boards, government and PSU recruitment, campus and fresher sites, company careers pages, remote, freelance and hidden-job tricks, opened straight on your search. ApplyPilot remembers which you've covered today.</p>
       </div>
       <div className="card pad" style={{ marginBottom: 20 }}>
         <div className="row wrap" style={{ gap: 10 }}>
           <div className="search-wrap grow" style={{ minWidth: 240 }}><Search size={16} /><input className="input" style={{ height: 38 }} value={q} onChange={(e) => setQ(e.target.value)} placeholder="Role to search for" /></div>
           <input className="input" style={{ width: 200 }} value={loc} onChange={(e) => setLoc(e.target.value)} placeholder="Location" />
           <select className="select" style={{ width: 160 }} value={region} onChange={(e) => setRegion(e.target.value)}>{Object.entries(REGIONS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select>
-          <select className="select" style={{ width: 170 }} value={cat} onChange={(e) => setCat(e.target.value)}>{cats.map((c) => <option key={c} value={c}>{c === 'all' ? 'All categories' : c}</option>)}</select>
+          <select className="select" style={{ width: 170 }} value={cat} onChange={(e) => setCat(e.target.value)}>{cats.map((c) => <option key={c} value={c}>{c === 'all' ? 'All categories' : CATEGORY_LABELS[c] || c}</option>)}</select>
           <label className="row small"><input type="checkbox" checked={remote} onChange={(e) => setRemote(e.target.checked)} style={{ accentColor: 'var(--accent)' }} />Remote</label>
           <input className="input" style={{ width: 160 }} value={text} onChange={(e) => setText(e.target.value)} placeholder="Filter boards…" />
           <Button variant="primary" icon={Layers} onClick={openTop}>Open top 8</Button>
         </div>
       </div>
       {shown.length ? (
+        <>
         <div className="grid g3">
-          {shown.map((p, i) => {
+          {shown.slice(0, limit).map((p, i) => {
             const u = used[p.id];
             const today = u && u.slice(0, 10) === new Date().toISOString().slice(0, 10);
             return (
@@ -69,7 +74,7 @@ export default function Platforms() {
                     <div className="row" style={{ gap: 6 }}><span className="ellipsis" style={{ fontWeight: 700 }}>{p.name}</span>{today && <Check size={14} color="var(--green)" />}</div>
                     <div className="row" style={{ gap: 5, marginTop: 3 }}>
                       <span className="badge">{REGIONS[p.region] || p.region}</span>
-                      <span className="badge">{p.category}</span>
+                      <span className="badge">{CATEGORY_LABELS[p.category] || p.category}</span>
                       {p.applyStyle === 'easy-apply' && <span className="badge green"><Zap size={9} />easy apply</span>}
                     </div>
                   </div>
@@ -84,6 +89,12 @@ export default function Platforms() {
             );
           })}
         </div>
+        {shown.length > limit && (
+          <div className="row" style={{ justifyContent: 'center', marginTop: 18 }}>
+            <Button onClick={() => setLimit((n) => n + PAGE)}>Show {Math.min(PAGE, shown.length - limit)} more of {shown.length - limit}</Button>
+          </div>
+        )}
+        </>
       ) : (
         <Empty icon={Globe} title={list.length ? 'No platforms match' : 'Loading platforms…'}>Try another region or category.</Empty>
       )}

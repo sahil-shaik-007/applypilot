@@ -47,7 +47,7 @@ const norm = (s, max) => (typeof s === 'string' ? s : '').normalize('NFKC').repl
  */
 export function createJobSearch({ aggregator, limits, onFresh }) {
   const agg = aggregator || loadConnectorAggregator();
-  const freeIds = new Set(agg.listConnectors({}).filter((c) => c.ready && !(c.requiresKeys || []).length).map((c) => c.id));
+  const freeIds = new Set(agg.listConnectors({}).filter((c) => c.ready && c.configured !== false && !(c.requiresKeys || []).length).map((c) => c.id));
   const cache = new LruCache(limits.searchCacheMax, limits.searchCacheTtlMs);
   const inflight = new Map();
 
@@ -71,7 +71,7 @@ export function createJobSearch({ aggregator, limits, onFresh }) {
       typeof j.description === 'string' && j.description.length > limits.searchMaxDescription
         ? { ...j, description: `${j.description.slice(0, limits.searchMaxDescription)}…` }
         : j));
-    const stats = (result.stats || []).map(({ id, name, count, ms, error }) => ({ id, name, count, ms, ...(error ? { error: String(error).slice(0, 200) } : {}) }));
+    const stats = (result.stats || []).map(({ id, name, count, ms, error, unavailable }) => ({ id, name, count, ms, ...(error ? { error: String(error).slice(0, 200) } : {}), ...(unavailable ? { unavailable: true } : {}) }));
     return { jobs, stats };
   }
 

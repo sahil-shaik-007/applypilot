@@ -144,6 +144,7 @@ async function onboarding() {
   });
   await check('first run shows the onboarding wizard', async () => {
     assert(/on autopilot/i.test(await page.locator('h1').first().innerText()), 'welcome heading missing');
+    await assertControlsClear('onboarding');
     await shot('01-onboarding-welcome');
   });
   await page.getByText('Get started').click();
@@ -290,8 +291,57 @@ async function profileAndResumes() {
   });
 }
 
+// Visible text, buttons, links and icons under the native window controls (see "native window
+// controls" in src/styles.css). Checks the given platform's layout, e.g. 'win32' on a Mac, by
+// switching data-platform for the measurement.
+const CONTROL_ZONES = { darwin: 'left', win32: 'right', linux: 'right' };
+function controlsOverlap(platform) {
+  return page.evaluate((plat) => {
+    const root = document.documentElement;
+    const real = root.dataset.platform;
+    if (plat) root.dataset.platform = plat;
+    const p = root.dataset.platform;
+    const W = innerWidth;
+    const zone = p === 'darwin' ? { l: 0, r: 84 } : (p === 'win32' || p === 'linux') ? { l: W - 144, r: W } : null;
+    const hits = [];
+    if (zone) {
+      for (const el of document.querySelectorAll('body *')) {
+        if (el.closest('.titlebar')) continue;
+        const own = [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()) || /^(BUTTON|INPUT|SELECT|TEXTAREA|IMG|SVG|A)$/.test(el.tagName.toUpperCase());
+        if (!own) continue;
+        const r = el.getBoundingClientRect();
+        if (r.width < 1 || r.height < 1 || r.top >= 40 || r.bottom <= 0 || r.right <= zone.l || r.left >= zone.r) continue;
+        const cs = getComputedStyle(el);
+        if (cs.visibility === 'hidden' || Number(cs.opacity) === 0) continue;
+        // Only what is actually visible there counts (not content hidden behind a drawer's backdrop).
+        const x = (Math.max(r.left, zone.l) + Math.min(r.right, zone.r)) / 2;
+        const y = (Math.max(r.top, 0) + Math.min(r.bottom, 40)) / 2;
+        const topEl = document.elementFromPoint(x, y);
+        if (topEl && topEl !== el && !el.contains(topEl) && !topEl.contains(el)) continue;
+        hits.push(`${el.tagName.toLowerCase()}${typeof el.className === 'string' && el.className ? `.${el.className.split(' ')[0]}` : ''} "${(el.textContent || '').trim().slice(0, 24)}" at ${Math.round(r.left)},${Math.round(r.top)}`);
+        if (hits.length >= 4) break;
+      }
+    }
+    root.dataset.platform = real;
+    return hits;
+  }, platform);
+}
+async function assertControlsClear(where) {
+  for (const p of Object.keys(CONTROL_ZONES)) {
+    const hits = await controlsOverlap(p);
+    assert(!hits.length, `${where} (${p}): under the window controls: ${hits.join('; ')}`);
+  }
+}
+
 async function windowAndLayout() {
   log('\n▸ Window fitting & small screens');
+  if (process.platform === 'darwin') {
+    await check('macOS traffic lights sit where the layout leaves room for them', async () => {
+      const pos = await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0].getWindowButtonPosition());
+      assert(pos && pos.x === 16 && pos.y === 13, `traffic lights at ${JSON.stringify(pos)}`);
+      return `${pos.x},${pos.y}`;
+    });
+  }
   // Use the real window size (drop Playwright's fixed viewport emulation for this suite).
   const cdp = await page.context().newCDPSession(page);
   await cdp.send('Emulation.clearDeviceMetricsOverride');
@@ -359,6 +409,10 @@ async function windowAndLayout() {
           if (sb) { sb.scrollTop = sb.scrollHeight; const last = [...sb.querySelectorAll('.nav-item, .sidebar-foot')].filter((e) => e.offsetParent).pop(); if (last && last.getBoundingClientRect().bottom > window.innerHeight + 1) out.push('sidebar end unreachable'); sb.scrollTop = 0; }
           return out;
         });
+        for (const plat of Object.keys(CONTROL_ZONES)) {
+          const hits = await controlsOverlap(plat);
+          if (hits.length) r.push(`under the ${plat} window controls: ${hits.join('; ')}`);
+        }
         if (r.length) problems.push(`${p}: ${r.join(', ')}`);
       }
       assert(!problems.length, problems.join(' | '));
@@ -685,11 +739,26 @@ async function jobsPage() {
       await shot('12-find-jobs');
       return `${n} cards rendered`;
     });
+    await check('entry-level search ("Graduate Engineer Trainee", India) finds jobs and no source shows an error', async () => {
+      await page.locator('.search-wrap input').first().fill('Graduate Engineer Trainee');
+      await page.locator('.search-wrap input').nth(1).fill('India');
+      await page.getByRole('button', { name: 'Search', exact: true }).click();
+      await page.waitForTimeout(500);
+      await page.waitForFunction(() => /unique jobs after removing duplicates/.test(document.body.innerText), null, { timeout: 180000 });
+      const n = await page.locator('.card.clickable').count();
+      assert(n >= 5, `only ${n} cards`);
+      const red = await page.locator('.chips .badge.red').allTextContents();
+      assert(!red.length, `sources with errors: ${red.join(', ')}`);
+      await page.evaluate(() => document.getElementById('main-scroll').scrollTo({ top: 0 }));
+      await shot('12-find-jobs-graduate');
+      return `${n} cards, ${await page.locator('.chips .badge.green').count()} sources with jobs`;
+    });
   }
   await check('job drawer: save then unsave', async () => {
     const cards = page.locator('.card.clickable');
     if (!(await cards.count())) return 'no jobs';
     await cards.first().click(); await page.waitForTimeout(700);
+    await assertControlsClear('job drawer');
     await shot('13-job-detail');
     const save = page.locator('.drawer').getByRole('button', { name: /^Save$/ });
     if (await save.count()) { await save.click(); await page.waitForTimeout(800); }
@@ -711,6 +780,17 @@ async function jobsPage() {
 async function settingsAndPlans() {
   log('\n▸ Settings, sources, licensing');
   await nav('Settings');
+  await check('job sources list the companies each board source covers', async () => {
+    await page.locator('.side-list button', { hasText: 'Job sources' }).click(); await page.waitForTimeout(500);
+    for (const name of ['Amazon Jobs', 'Greenhouse']) assert(await page.getByText(name, { exact: false }).first().isVisible(), `${name} missing`);
+    const counts = await page.locator('.badge', { hasText: /\d+ compan/ }).count();
+    assert(counts >= 5, `only ${counts} company counts`);
+    // Workday boards are keyed by URL, not slug; they must survive the bundled + custom merge.
+    const wd = await page.locator('.card', { hasText: 'Workday' }).locator('.badge', { hasText: /\d+ compan/ }).first().textContent().catch(() => '');
+    assert(/\d+ compan/.test(wd || ''), 'Workday shows no companies');
+    await shot('19-job-sources');
+    return `${counts} board sources with company counts`;
+  });
   await check('API key can be saved (masked) and removed', async () => {
     await page.locator('.side-list button', { hasText: 'Job sources' }).click(); await page.waitForTimeout(500);
     const card = page.locator('.col > .card.pad', { hasText: 'Jooble' }).first();
@@ -893,15 +973,23 @@ const freeChecks = [];
 async function platforms() {
   log('\n▸ Platforms & AI studio');
   await nav('Job platforms');
-  await check('252 job platforms load and filter by region', async () => {
+  await check('800+ job platforms load, page in batches and filter by region', async () => {
     await page.waitForTimeout(800);
+    const total = (await call('platforms:list')).length;
     await page.locator('select').first().selectOption('all'); await page.waitForTimeout(500);
-    const all = await page.locator('.grid.g3 .card').count();
+    const first = await page.locator('.grid.g3 .card').count();
+    assert(total > 800 && first === 120, `${total} platforms, ${first} cards rendered`);
+    await page.getByRole('button', { name: /^Show \d+ more/ }).click(); await page.waitForTimeout(400);
+    assert(await page.locator('.grid.g3 .card').count() === 240, 'Show more did not add a batch');
     await page.locator('select').first().selectOption('india'); await page.waitForTimeout(500);
-    const india = await page.locator('.grid.g3 .card').count();
-    assert(all > 200 && india < all && india > 20, `${all} / ${india}`);
+    const regions = await page.locator('.grid.g3 .card .badge:first-child').allTextContents();
+    assert(regions.length > 20 && regions.every((r) => /India|Global/.test(r)), `India filter: ${regions.length} cards`);
+    await page.locator('select').nth(1).selectOption('government'); await page.waitForTimeout(400);
+    const gov = await page.locator('.grid.g3 .card').count();
+    assert(gov > 20, `only ${gov} government boards for India`);
+    await page.locator('select').nth(1).selectOption('all'); await page.waitForTimeout(300);
     await shot('15-platforms');
-    return `${all} total, ${india} India + global`;
+    return `${total} total, ${gov} India government boards`;
   });
   await nav('AI studio');
   await check('AI studio renders and guards against a missing key', async () => {
@@ -946,6 +1034,8 @@ async function deleteAllData() {
   });
   await check('"Delete everything" wipes all data and restarts the app', async () => {
     await page.getByRole('button', { name: 'Delete everything' }).click();
+    await page.waitForTimeout(400);
+    await assertControlsClear('confirm dialog');
     deleteClickedAt = new Date();
     const closed = new Promise((r) => app.once('close', r));
     await page.locator('.modal-foot button', { hasText: 'Delete everything' }).click().catch(() => {});

@@ -1,0 +1,193 @@
+{
+ "eightfold": [
+  {
+   "slug": "eaton",
+   "name": "Eaton",
+   "host": "eaton.eightfold.ai",
+   "domain": "eaton.com"
+  },
+  {
+   "slug": "microsoft",
+   "name": "Microsoft",
+   "host": "apply.careers.microsoft.com",
+   "domain": "microsoft.com"
+  },
+  {
+   "slug": "paypal",
+   "name": "PayPal",
+   "host": "paypal.eightfold.ai",
+   "domain": "paypal.com"
+  },
+  {
+   "slug": "qualcomm",
+   "name": "Qualcomm",
+   "host": "careers.qualcomm.com",
+   "domain": "qualcomm.com"
+  },
+  {
+   "slug": "starbucks",
+   "name": "Starbucks",
+   "host": "starbucks.eightfold.ai",
+   "domain": "starbucks.com"
+  },
+  {
+   "slug": "vodafone",
+   "name": "Vodafone",
+   "host": "vodafone.eightfold.ai",
+   "domain": "vodafone.com"
+  }
+ ],
+ "oracle": [
+  {
+   "slug": "jpmc",
+   "name": "JPMorganChase",
+   "host": "jpmc.fa.oraclecloud.com",
+   "siteNumber": "CX_1001"
+  },
+  {
+   "slug": "oracle",
+   "name": "Oracle",
+   "host": "eeho.fa.us2.oraclecloud.com",
+   "siteNumber": "CX_45001"
+  }
+ ],
+ "personio": [
+  {
+   "slug": "personio",
+   "name": "Personio"
+  }
+ ],
+ "teamtailor": [
+  {
+   "slug": "instabee",
+   "name": "Instabee"
+  },
+  {
+   "slug": "oatly",
+   "name": "Oatly"
+  },
+  {
+   "slug": "storytel",
+   "name": "Storytel"
+  }
+ ],
+ "breezy": [],
+ "bamboohr": [
+  {
+   "slug": "canopy",
+   "name": "Canopy"
+  }
+ ],
+ "jazzhr": [
+  {
+   "slug": "mojotech",
+   "name": "MojoTech"
+  }
+ ],
+ "pinpoint": [
+  {
+   "slug": "hollandandbarrett",
+   "name": "Holland & Barrett"
+  },
+  {
+   "slug": "thortful",
+   "name": "thortful"
+  }
+ ],
+ "rippling": [
+  {
+   "slug": "rippling",
+   "name": "Rippling"
+  }
+ ],
+ "keka": [
+  {
+   "slug": "cars24",
+   "name": "Cars24"
+  },
+  {
+   "slug": "jupiter",
+   "name": "Jupiter"
+  },
+  {
+   "slug": "hr",
+   "name": "Keka"
+  },
+  {
+   "slug": "webential",
+   "name": "Webential"
+  },
+  {
+   "slug": "wingify",
+   "name": "Wingify"
+  }
+ ],
+ "freshteam": [
+  {
+   "slug": "bharatforge",
+   "name": "Bharat Forge"
+  },
+  {
+   "slug": "bharatpe",
+   "name": "BharatPe"
+  },
+  {
+   "slug": "haptik",
+   "name": "Haptik"
+  },
+  {
+   "slug": "keka",
+   "name": "Keka"
+  },
+  {
+   "slug": "upgrad",
+   "name": "upGrad"
+  },
+  {
+   "slug": "zetwerk",
+   "name": "Zetwerk"
+  }
+ ],
+ "zohorecruit": [
+  {
+   "slug": "zohocorp",
+   "name": "Zoho",
+   "host": "careers.zohocorp.com"
+  }
+ ],
+ "darwinbox": [],
+ "workday": [
+  {
+   "url": "https://baxter.wd1.myworkdayjobs.com/baxter",
+   "name": "Baxter"
+  },
+  {
+   "url": "https://flsmidth.wd3.myworkdayjobs.com/FLS_Global",
+   "name": "FLSmidth"
+  },
+  {
+   "url": "https://hillenbrand.wd3.myworkdayjobs.com/global",
+   "name": "Hillenbrand"
+  },
+  {
+   "url": "https://novartis.wd3.myworkdayjobs.com/Novartis_Careers",
+   "name": "Novartis"
+  },
+  {
+   "url": "https://philips.wd3.myworkdayjobs.com/jobs-and-careers",
+   "name": "Philips"
+  },
+  {
+   "url": "https://pwc.wd3.myworkdayjobs.com/Global_Experienced_Careers",
+   "name": "PwC"
+  },
+  {
+   "url": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site",
+   "name": "Salesforce"
+  },
+  {
+   "url": "https://shell.wd3.myworkdayjobs.com/ShellCareers",
+   "name": "Shell"
+  }
+ ]
+}

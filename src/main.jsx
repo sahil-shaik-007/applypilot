@@ -9,6 +9,9 @@ import './styles.css';
 import { AppProvider } from './lib/store';
 import App from './App';
 
+// Lets styles.css keep content clear of the native window controls drawn over the page.
+document.documentElement.dataset.platform = (window.api && window.api.platform) || 'browser';
+
 // Safety net: if the window is ever taller/wider than the screen's usable area (e.g. after a
 // display or scaling change), ask the main process to fit it back above the taskbar.
 function checkFit() {

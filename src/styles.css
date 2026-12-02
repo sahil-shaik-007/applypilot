@@ -58,6 +58,18 @@ input, textarea, select { font-family: inherit; }
 .titlebar { position: fixed; top: 0; left: 0; right: 0; height: 40px; -webkit-app-region: drag; z-index: 50; pointer-events: none; }
 .sidebar { border-right: 1px solid var(--border); padding: 14px 12px; display: flex; flex-direction: column; gap: 4px; background: var(--bg); overflow-y: auto; }
 .brand { display: flex; align-items: center; gap: 10px; padding: 4px 8px 18px; font-weight: 700; font-size: 18px; letter-spacing: -.01em; -webkit-app-region: drag; }
+
+/* ---------- native window controls ----------
+   The window has no title bar (titleBarStyle: 'hidden'), so the OS draws its buttons over the top
+   40px of the page: macOS traffic lights top-left (trafficLightPosition 16,13 → about 70x40),
+   the Windows/Linux overlay top-right (about 140x40). Nothing may sit under either; e2e.js checks
+   every screen against these zones. data-platform is set in main.jsx ('browser' outside Electron). */
+:root { --titlebar-h: 40px; --controls-left: 0px; --controls-right: 0px; }
+html[data-platform="darwin"] { --controls-left: 84px; }
+html[data-platform="win32"], html[data-platform="linux"] { --controls-right: 144px; }
+html[data-platform="darwin"] .sidebar { padding-top: calc(var(--titlebar-h) + 8px); }
+html:not([data-platform="browser"]) .drawer { top: var(--titlebar-h); }
+html:not([data-platform="browser"]) .overlay { padding-top: calc(var(--titlebar-h) + 16px); }
 .brand .star { color: var(--accent); filter: drop-shadow(0 0 10px rgba(99,102,241,.6)); }
 .brand small { font-weight: 400; color: var(--muted-2); font-size: 11px; display: block; margin-top: -2px; }
 .nav-label { font-size: 10px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted-2); font-weight: 600; padding: 14px 10px 6px; }

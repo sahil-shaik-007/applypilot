@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Search, MapPin, SlidersHorizontal, SearchX, Layers, List, Check, CircleAlert, Plane, Sparkles } from 'lucide-react';
+import { Search, MapPin, SlidersHorizontal, SearchX, Layers, List, Check, CircleAlert, Clock, Plane, Sparkles } from 'lucide-react';
 import { scoreJob, isExcluded } from '@shared/match.js';
 import { useApp, go } from '../lib/store.jsx';
 import { api } from '../lib/api.js';
@@ -146,7 +146,7 @@ export default function Jobs({ params }) {
             </button>
             {loading ? <div style={{ marginTop: 8 }}><Progress indeterminate /></div> : showStats && (
               <div className="chips" style={{ marginTop: 8 }}>{sl.slice(0, 40).map((p, i) => (
-                <span key={p.id || p.source || i} className={`badge ${p.error ? 'red' : p.count ? 'green' : ''}`} title={p.error || ''}>{p.error ? <CircleAlert size={10} /> : <Check size={10} />}{p.name || p.id || p.source} · {p.count ?? 0}</span>
+                <span key={p.id || p.source || i} className={`badge ${p.unavailable ? 'amber' : p.error ? 'red' : p.count ? 'green' : ''}`} title={p.error || ''}>{p.unavailable ? <Clock size={10} /> : p.error ? <CircleAlert size={10} /> : <Check size={10} />}{p.name || p.id || p.source} · {p.unavailable ? 'busy' : p.count ?? 0}</span>
               ))}</div>
             )}
           </motion.div>

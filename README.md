@@ -11,11 +11,11 @@
 
 ApplyPilot is a desktop app (Windows installer; also runs from source on macOS) that searches **every job board at once**, ranks each job against **your resume**, and fills in applications for you — running **several role-specific campaigns in parallel**, each with its own resume.
 
-- **43 live job sources**:
-  - **13 free APIs/feeds:** Himalayas, Remote OK, We Work Remotely, Remotive, Arbeitnow, Jobicy, The Muse, HN Who's Hiring, 4 Day Week, Rise, No Fluff Jobs, jobdata, Working Nomads.
-  - **21 ATS and career-page connectors**, including **729 verified company career pages** on Greenhouse, Lever, Ashby, Workable, SmartRecruiters & Recruitee (Razorpay, CRED, Meesho, Swiggy, Groww, Freshworks, Anthropic, OpenAI…). Also BambooHR, Breezy HR, Darwinbox, Eightfold, Freshteam, JazzHR, Keka Hire, Oracle Recruiting Cloud, Personio, Pinpoint, Rippling, Teamtailor, Workday, Zoho Recruit, and your own career-page list. These extra ATSs are searched and pre-filled, never auto-submitted.
+- **46 live job sources**:
+  - **16 free APIs/feeds:** Amazon Jobs (every Amazon/AWS role worldwide, including graduate and "Engineer I" roles in India), Bundesagentur für Arbeit (Germany), Arbetsförmedlingen / JobTech (Sweden), Landing.jobs, Himalayas, Remote OK, We Work Remotely, Remotive, Arbeitnow, Jobicy, HN Who's Hiring, 4 Day Week, Rise, No Fluff Jobs, jobdata, Working Nomads.
+  - **21 ATS and career-page connectors** with **766 verified company career pages**: 729 on Greenhouse, Lever, Ashby, Workable, SmartRecruiters & Recruitee (Razorpay, CRED, Meesho, Swiggy, Groww, Freshworks, Anthropic, OpenAI…), plus Microsoft, Qualcomm, PayPal, Vodafone and Eaton (Eightfold), JPMorganChase and Oracle (Oracle Recruiting Cloud), Salesforce, Philips, Novartis, Shell, PwC, Baxter, FLSmidth and Hillenbrand (Workday), Cars24, Jupiter, Wingify and Keka (Keka Hire), Bharat Forge, BharatPe, upGrad, Zetwerk and Haptik (Freshteam), Zoho (Zoho Recruit), and more on Personio, Teamtailor, Pinpoint, BambooHR, JazzHR and Rippling. Your own career-page list is searched too. The extra ATSs are searched and pre-filled, never auto-submitted.
   - **9 optional sources with your own key:** JSearch via RapidAPI or OpenWeb Ninja (LinkedIn / Indeed / Glassdoor / ZipRecruiter via Google for Jobs), Adzuna (India + 18 countries), Jooble, Reed, USAJOBS, Careerjet, SerpApi Google Jobs, Findwork.
-- **252 job platforms directory** with one-click deep-linked searches (Naukri, LinkedIn, foundit, Instahyre, Cutshort, Wellfound, Internshala, Indeed, Glassdoor, Seek, Bayt, government boards, freelance, and "hidden job" Google ATS tricks).
+- **838 job platforms directory** with one-click deep-linked searches (Naukri, LinkedIn, foundit, Instahyre, Cutshort, Wellfound, Internshala, Indeed, Glassdoor, Seek, Bayt, freelance, and "hidden job" Google ATS tricks). For India it lists 403 sites: central and state government boards, PSUs that recruit Graduate Engineer Trainees (many through GATE), state PSCs, banks, campus and fresher sites, and the careers sites of large employers (TCS, Infosys, L&T, Tata Steel, Bosch, Siemens…).
 - **Parallel campaigns** — one per target role, each with its own resume, filters, schedule, minimum match score and daily cap.
 - **Multiple resumes** — upload by drag & drop (PDF/DOCX/TXT, duplicates detected, robust PDF reading for Canva/Word/LaTeX exports), tag resumes by role; ApplyPilot sends the best one for every job and A/B-tests which resume gets interviews.
 - **Explainable match score** — title, skills, experience, location and freshness, with matched/missing skills and ghost-job/scam flags.
@@ -57,9 +57,10 @@ We studied 37 auto-apply products in October 2026 ([docs/COMPETITIVE_ANALYSIS.md
 | ![Review queue](docs/screenshots/08-review-queue.png) **Review queue** — approve matches in bulk, filter by campaign | ![Needs you](docs/screenshots/09-needs-you.png) **Needs you** — pre-filled forms waiting for your submit |
 | ![Applications](docs/screenshots/11-applications.png) **Applications** — drag-and-drop pipeline with proof | ![Resumes](docs/screenshots/06-resumes.png) **Resumes** — role tags, re-read, per-resume interview rate |
 | ![Profile](docs/screenshots/05-profile.png) **Profile** — 13 sections that answer every form | ![Answer bank](docs/screenshots/10-answer-bank.png) **Answer bank** — answer a screening question once, reuse forever |
-| ![Platforms](docs/screenshots/15-platforms.png) **252 job platforms** — one-click deep-linked searches | ![Plans](docs/screenshots/14-plans.png) **Plans & licensing** — Free, Pro, Sprint, Lifetime |
+| ![Platforms](docs/screenshots/15-platforms.png) **838 job platforms** — one-click deep-linked searches | ![Plans](docs/screenshots/14-plans.png) **Plans & licensing** — Free, Pro, Sprint, Lifetime |
 | ![AI studio](docs/screenshots/16-ai-studio.png) **AI studio** — ATS score, tailoring, cover letters (your Claude key) | ![Data & privacy](docs/screenshots/17-settings-data.png) **Data & privacy** — export or delete everything |
 | ![Career pages](docs/screenshots/16-career-pages.png) **Career pages** — add any company's job board | ![Phone & web](docs/screenshots/18-phone-and-web.png) **Phone & web** — link your phone, end-to-end encrypted |
+| ![Graduate engineer trainee search](docs/screenshots/12-find-jobs-graduate.png) **Entry-level search** — "Graduate Engineer Trainee" in India: Amazon, Greenhouse, Workable and more, no failing sources | ![Job sources](docs/screenshots/19-job-sources.png) **Job sources** — 46 sources, with how many companies each board covers |
 
 ### Phone & web
 
@@ -122,7 +123,7 @@ Requirements on the user's PC: Windows 10/11 and Microsoft Edge (pre-installed o
 node scripts/e2e.js
 ```
 
-73 end-to-end checks through the real UI on a throwaway profile. They cover onboarding and uploads, parallel campaigns, parallel applying (never submits), the tracker, settings, licensing, a 3,000-application stress test, and "delete all data". Add `--exe release/win-unpacked/ApplyPilot.exe` to test the packaged build, or `--screenshots` to refresh the images above. See [docs/TESTING.md](docs/TESTING.md) for every layer (engine self-test, dry-runs, connector tests) and the latest results.
+76 end-to-end checks through the real UI on a throwaway profile. They cover onboarding and uploads, parallel campaigns, parallel applying (never submits), the tracker, settings, licensing, a 3,000-application stress test, and "delete all data". Add `--exe release/win-unpacked/ApplyPilot.exe` to test the packaged build, or `--screenshots` to refresh the images above. See [docs/TESTING.md](docs/TESTING.md) for every layer (engine self-test, dry-runs, connector tests) and the latest results.
 
 ## Selling it (licensing)
 
@@ -152,7 +153,7 @@ See [docs/SELLING.md](docs/SELLING.md). In short:
 | `electron/resume.js` | PDF/DOCX/TXT parsing, profile extraction, best-resume picker |
 | `electron/ai.js` | Claude-powered cover letters, tailoring, screening answers, interview prep |
 | `electron/license.js` | Plans, trial, offline Ed25519 keys, Dodo Payments activation |
-| `electron/data/` | Profile schema, 729 verified company boards, 252 job platforms |
+| `electron/data/` | Profile schema, 766 verified company boards (`companies.json`, `boards-extra.json`), 838 job platforms |
 | `src/` | React UI (Vite) — design inspired by trustmrr.com |
 | `start.command`, `start.cmd` | One-step launchers (macOS/Linux, Windows); the shared logic is `scripts/launch.js` |
 | `scripts/` | Launcher, connector tests, company-board verifier, license tool |
@@ -165,7 +166,7 @@ See [docs/SELLING.md](docs/SELLING.md). In short:
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | How it works: process model, campaign data flow, connector contract, auto-apply engine, safety guarantees, licensing, storage, test helpers |
 | [docs/SELLING.md](docs/SELLING.md) | Pricing, Dodo Payments setup, license keys, shipping the installer, signing, go-to-market |
 | [docs/MARKET_RESEARCH.md](docs/MARKET_RESEARCH.md) | Competitors, user pain points, feature priorities, monetisation, legal/ToS risk (with sources) |
-| [docs/JOB_PLATFORMS.md](docs/JOB_PLATFORMS.md) | The 252-platform directory, by region and category |
+| [docs/JOB_PLATFORMS.md](docs/JOB_PLATFORMS.md) | The 838-platform directory, by region and category (generated from `platforms.json`) |
 | [docs/TESTING.md](docs/TESTING.md) | Test layers, the E2E checks, latest results, bugs the suite caught |
 | [docs/STATUS.md](docs/STATUS.md) | What was verified end-to-end, known limitations, pre-launch checklist |
 | [docs/PRIVACY.md](docs/PRIVACY.md) · [docs/TERMS.md](docs/TERMS.md) | Privacy policy and terms of use to publish with the app |

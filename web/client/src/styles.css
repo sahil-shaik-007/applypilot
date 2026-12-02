@@ -30,10 +30,13 @@
   --font: 'Inconsolata', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --pixel: 'Geist Pixel', 'Inconsolata', monospace;
   --tap: 44px;
-  --safe-top: env(safe-area-inset-top, 0px);
-  --safe-bottom: env(safe-area-inset-bottom, 0px);
-  --safe-left: env(safe-area-inset-left, 0px);
-  --safe-right: env(safe-area-inset-right, 0px);
+  /* Notches, rounded corners, status and navigation bars. iOS reports them through env(); on Android
+     (edge-to-edge since targetSdk 35) Capacitor injects --safe-area-inset-* because many WebViews
+     report 0 through env(). Every edge-anchored element uses these; mobile.e2e.mjs checks it. */
+  --safe-top: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
+  --safe-bottom: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
+  --safe-left: var(--safe-area-inset-left, env(safe-area-inset-left, 0px));
+  --safe-right: var(--safe-area-inset-right, env(safe-area-inset-right, 0px));
   --tabbar-h: 62px;
   color-scheme: dark;
 }
@@ -97,10 +100,10 @@ img, svg { max-width: 100%; }
 
 @media (min-width: 1024px) {
   .shell.has-rail { padding-left: 220px; }
-  .tabbar { top: 0; right: auto; width: 220px; grid-template-columns: 1fr; align-content: start; gap: 4px; padding: 76px 12px 12px; border-top: 0; border-right: 1px solid var(--border); }
+  .tabbar { top: 0; right: auto; width: 220px; grid-template-columns: 1fr; align-content: start; gap: 4px; padding: calc(76px + var(--safe-top)) 12px calc(12px + var(--safe-bottom)) calc(12px + var(--safe-left)); border-top: 0; border-right: 1px solid var(--border); }
   .tab { flex-direction: row; justify-content: flex-start; gap: 12px; padding: 0 14px; font-size: 14px; min-height: 44px; }
   .tab .count { position: static; margin-left: auto; }
-  .rail-brand { display: flex !important; position: fixed; top: 18px; left: 26px; z-index: 46; }
+  .rail-brand { display: flex !important; position: fixed; top: calc(18px + var(--safe-top)); left: calc(26px + var(--safe-left)); z-index: 46; }
   .content { padding-bottom: 48px; }
   .topbar { padding-left: 24px; }
 }

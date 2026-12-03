@@ -161,7 +161,7 @@ function installCommand() {
   say('                           offerglide --restart  close every running copy, then open a fresh one');
   say('                           offerglide --stop | --status | --help');
   if (!onPath) {
-    const profile = process.env.SHELL && /bash/.test(process.env.SHELL) ? '~/.bash_profile' : '~/.zprofile';
+    const profile = process.env.SHELL && /bash/.test(process.env.SHELL) ? '~/.bashrc' : '~/.zshrc'; // read by every interactive shell, including editor terminals
     say(`  ${dir} is not on your PATH yet. Add it once (then open a new terminal):`);
     say(WIN ? `    setx PATH "%PATH%;${dir}"` : `    echo 'export PATH="$HOME/.local/bin:$PATH"' >> ${profile}`);
   }

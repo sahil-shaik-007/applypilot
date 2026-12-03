@@ -76,7 +76,7 @@ export async function applyInApp(opts = {}) {
   // Plain browser (PWA): no injection possible; open the page for the user.
   if (!isNative) {
     try { window.open(target, '_blank', 'noopener,noreferrer'); } catch { /* popup blocked */ }
-    return { ...result, status: 'opened-external', message: 'Opened the application page. Auto-fill needs the ApplyPilot app.' };
+    return { ...result, status: 'opened-external', message: 'Opened the application page. Auto-fill needs the Offerglide app.' };
   }
   if (active) throw new Error('Another application is already open. Finish or close it first.');
 
@@ -95,7 +95,7 @@ export async function applyInApp(opts = {}) {
     active = st;
     const sameView = (ev) => !st.id || !ev || !ev.id || ev.id === st.id;
     const exec = (code) => InAppBrowser.executeScript({ code, ...(st.id ? { id: st.id } : {}) }).catch((e) => emit('error', `Script injection failed: ${e && e.message ? e.message : e}`));
-    const toPage = (detail) => InAppBrowser.postMessage({ detail: { ap: 'applypilot', nonce, ...detail }, ...(st.id ? { id: st.id } : {}) }).catch(() => {});
+    const toPage = (detail) => InAppBrowser.postMessage({ detail: { ap: 'offerglide', nonce, ...detail }, ...(st.id ? { id: st.id } : {}) }).catch(() => {});
 
     const finish = async (why) => {
       if (st.closed) return;
@@ -128,7 +128,7 @@ export async function applyInApp(opts = {}) {
       if (st.closed || !sameView(ev)) return;
       let m = ev && (ev.detail || ev);
       if ((!m || !m.ap) && ev && ev.rawMessage) { try { const p = JSON.parse(ev.rawMessage); m = p.detail || p; } catch { return; } }
-      if (!m || m.ap !== 'applypilot') return;
+      if (!m || m.ap !== 'offerglide') return;
       if (m.url) st.url = m.url;
       if (m.type === 'ready') {
         // Trust the URL the native WebView reports, not what the page claims.
@@ -138,7 +138,7 @@ export async function applyInApp(opts = {}) {
         if (!allowedSites.includes(siteOf(host)) || (claimed && !allowedSites.includes(siteOf(claimed)))) { emit('step', `Not filling on ${host}: it isn't part of this application.`); return; }
         if (st.submitted || st.runs >= MAX_RUNS) return;
         st.runs++;
-        exec(`window.__ApplyPilotAutofill && window.__ApplyPilotAutofill.run(${JSON.stringify(cfgForPage(st.nativeUrl))});void 0;`);
+        exec(`window.__OfferglideAutofill && window.__OfferglideAutofill.run(${JSON.stringify(cfgForPage(st.nativeUrl))});void 0;`);
         return;
       }
       if (m.nonce !== nonce) return; // events from a page script that never received our config
@@ -171,7 +171,7 @@ export async function applyInApp(opts = {}) {
         st.handles.push(await InAppBrowser.addListener('urlChangeEvent', (ev) => { if (sameView(ev) && ev && ev.url) { st.url = ev.url; st.nativeUrl = ev.url; } }));
         st.handles.push(await InAppBrowser.addListener('browserPageLoaded', (ev) => {
           if (st.closed || !sameView(ev)) return;
-          exec(`${AUTOFILL_SOURCE}\n;window.__ApplyPilotAutofill && window.__ApplyPilotAutofill.ping();void 0;`);
+          exec(`${AUTOFILL_SOURCE}\n;window.__OfferglideAutofill && window.__OfferglideAutofill.ping();void 0;`);
         }));
         st.handles.push(await InAppBrowser.addListener('pageLoadError', (ev) => { if (sameView(ev)) emit('error', 'The page failed to load. Check your connection and use reload.'); }));
         st.handles.push(await InAppBrowser.addListener('closeEvent', (ev) => { if (sameView(ev)) finish(); }));
@@ -208,6 +208,6 @@ export async function applyInApp(opts = {}) {
 /** Cancels a running cancel-window countdown in the open application (e.g. from an app notification). */
 export async function cancelPendingSubmit() {
   if (!active) return false;
-  await InAppBrowser.executeScript({ code: 'window.__ApplyPilotAutofill && window.__ApplyPilotAutofill.cancelSubmit();void 0;', ...(active.id ? { id: active.id } : {}) }).catch(() => {});
+  await InAppBrowser.executeScript({ code: 'window.__OfferglideAutofill && window.__OfferglideAutofill.cancelSubmit();void 0;', ...(active.id ? { id: active.id } : {}) }).catch(() => {});
   return true;
 }

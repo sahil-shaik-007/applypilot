@@ -1,4 +1,4 @@
-/* ApplyPilot extension UI — same tokens as the desktop app (src/styles.css). Fonts are bundled locally. */
+/* Offerglide extension UI — same tokens as the desktop app (src/styles.css). Fonts are bundled locally. */
 @font-face { font-family: 'Inconsolata'; font-weight: 400; font-display: swap; src: url('../fonts/inconsolata-latin-400-normal.woff2') format('woff2'); }
 @font-face { font-family: 'Inconsolata'; font-weight: 600; font-display: swap; src: url('../fonts/inconsolata-latin-600-normal.woff2') format('woff2'); }
 @font-face { font-family: 'Inconsolata'; font-weight: 700; font-display: swap; src: url('../fonts/inconsolata-latin-700-normal.woff2') format('woff2'); }

@@ -1,6 +1,6 @@
-# ApplyPilot Architecture
+# Offerglide Architecture
 
-ApplyPilot is an **Electron** desktop app (packaged for Windows; runs from source on macOS too). The UI is **React + Vite** (renderer); everything else runs in the Electron **main process** (Node 24+). The desktop app needs no backend: all data is local and every network call goes straight from the user's PC to a job source, an employer's form, Anthropic, or Dodo Payments.
+Offerglide is an **Electron** desktop app (packaged for Windows; runs from source on macOS too). The UI is **React + Vite** (renderer); everything else runs in the Electron **main process** (Node 24+). The desktop app needs no backend: all data is local and every network call goes straight from the user's PC to a job source, an employer's form, Anthropic, or Dodo Payments.
 
 ```
 ┌────────────────────────── Renderer (src/, React) ──────────────────────────┐
@@ -103,7 +103,7 @@ Bring-your-own Anthropic key (stored with Electron `safeStorage`: DPAPI on Windo
 
 ## Storage (`electron/store.js`)
 
-Debounced, atomic (`tmp` + `rename`) JSON collections in `<user-data folder>/data` (`%APPDATA%\ApplyPilot` on Windows, `~/Library/Application Support/ApplyPilot` on macOS): `settings`, `profile`, `resumes` (files in `resumes/`), `campaigns`, `jobs` (bounded cache), `applications`, `qa`, `activity`, `license`, `platform-usage`. A corrupt file is copied aside and replaced with defaults.
+Debounced, atomic (`tmp` + `rename`) JSON collections in `<user-data folder>/data` (`%APPDATA%\Offerglide` on Windows, `~/Library/Application Support/Offerglide` on macOS): `settings`, `profile`, `resumes` (files in `resumes/`), `campaigns`, `jobs` (bounded cache), `applications`, `qa`, `activity`, `license`, `platform-usage`. A corrupt file is copied aside and replaced with defaults.
 
 ## Renderer (`src/`)
 
@@ -126,12 +126,12 @@ A 7-day Pro trial starts automatically on first launch, so onboarding is never b
 
 | Command | Purpose |
 |---|---|
-| `node scripts/e2e.js [--exe <ApplyPilot.exe>] [--screenshots] [--quick]` | 51-check end-to-end suite through the real UI (see TESTING.md) |
+| `node scripts/e2e.js [--exe <Offerglide.exe>] [--screenshots] [--quick]` | 51-check end-to-end suite through the real UI (see TESTING.md) |
 | `node scripts/test-connectors.js [--only id] [-q "role"]` | Live-test free connectors |
 | `node scripts/test-ats.js [ids…]` | Live-test ATS connectors (counts, timings) |
 | `node scripts/apply-selftest.js` | Engine self-test against a local page (submit path, abort, review) |
 | `node scripts/apply-dryrun.js [greenhouse\|lever\|ashby] [--url=…]` | Fill real postings **without ever submitting** |
-| `APPLYPILOT_USER_DATA=<dir> electron . --remote-debugging-port=9333` | Run against an isolated profile and drive the UI over CDP |
-| `APPLYPILOT_HEADLESS=1` | Test-only: run the apply browser hidden |
+| `OFFERGLIDE_USER_DATA=<dir> electron . --remote-debugging-port=9333` | Run against an isolated profile and drive the UI over CDP |
+| `OFFERGLIDE_HEADLESS=1` | Test-only: run the apply browser hidden |
 
 Never run the apply engine in `auto` mode against real postings while testing.

@@ -1,4 +1,4 @@
-// What a job application needs from the candidate before ApplyPilot may send it to the laptop.
+// What a job application needs from the candidate before Offerglide may send it to the laptop.
 // Pure functions, so the rules are easy to read and to check. The desktop engine fills the same fields.
 
 // Identity details almost every application form asks for, with the profile key that holds each one.

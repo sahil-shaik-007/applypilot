@@ -1,8 +1,8 @@
 {
-  "name": "@applypilot/cloud",
+  "name": "@offerglide/cloud",
   "private": true,
   "version": "1.0.0",
-  "description": "ApplyPilot Cloud: zero-knowledge encrypted sync + job search API, and host for the PWA in client/.",
+  "description": "Offerglide Cloud: zero-knowledge encrypted sync + job search API, and host for the PWA in client/.",
   "type": "module",
   "engines": {
     "node": ">=24"

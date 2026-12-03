@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 /*
- * ApplyPilot end-to-end test suite.
+ * Offerglide end-to-end test suite.
  *
  * Launches the real Electron app against a throwaway profile and exercises every screen and
  * workflow through the UI (Playwright), reporting PASS/FAIL per check.
  *
  *   node scripts/e2e.js                      # dev build (runs `vite build` first)
- *   node scripts/e2e.js --exe "C:\...\ApplyPilot.exe"   # test an installed/packaged build
+ *   node scripts/e2e.js --exe "C:\...\Offerglide.exe"   # test an installed/packaged build
  *   node scripts/e2e.js --screenshots        # also refresh docs/screenshots/*.png
  *   node scripts/e2e.js --quick              # skip slow live-network checks (campaigns, applying)
  *
@@ -26,8 +26,8 @@ const opt = (f) => { const i = args.indexOf(f); return i >= 0 ? args[i + 1] : nu
 const EXE = opt('--exe');
 const QUICK = flag('--quick');
 const SHOTS = flag('--screenshots');
-const FIX = path.join(os.tmpdir(), 'applypilot-e2e-fixtures');
-const USER_DATA = path.join(os.tmpdir(), `applypilot-e2e-${Date.now()}`);
+const FIX = path.join(os.tmpdir(), 'offerglide-e2e-fixtures');
+const USER_DATA = path.join(os.tmpdir(), `offerglide-e2e-${Date.now()}`);
 const SHOT_DIR = path.join(ROOT, 'docs', 'screenshots');
 
 const results = [];
@@ -123,7 +123,7 @@ function killRelaunched() {
 
 // ---------------------------------------------------------------- launch
 async function launch() {
-  const env = { ...process.env, APPLYPILOT_USER_DATA: USER_DATA, APPLYPILOT_HEADLESS: '1' };
+  const env = { ...process.env, OFFERGLIDE_USER_DATA: USER_DATA, OFFERGLIDE_HEADLESS: '1' };
   delete env.ELECTRON_RUN_AS_NODE;
   app = EXE
     ? await _electron.launch({ executablePath: EXE, args: [], env })
@@ -567,7 +567,7 @@ async function reviewAndApply() {
     const filled = cur.map((a) => a.events.filter((e) => e.type === 'filled').length);
     const statuses = cur.map((a) => a.status);
     const detail = cur.map((a) => `${a.job.ats}:${a.events.filter((e) => e.type === 'filled').length}${a.events.filter((e) => e.type === 'filled').length ? '' : `(${(a.events.filter((e) => /captcha|error|needs-user|failed/.test(e.type)).pop() || {}).message || a.status})`}`);
-    fs.writeFileSync(path.join(os.tmpdir(), 'applypilot-e2e-apply-detail.json'), JSON.stringify(detail, null, 1));
+    fs.writeFileSync(path.join(os.tmpdir(), 'offerglide-e2e-apply-detail.json'), JSON.stringify(detail, null, 1));
     assert(statuses.every((s) => ['awaiting-you', 'failed'].includes(s)), `statuses: ${statuses}`);
     assert(statuses.filter((s) => s === 'awaiting-you').length >= Math.ceil(apps.length / 2), `too many failures: ${statuses}`);
     assert(!statuses.includes('applied'), 'something was submitted!');
@@ -1050,16 +1050,16 @@ async function deleteAllData() {
     const resumesLeft = fs.existsSync(path.join(USER_DATA, 'resumes')) ? fs.readdirSync(path.join(USER_DATA, 'resumes')).length : 0;
     assert(dataLeft === 0 && resumesLeft === 0, `apps ${dataLeft}, resumes ${resumesLeft}`);
   });
-  // The app relaunches itself after the wipe; stop only the Electron/ApplyPilot processes started since the click.
+  // The app relaunches itself after the wipe; stop only the Electron/Offerglide processes started since the click.
   const since = deleteClickedAt.toISOString();
   try {
-    execSync(`powershell -NoProfile -Command "$t=[DateTime]::Parse('${since}').ToLocalTime(); Get-Process electron,ApplyPilot -ErrorAction SilentlyContinue | Where-Object { $_.StartTime -ge $t } | Stop-Process -Force"`, { stdio: 'ignore' });
+    execSync(`powershell -NoProfile -Command "$t=[DateTime]::Parse('${since}').ToLocalTime(); Get-Process electron,Offerglide -ErrorAction SilentlyContinue | Where-Object { $_.StartTime -ge $t } | Stop-Process -Force"`, { stdio: 'ignore' });
   } catch {}
 }
 
 // ---------------------------------------------------------------- main
 (async () => {
-  log(`ApplyPilot E2E — ${EXE ? `packaged: ${EXE}` : 'dev build'} — profile ${USER_DATA}${QUICK ? ' (quick)' : ''}`);
+  log(`Offerglide E2E — ${EXE ? `packaged: ${EXE}` : 'dev build'} — profile ${USER_DATA}${QUICK ? ' (quick)' : ''}`);
   if (!EXE) execSync('npx vite build', { cwd: ROOT, stdio: 'ignore' });
   makeFixtures();
   await launch();
@@ -1089,6 +1089,6 @@ async function deleteAllData() {
   const failed = results.filter((r) => !r.ok);
   log(`\n${results.length - failed.length}/${results.length} checks passed${failed.length ? ` — ${failed.length} FAILED` : ''}`);
   for (const f of failed) log(`  ✘ ${f.name}: ${f.note}`);
-  fs.writeFileSync(path.join(os.tmpdir(), 'applypilot-e2e-results.json'), JSON.stringify(results, null, 1));
+  fs.writeFileSync(path.join(os.tmpdir(), 'offerglide-e2e-results.json'), JSON.stringify(results, null, 1));
   process.exit(failed.length ? 1 : 0);
 })();

@@ -1,8 +1,8 @@
-# ApplyPilot Cloud: API server + built PWA in one image.
+# Offerglide Cloud: API server + built PWA in one image.
 # Build from the REPOSITORY ROOT (the server reuses electron/connectors and electron/data):
-#   docker build -f web/Dockerfile -t applypilot-cloud .
-#   docker run -p 8787:8787 -v applypilot-data:/data \
-#     -e APP_ORIGIN=https://app.example.com -e GOOGLE_CLIENT_ID=... applypilot-cloud
+#   docker build -f web/Dockerfile -t offerglide-cloud .
+#   docker run -p 8787:8787 -v offerglide-data:/data \
+#     -e APP_ORIGIN=https://app.example.com -e GOOGLE_CLIENT_ID=... offerglide-cloud
 
 # ---------- 1. build the PWA (web/client → web/client/dist)
 FROM node:24-slim AS client
@@ -12,7 +12,7 @@ RUN npm ci --no-audit --no-fund || npm install --no-audit --no-fund
 COPY web/shared /app/web/shared
 # Inputs the client build reads from outside web/client: the profile schema (@schema alias), the app icon
 # and brand PNGs (scripts/gen-icons.mjs), and the extension plus the sources it is generated from
-# (extension/tools/package.js → dist/applypilot-extension.zip, offered in Settings → Browser helper).
+# (extension/tools/package.js → dist/offerglide-extension.zip, offered in Settings → Browser helper).
 COPY electron/data/profile-schema.json /app/electron/data/profile-schema.json
 COPY electron/apply/answers.js electron/apply/dom.js /app/electron/apply/
 COPY build/icon.png /app/build/icon.png
@@ -20,7 +20,7 @@ COPY assets/brand/png /app/assets/brand/png
 COPY extension /app/extension
 COPY web/mobile-autofill /app/web/mobile-autofill
 COPY web/client/ ./
-RUN npm run build && test -s dist/applypilot-extension.zip
+RUN npm run build && test -s dist/offerglide-extension.zip
 
 # ---------- 2. production server dependencies only
 FROM node:24-slim AS deps
@@ -32,7 +32,7 @@ RUN npm ci --omit=dev --no-audit --no-fund
 FROM node:24-slim AS runtime
 ENV NODE_ENV=production \
     PORT=8787 \
-    DATABASE_PATH=/data/applypilot.db \
+    DATABASE_PATH=/data/offerglide.db \
     CLIENT_DIST=/app/web/client/dist
 WORKDIR /app/web
 

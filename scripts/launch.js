@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // One-command launcher (run by start.command / start.cmd): detects this machine, installs and
-// builds only what changed, then starts ApplyPilot exactly once.
+// builds only what changed, then starts Offerglide exactly once.
 //   node scripts/launch.js [--status | --stop | --foreground | --rebuild | --help]
 'use strict';
 
@@ -17,7 +17,10 @@ const APP_LOG = path.join(STATE_DIR, 'app.log');
 const LOCK = path.join(STATE_DIR, 'launch.lock');
 const BUILD_MARK = path.join(STATE_DIR, 'build.json');
 // Lives inside node_modules so it travels with it, e.g. when the folder is synced between laptops.
-const INSTALL_MARK = path.join(ROOT, 'node_modules', '.applypilot-install.json');
+const INSTALL_MARK = path.join(ROOT, 'node_modules', '.offerglide-install.json');
+// Before the product rename the mark was .applypilot-install.json; carry it over so existing installs are not reinstalled.
+const OLD_INSTALL_MARK = path.join(ROOT, 'node_modules', '.applypilot-install.json');
+try { if (!fs.existsSync(INSTALL_MARK) && fs.existsSync(OLD_INSTALL_MARK)) fs.renameSync(OLD_INSTALL_MARK, INSTALL_MARK); } catch { /* read-only: fall back to reading the old mark below */ }
 const MIN_NODE = 24;
 const WIN = process.platform === 'win32';
 
@@ -89,7 +92,7 @@ function electronBin() {
   } catch { return null; }
 }
 
-// Main ApplyPilot processes started from this folder. Electron helpers (--type=…) and the test
+// Main Offerglide processes started from this folder. Electron helpers (--type=…) and the test
 // suites' Playwright-driven copies (--remote-debugging-port) are not the user's app.
 function runningApps() {
   const electronDir = path.join(ROOT, 'node_modules', 'electron').toLowerCase();
@@ -154,7 +157,7 @@ function listFiles(dir) {
 
 function ensureDependencies(m) {
   const lockHash = hashOf(['package.json', 'package-lock.json']);
-  const mark = readJson(INSTALL_MARK);
+  const mark = readJson(INSTALL_MARK) || readJson(OLD_INSTALL_MARK);
   const reasons = [];
   if (!fs.existsSync(path.join(ROOT, 'node_modules'))) reasons.push('first run on this checkout');
   else if (!mark) reasons.push('no record of a previous install');
@@ -186,7 +189,7 @@ function ensureBuild() {
 
 // ------------------------------------------------------------------ start
 async function bringToFront(pids) {
-  say(`ApplyPilot is already running (pid ${pids.join(', ')}). Bringing its window to the front.`);
+  say(`Offerglide is already running (pid ${pids.join(', ')}). Bringing its window to the front.`);
   // A second Electron start hands over to the running app (second-instance) and exits at once.
   const bin = electronBin();
   if (bin) spawnSync(bin, [ROOT], { cwd: ROOT, env: appEnv(), stdio: 'ignore', timeout: 20000, windowsHide: true });
@@ -202,7 +205,7 @@ async function launch() {
   if (fs.existsSync(APP_LOG) && fs.statSync(APP_LOG).size > 5 * 1024 * 1024) fs.renameSync(APP_LOG, `${APP_LOG}.1`);
   const bin = electronBin();
   if (flags.has('--foreground')) {
-    say('Starting ApplyPilot in this window (Ctrl+C quits it)…');
+    say('Starting Offerglide in this window (Ctrl+C quits it)…');
     releaseLock();
     const child = spawn(bin, [ROOT], { cwd: ROOT, env: appEnv(), stdio: 'inherit' });
     child.on('exit', (code) => process.exit(code || 0));
@@ -214,56 +217,56 @@ async function launch() {
   child.on('exit', (code) => { exit = code; });
   child.unref();
   for (let i = 0; i < 16 && exit === null; i++) await sleep(250); // watch the first 4 seconds
-  if (exit === 0) return say('ApplyPilot was already open, so its window was brought to the front.');
+  if (exit === 0) return say('Offerglide was already open, so its window was brought to the front.');
   if (exit !== null) {
     const tail = fs.readFileSync(APP_LOG, 'utf8').trim().split('\n').slice(-12).join('\n');
-    throw new Error(`ApplyPilot closed right after starting (exit code ${exit}). Last lines of ${path.relative(ROOT, APP_LOG)}:\n${tail}`);
+    throw new Error(`Offerglide closed right after starting (exit code ${exit}). Last lines of ${path.relative(ROOT, APP_LOG)}:\n${tail}`);
   }
-  say(`ApplyPilot is running (pid ${child.pid}). You can close this window; app output goes to ${path.relative(ROOT, APP_LOG)}.`);
+  say(`Offerglide is running (pid ${child.pid}). You can close this window; app output goes to ${path.relative(ROOT, APP_LOG)}.`);
 }
 
 // ------------------------------------------------------------------ main
 async function main() {
   if (flags.has('--help') || flags.has('-h')) {
     console.log('Usage: start.command | start.cmd [--status | --stop | --foreground | --rebuild]\n'
-      + '  (no flag)     install/build what changed, then start ApplyPilot (or focus it if it is open)\n'
-      + '  --status      show this machine, the install state and whether ApplyPilot is running\n'
-      + '  --stop        quit ApplyPilot instances started from this folder\n'
+      + '  (no flag)     install/build what changed, then start Offerglide (or focus it if it is open)\n'
+      + '  --status      show this machine, the install state and whether Offerglide is running\n'
+      + '  --stop        quit Offerglide instances started from this folder\n'
       + '  --foreground  run attached to this window and show the app output\n'
       + '  --rebuild     reinstall dependencies and rebuild the interface');
     return;
   }
   fs.mkdirSync(STATE_DIR, { recursive: true });
   const m = machine();
-  say(`ApplyPilot launcher · ${m.name} · ${m.os} · ${m.model || m.arch} · Node ${process.versions.node}`);
+  say(`Offerglide launcher · ${m.name} · ${m.os} · ${m.model || m.arch} · Node ${process.versions.node}`);
   log(`machine ${JSON.stringify(m)} root ${ROOT}`);
   if (Number(process.versions.node.split('.')[0]) < MIN_NODE) throw new Error(`Node.js ${MIN_NODE}+ is required (this is ${process.versions.node}). Use start.command / start.cmd, which installs it.`);
   if (m.rosetta) say('  ! Node.js is running under Rosetta (Intel build on Apple silicon). It works, but the app is slower; start.command installs the native build.');
 
   const pids = runningApps();
   if (flags.has('--status')) {
-    const mark = readJson(INSTALL_MARK);
+    const mark = readJson(INSTALL_MARK) || readJson(OLD_INSTALL_MARK);
     const deps = mark ? `installed ${mark.at} on ${mark.machine} (${mark.platform}-${mark.arch})`
       : fs.existsSync(path.join(ROOT, 'node_modules')) ? 'present, not yet checked by the launcher (the next start verifies them)' : 'not installed';
     console.log(`  Dependencies: ${deps}`);
     console.log(`  Interface:    ${fs.existsSync(path.join(ROOT, 'dist', 'index.html')) ? 'built' : 'not built'}`);
-    console.log(`  ApplyPilot:   ${pids.length ? `running (pid ${pids.join(', ')})` : 'not running'}`);
+    console.log(`  Offerglide:   ${pids.length ? `running (pid ${pids.join(', ')})` : 'not running'}`);
     return;
   }
   if (flags.has('--stop')) {
-    if (!pids.length) return say('ApplyPilot is not running.');
+    if (!pids.length) return say('Offerglide is not running.');
     stopApps(pids);
     for (let i = 0; i < 20 && runningApps().length; i++) await sleep(250);
-    return say(runningApps().length ? 'ApplyPilot is still closing; run --status in a moment.' : `Stopped ApplyPilot (pid ${pids.join(', ')}).`);
+    return say(runningApps().length ? 'Offerglide is still closing; run --status in a moment.' : `Stopped Offerglide (pid ${pids.join(', ')}).`);
   }
   if (pids.length && !flags.has('--rebuild')) return bringToFront(pids);
 
-  if (!acquireLock()) return say('Another launch is already in progress (double-click?). It will open ApplyPilot when it is done.');
+  if (!acquireLock()) return say('Another launch is already in progress (double-click?). It will open Offerglide when it is done.');
   process.on('exit', releaseLock);
   for (const sig of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.on(sig, () => process.exit(130));
 
   if (pids.length) {
-    say('  • Closing the running ApplyPilot before rebuilding');
+    say('  • Closing the running Offerglide before rebuilding');
     stopApps(pids);
     for (let i = 0; i < 40 && runningApps().length; i++) await sleep(250);
   }

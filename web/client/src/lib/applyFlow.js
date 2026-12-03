@@ -53,7 +53,7 @@ export function cancelWindow(app, id, job) {
   if (!secs) return Promise.resolve(true);
   const until = Date.now() + secs * 1000;
   patchApplication(app, id, { pendingSubmitUntil: new Date(until).toISOString() }, `Submitting in ${secs}s — you can hold it`).catch(() => {});
-  notify('About to submit an application', `${job.title} at ${job.company} in ${secs}s — open ApplyPilot to hold it`, { route: 'queue', applicationId: id });
+  notify('About to submit an application', `${job.title} at ${job.company} in ${secs}s — open Offerglide to hold it`, { route: 'queue', applicationId: id });
   haptic('warning');
   return new Promise((resolve) => {
     let done = false;
@@ -166,7 +166,7 @@ export function preflight(app, job, profile) {
  * daily cap, no resume). `force` skips the eligibility (not scam) check after the user confirmed.
  */
 export async function applyInApp(app, applicationId, { mode, force = false } = {}) {
-  if (!canApplyInApp()) throw new Error('Auto-fill needs the ApplyPilot phone app, or the ApplyPilot browser extension on this computer (Settings → Browser helper).');
+  if (!canApplyInApp()) throw new Error('Auto-fill needs the Offerglide phone app, or the Offerglide browser extension on this computer (Settings → Browser helper).');
   if (sessions.has(applicationId) && ['running', 'countdown'].includes(sessions.get(applicationId).phase)) throw new Error('Already applying to this job.');
   const a = getApplication(app, applicationId);
   if (!a) throw new Error('Application not found');
@@ -207,7 +207,7 @@ export async function applyInApp(app, applicationId, { mode, force = false } = {
   const apiKey = settings.anthropicKey;
   try {
     step('Preparing application');
-    await patchApplication(app, a.id, { status: 'in-progress', attemptedAt: new Date().toISOString(), appliedVia: applyTarget() === 'browser' ? 'browser-extension' : 'phone-app' }, applyTarget() === 'browser' ? 'Applying in your browser' : 'Applying in the ApplyPilot app');
+    await patchApplication(app, a.id, { status: 'in-progress', attemptedAt: new Date().toISOString(), appliedVia: applyTarget() === 'browser' ? 'browser-extension' : 'phone-app' }, applyTarget() === 'browser' ? 'Applying in your browser' : 'Applying in the Offerglide app');
     const resume = await resumeUpload(app, a, job, campaign, apiKey, step, pid);
     const base = pickResumeFor(app, job, a.resumeId || 'auto', pid);
     const letter = await buildCoverLetter(app, getApplication(app, a.id), job, campaign ? campaign.coverLetter : 'ai', apiKey, base ? base.text : '', profile);

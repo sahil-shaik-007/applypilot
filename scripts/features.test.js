@@ -46,7 +46,7 @@ function mockServer(port) {
 }
 
 (async () => {
-  console.log('ApplyPilot feature checks\n');
+  console.log('Offerglide feature checks\n');
 
   console.log('Country');
   await check('detects country from city, country or remote-region text', async () => {
@@ -89,7 +89,7 @@ function mockServer(port) {
     assert.ok(jf.matchesWindow({ postedAt: oct }, { postedMonths: [10], now }));
     assert.ok(!jf.matchesWindow({ postedAt: jan }, { postedMonths: [10], now }));
   });
-  await check('found-within-hours uses when ApplyPilot first saw the job', async () => {
+  await check('found-within-hours uses when Offerglide first saw the job', async () => {
     assert.ok(jf.matchesWindow({ firstSeen: new Date(now - 30 * 60000).toISOString() }, { foundWithinHours: 1, now }));
     assert.ok(!jf.matchesWindow({ firstSeen: new Date(now - 5 * 3600000).toISOString() }, { foundWithinHours: 1, now }));
   });
@@ -291,6 +291,33 @@ function mockServer(port) {
     assert.ok(list.find((c) => c.id === 'greenhouse').boards > 100);
     const r = await agg.searchAll({ query: 'x' }, { sources: ['workday', 'careerpages'], companies: { workday: [] }, careerPages: [] });
     assert.deepStrictEqual(r.stats, []);
+  });
+
+  const { migrateUserData } = require(path.join(ROOT, 'electron', 'userDataMigration'));
+  const fakeFs = (existing, failRename) => {
+    const calls = [];
+    return { calls, existsSync: (p) => existing.includes(p), renameSync: (a, b) => { if (failRename) throw new Error('EBUSY: resource busy'); calls.push([a, b]); } };
+  };
+  await check('data folder migration: renames ApplyPilot to Offerglide when only the old one exists', async () => {
+    const fs = fakeFs([path.join('/app', 'ApplyPilot')]);
+    const r = migrateUserData({ appData: '/app', fs });
+    assert.strictEqual(r.action, 'renamed');
+    assert.strictEqual(r.userData, path.join('/app', 'Offerglide'));
+    assert.deepStrictEqual(fs.calls, [[path.join('/app', 'ApplyPilot'), path.join('/app', 'Offerglide')]]);
+  });
+  await check('data folder migration: no-op when the new folder exists or neither exists', async () => {
+    const both = fakeFs([path.join('/app', 'ApplyPilot'), path.join('/app', 'Offerglide')]);
+    assert.strictEqual(migrateUserData({ appData: '/app', fs: both }).action, 'noop');
+    const none = fakeFs([]);
+    assert.strictEqual(migrateUserData({ appData: '/app', fs: none }).action, 'noop');
+    assert.strictEqual(both.calls.length + none.calls.length, 0);
+  });
+  await check('data folder migration: falls back to the old folder when the rename fails', async () => {
+    const logs = [];
+    const r = migrateUserData({ appData: '/app', fs: fakeFs([path.join('/app', 'ApplyPilot')], true), log: (m) => logs.push(m) });
+    assert.strictEqual(r.action, 'fallback');
+    assert.strictEqual(r.userData, path.join('/app', 'ApplyPilot'));
+    assert.ok(/EBUSY/.test(r.reason) && logs.length === 1);
   });
 
   console.log(`\n${passed} passed, ${failures.length} failed`);

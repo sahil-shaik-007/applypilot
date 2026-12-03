@@ -1,4 +1,4 @@
-/* ApplyPilot service worker: static app shell only. Never caches /api or cross-origin requests. */
+/* Offerglide service worker: static app shell only. Never caches /api or cross-origin requests. */
 const VERSION = '__VERSION__';
 const CACHE = `ap-shell-${VERSION}`;
 const SHELL = __SHELL__;

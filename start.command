@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# ApplyPilot launcher for macOS and Linux: double-click in Finder, or run ./start.command [--status|--stop|--foreground|--rebuild]
+# Offerglide launcher for macOS and Linux: double-click in Finder, or run ./start.command [--status|--stop|--foreground|--rebuild]
 # Makes sure Node.js 24+ is available (installs it for this user if not), then hands over to scripts/launch.js.
 set -euo pipefail
 
@@ -11,7 +11,7 @@ node_major() { "$1" -p 'process.versions.node.split(".")[0]' 2>/dev/null || echo
 
 find_node() {
   local c
-  for c in "${APPLYPILOT_NODE:-}" "$(command -v node 2>/dev/null || true)" "$LOCAL_NODE/bin/node" \
+  for c in "${OFFERGLIDE_NODE:-}" "$(command -v node 2>/dev/null || true)" "$LOCAL_NODE/bin/node" \
            /opt/homebrew/bin/node /usr/local/bin/node "$HOME"/.nvm/versions/node/v*/bin/node; do
     if [ -n "$c" ] && [ -x "$c" ] && [ "$(node_major "$c")" -ge "$MIN_MAJOR" ]; then echo "$c"; return 0; fi
   done

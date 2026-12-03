@@ -1,6 +1,6 @@
 {
-  "appId": "com.applypilot.app",
-  "appName": "ApplyPilot",
+  "appId": "com.offerglide.app",
+  "appName": "Offerglide",
   "webDir": "dist",
   "server": {
     "androidScheme": "https",
@@ -14,7 +14,7 @@
     "LocalNotifications": { "iconColor": "#818cf8" },
     "Keyboard": { "resize": "body" },
     "BackgroundRunner": {
-      "label": "com.applypilot.app.check",
+      "label": "com.offerglide.app.check",
       "src": "runners/background.js",
       "event": "checkJobs",
       "repeat": true,

@@ -17,7 +17,7 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         window?.rootViewController = CAPBridgeViewController()
         window?.makeKeyAndVisible()
 
-        // Forwards cold-start URLs (applypilot://…, universal links) to @capacitor/app (appUrlOpen).
+        // Forwards cold-start URLs (offerglide://…, universal links) to @capacitor/app (appUrlOpen).
         SceneDelegateProxy.shared.scene(scene, willConnectTo: session, options: connectionOptions)
     }
 

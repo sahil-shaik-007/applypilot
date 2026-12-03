@@ -27,13 +27,13 @@ export default function Campaigns({ params }) {
         <div className="col" style={{ gap: 12 }}><AnimatePresence>{app.campaigns.map((c, i) => <CampaignCard key={c.id} c={c} index={i} onEdit={setEditing} />)}</AnimatePresence></div>
       ) : (
         <Empty icon={Rocket} title="Launch your first campaign" action={<Button variant="primary" icon={Plus} onClick={() => setEditing({})}>Create campaign</Button>}>
-          Tell ApplyPilot which roles you want. While the app is open it searches every source on a schedule, scores each job on this phone and queues the best ones for you.
+          Tell Offerglide which roles you want. While the app is open it searches every source on a schedule, scores each job on this phone and queues the best ones for you.
         </Empty>
       )}
       <div className="col" style={{ gap: 10 }}>
         {[
-          { icon: Search, t: 'Searches everywhere', d: 'Every role × location, on a schedule, whenever ApplyPilot is open (and from your desktop).' },
-          { icon: FileText, t: 'Right resume, every time', d: 'Pin a resume per campaign or let ApplyPilot pick the best fit per job. Optional truthful tailoring.' },
+          { icon: Search, t: 'Searches everywhere', d: 'Every role × location, on a schedule, whenever Offerglide is open (and from your desktop).' },
+          { icon: FileText, t: 'Right resume, every time', d: 'Pin a resume per campaign or let Offerglide pick the best fit per job. Optional truthful tailoring.' },
           { icon: ShieldCheck, t: 'Safe by design', d: 'Daily caps, duplicate & per-company guards, scam and eligibility checks. Nothing is ever guessed.' },
         ].map((x, i) => (
           <motion.div key={x.t} {...stagger(i + 2)} className="card pad row" style={{ gap: 12, alignItems: 'flex-start' }}><x.icon size={18} color="var(--accent-2)" style={{ flexShrink: 0, marginTop: 2 }} /><div><div style={{ fontWeight: 700 }}>{x.t}</div><div className="small muted">{x.d}</div></div></motion.div>

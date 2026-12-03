@@ -16,7 +16,7 @@ const path = require('path');
 const { pathToFileURL } = require('url');
 const { ApplyEngine } = require('../electron/apply/engine');
 
-const OUT = path.join(os.tmpdir(), 'applypilot-selftest');
+const OUT = path.join(os.tmpdir(), 'offerglide-selftest');
 fs.mkdirSync(OUT, { recursive: true });
 const resumePath = path.join(OUT, 'resume.pdf');
 fs.writeFileSync(resumePath, '%PDF-1.4\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj 2 0 obj<</Type/Pages/Kids[]/Count 0>>endobj\ntrailer<</Root 1 0 R>>\n%%EOF\n');
@@ -55,7 +55,7 @@ const job = (file, id) => ({ id: `selftest:${id}`, title: 'Fixture', company: 'F
   const engine = new ApplyEngine({
     userDataDir: OUT,
     // Engine falls back to whichever of Edge/Chrome is installed.
-    getSettings: () => ({ browserChannel: process.env.APPLYPILOT_BROWSER || 'msedge', headless: !process.argv.includes('--headed'), maxParallelBrowsers: 2, humanDelays: false }),
+    getSettings: () => ({ browserChannel: process.env.OFFERGLIDE_BROWSER || 'msedge', headless: !process.argv.includes('--headed'), maxParallelBrowsers: 2, humanDelays: false }),
     isAtsPage: (id, url) => url.startsWith('file:'),
     log: (m) => { if (process.env.DEBUG) console.log(m); },
   });
@@ -134,7 +134,7 @@ const job = (file, id) => ({ id: `selftest:${id}`, title: 'Fixture', company: 'F
   {
     const strict = new ApplyEngine({
       userDataDir: OUT,
-      getSettings: () => ({ browserChannel: process.env.APPLYPILOT_BROWSER || 'msedge', headless: !process.argv.includes('--headed'), maxParallelBrowsers: 1, humanDelays: false }),
+      getSettings: () => ({ browserChannel: process.env.OFFERGLIDE_BROWSER || 'msedge', headless: !process.argv.includes('--headed'), maxParallelBrowsers: 1, humanDelays: false }),
     });
     let submittedEvent = false;
     const r = await strict.applyToJob({

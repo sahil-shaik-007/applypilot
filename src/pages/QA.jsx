@@ -65,7 +65,7 @@ function QARow({ q }) {
             {q.options.map((o) => <option key={o} value={o}>{o}</option>)}
           </select>
         ) : (
-          <textarea className="textarea" rows={answer.length > 120 ? 4 : 2} value={answer} placeholder="Type your answer once — ApplyPilot reuses it on every form that asks this." onChange={(e) => setAnswer(e.target.value)} onBlur={() => save()} />
+          <textarea className="textarea" rows={answer.length > 120 ? 4 : 2} value={answer} placeholder="Type your answer once — Offerglide reuses it on every form that asks this." onChange={(e) => setAnswer(e.target.value)} onBlur={() => save()} />
         )}
       </div>
       <div className="row between" style={{ marginTop: 6 }}>
@@ -109,7 +109,7 @@ export default function QA() {
   return (
     <div className="page" style={{ maxWidth: 980 }}>
       <div className="page-head">
-        <div><h1>Answer bank</h1><p>Screening questions ApplyPilot met while applying. Answer once; it's reused on every future form. Nothing is ever guessed — unknown questions pause and land here.{multi ? ' Each answer is for one profile or shared with all of them; a profile never uses another profile\'s own answers.' : ''}</p></div>
+        <div><h1>Answer bank</h1><p>Screening questions Offerglide met while applying. Answer once; it's reused on every future form. Nothing is ever guessed — unknown questions pause and land here.{multi ? ' Each answer is for one profile or shared with all of them; a profile never uses another profile\'s own answers.' : ''}</p></div>
       </div>
       <div className="row between" style={{ marginBottom: multi ? 10 : 16 }}>
         <Seg value={filter} onChange={setFilter} options={[{ value: 'pending', label: `Needs answer (${scoped.filter((q) => !q.answer).length})` }, { value: 'all', label: `All (${scoped.length})` }, { value: 'ai', label: 'AI answered' }, { value: 'you', label: 'Mine' }]} />

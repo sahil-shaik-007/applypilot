@@ -1,11 +1,11 @@
 # Web app ↔ browser extension bridge ("Apply in browser")
 
-**Problem this solves.** The ApplyPilot web app (`web/client`) runs in an ordinary browser tab. A web page cannot
+**Problem this solves.** The Offerglide web app (`web/client`) runs in an ordinary browser tab. A web page cannot
 read or fill another site's form (same-origin policy), so in a desktop browser the web app could only send a job to
 the Windows app, open the job page, or offer one-tap copy for every field. On the phone apps the in-app WebView does
 the filling.
 
-**Solution.** The ApplyPilot extension acts as the web app's "native layer" on desktop Chrome/Edge. The web app keeps
+**Solution.** The Offerglide extension acts as the web app's "native layer" on desktop Chrome/Edge. The web app keeps
 the decrypted profile, answers and resume in memory (zero-knowledge vault, nothing changes there). When you press
 **Apply in browser**, the web app hands that data to the extension for this one application, the extension opens the
 job's page in a new tab, injects the same auto-fill engine the phone app uses, fills the form, and reports progress

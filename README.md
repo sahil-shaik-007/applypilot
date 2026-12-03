@@ -1,15 +1,17 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/brand/wordmark.png">
-    <img alt="ApplyPilot" src="assets/brand/wordmark-light.png" width="420">
+    <img alt="Offerglide" src="assets/brand/wordmark-light.png" width="420">
   </picture>
 </p>
 
-<h1 align="center">Your job hunt, on autopilot</h1>
+<h1 align="center">Glide to your next offer.</h1>
 
 <p align="center"><b>Windows · iOS · Android · Web</b> — every job board, ranked to your resume, applied with the right resume — privately.</p>
 
-ApplyPilot is a desktop app (Windows installer; also runs from source on macOS) that searches **every job board at once**, ranks each job against **your resume**, and fills in applications for you — running **several role-specific campaigns in parallel**, each with its own resume.
+_Offerglide was previously called ApplyPilot._
+
+Offerglide is a desktop app (Windows installer; also runs from source on macOS) that searches **every job board at once**, ranks each job against **your resume**, and fills in applications for you — running **several role-specific campaigns in parallel**, each with its own resume.
 
 - **46 live job sources**:
   - **16 free APIs/feeds:** Amazon Jobs (every Amazon/AWS role worldwide, including graduate and "Engineer I" roles in India), Bundesagentur für Arbeit (Germany), Arbetsförmedlingen / JobTech (Sweden), Landing.jobs, Himalayas, Remote OK, We Work Remotely, Remotive, Arbeitnow, Jobicy, HN Who's Hiring, 4 Day Week, Rise, No Fluff Jobs, jobdata, Working Nomads.
@@ -17,7 +19,7 @@ ApplyPilot is a desktop app (Windows installer; also runs from source on macOS) 
   - **9 optional sources with your own key:** JSearch via RapidAPI or OpenWeb Ninja (LinkedIn / Indeed / Glassdoor / ZipRecruiter via Google for Jobs), Adzuna (India + 18 countries), Jooble, Reed, USAJOBS, Careerjet, SerpApi Google Jobs, Findwork.
 - **838 job platforms directory** with one-click deep-linked searches (Naukri, LinkedIn, foundit, Instahyre, Cutshort, Wellfound, Internshala, Indeed, Glassdoor, Seek, Bayt, freelance, and "hidden job" Google ATS tricks). For India it lists 403 sites: central and state government boards, PSUs that recruit Graduate Engineer Trainees (many through GATE), state PSCs, banks, campus and fresher sites, and the careers sites of large employers (TCS, Infosys, L&T, Tata Steel, Bosch, Siemens…).
 - **Parallel campaigns** — one per target role, each with its own resume, filters, schedule, minimum match score and daily cap.
-- **Multiple resumes** — upload by drag & drop (PDF/DOCX/TXT, duplicates detected, robust PDF reading for Canva/Word/LaTeX exports), tag resumes by role; ApplyPilot sends the best one for every job and A/B-tests which resume gets interviews.
+- **Multiple resumes** — upload by drag & drop (PDF/DOCX/TXT, duplicates detected, robust PDF reading for Canva/Word/LaTeX exports), tag resumes by role; Offerglide sends the best one for every job and A/B-tests which resume gets interviews.
 - **Explainable match score** — title, skills, experience, location and freshness, with matched/missing skills and ghost-job/scam flags.
 - **Auto-apply engine** — fills Greenhouse, Lever, Ashby, Workable, SmartRecruiters and Recruitee forms in your own Edge or Chrome, whichever is installed (separate profile). These six are the only sites where it may auto-submit. LinkedIn, Indeed, Naukri & others use *assisted mode*: we fill, you click submit (their terms forbid bots).
 - **Answer bank** — screening questions are answered from your profile, your saved answers, or AI only when the answer is clearly supported. Unknown questions pause and wait for you — nothing is guessed.
@@ -25,14 +27,14 @@ ApplyPilot is a desktop app (Windows installer; also runs from source on macOS) 
 - **Truthful tailored resume PDF per job** — Claude rewrites your real resume for one job; a verifier removes any skill, employer, school or claim that isn't in your original; the ATS-friendly PDF is what gets uploaded (per job, or automatically per campaign).
 - **Only jobs you can actually take** — scam detection (fees, WhatsApp/Telegram recruiting, link shorteners, "earn ₹5,000/day") blocks a posting *before any data leaves your PC*; postings in languages you don't speak and remote jobs restricted to other countries are filtered; visa-sponsorship badge + filter (auto-skips "no sponsorship" jobs if you need a visa).
 - **Referral finder** — import LinkedIn's Connections.csv (stays local) and every job shows who you already know there, plus one-click research links (people, reviews, interview questions, news) and an AI referral request.
-- **Market pay** — 25th–75th percentile salary for similar roles, computed locally from every job ApplyPilot has seen.
+- **Market pay** — 25th–75th percentile salary for similar roles, computed locally from every job Offerglide has seen.
 - **Safety nets** — cancel window before every auto-submit ("Hold" turns it into a review), a still-open check right before applying, and a watchdog so a stuck page never blocks a campaign.
 - **Phone & web companion** — a mobile website (PWA) with Google sign-in: search and swipe through matches on your phone, apply there with a quick-fill sheet, or send jobs to your laptop, which fills them when it's on. Data syncs **end-to-end encrypted** (AES-256-GCM, PBKDF2 600k, zero-knowledge — see [docs/CLOUD.md](docs/CLOUD.md)).
 - **Tracker extras** — import from Teal/Huntr/Simplify CSV, follow-up email writer, morning digest notification, work-search log export.
 - **Tracker** — drag-and-drop pipeline (Saved → Applied → Interview → Offer), notes, follow-up reminders, proof screenshots, CSV export.
 - **Private by design** — all data stays on your computer; API keys are encrypted with the OS keychain (DPAPI on Windows, Keychain on macOS); one click exports or deletes everything.
 
-## Why ApplyPilot
+## Why Offerglide
 
 We studied 37 auto-apply products in October 2026 ([docs/COMPETITIVE_ANALYSIS.md](docs/COMPETITIVE_ANALYSIS.md)). Honestly, no single feature here is unique; some rival has each piece. What nobody else combines is:
 
@@ -87,7 +89,7 @@ The launcher:
 - installs Node.js 24 for your user account if it's missing (official build, checksum-verified, no admin rights);
 - installs dependencies only on the first run, when `package-lock.json` changes, or when the folder was last set up on a different OS or processor (for example a folder synced between two laptops);
 - rebuilds the interface only when its source changed;
-- starts ApplyPilot in the background. If it's already running, it brings the window to the front instead of opening a second copy, and two launches at the same moment still start only one app.
+- starts Offerglide in the background. If it's already running, it brings the window to the front instead of opening a second copy, and two launches at the same moment still start only one app.
 
 Options: `--status` (machine, install state, whether the app is running) · `--stop` · `--foreground` (show the app's output) · `--rebuild` (reinstall and rebuild). Logs are in `.launcher/`.
 
@@ -113,9 +115,9 @@ Requires Node.js 24 or newer, for both the desktop app and the cloud server in [
 npm run dist
 ```
 
-This produces `release/ApplyPilot-Setup-<version>.exe` (~115 MB NSIS installer, per-user, desktop + Start-menu shortcuts). Re-installing over an existing install keeps the same path, so taskbar pins keep working. `npm run dist:portable` builds a single portable `.exe`.
+This produces `release/Offerglide-Setup-<version>.exe` (~115 MB NSIS installer, per-user, desktop + Start-menu shortcuts). Re-installing over an existing install keeps the same path, so taskbar pins keep working. `npm run dist:portable` builds a single portable `.exe`.
 
-Requirements on the user's PC: Windows 10/11 and Microsoft Edge (pre-installed on Windows) or Google Chrome — ApplyPilot drives the browser that's already installed, so the installer stays small. There is no packaged macOS build yet; on a Mac, run from source.
+Requirements on the user's PC: Windows 10/11 and Microsoft Edge (pre-installed on Windows) or Google Chrome — Offerglide drives the browser that's already installed, so the installer stays small. There is no packaged macOS build yet; on a Mac, run from source.
 
 ## Testing
 
@@ -123,7 +125,7 @@ Requirements on the user's PC: Windows 10/11 and Microsoft Edge (pre-installed o
 node scripts/e2e.js
 ```
 
-76 end-to-end checks through the real UI on a throwaway profile. They cover onboarding and uploads, parallel campaigns, parallel applying (never submits), the tracker, settings, licensing, a 3,000-application stress test, and "delete all data". Add `--exe release/win-unpacked/ApplyPilot.exe` to test the packaged build, or `--screenshots` to refresh the images above. See [docs/TESTING.md](docs/TESTING.md) for every layer (engine self-test, dry-runs, connector tests) and the latest results.
+76 end-to-end checks through the real UI on a throwaway profile. They cover onboarding and uploads, parallel campaigns, parallel applying (never submits), the tracker, settings, licensing, a 3,000-application stress test, and "delete all data". Add `--exe release/win-unpacked/Offerglide.exe` to test the packaged build, or `--screenshots` to refresh the images above. See [docs/TESTING.md](docs/TESTING.md) for every layer (engine self-test, dry-runs, connector tests) and the latest results.
 
 ## Selling it (licensing)
 
@@ -178,4 +180,4 @@ Proprietary — see [LICENSE](LICENSE).
 
 ## Responsible use
 
-ApplyPilot is designed to keep job seekers out of trouble: review-first defaults, daily caps, max 2 applications per company per 30 days, no CAPTCHA solving, no automated logins, and no auto-submission on platforms whose terms forbid automation. Quality applications beat spam — recruiters notice.
+Offerglide is designed to keep job seekers out of trouble: review-first defaults, daily caps, max 2 applications per company per 30 days, no CAPTCHA solving, no automated logins, and no auto-submission on platforms whose terms forbid automation. Quality applications beat spam — recruiters notice.

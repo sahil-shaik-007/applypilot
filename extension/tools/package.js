@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Builds extension/dist/applypilot-extension.zip for the Chrome Web Store and Microsoft Edge Add-ons.
+// Builds extension/dist/offerglide-extension.zip for the Chrome Web Store and Microsoft Edge Add-ons.
 //   node extension/tools/package.js
 // Checks: generated files (shared.js, apply-engine.js, ats.js) in sync with the app code, manifest permissions are the minimal set,
 // no remote code (no http(s) script/src references), then zips everything except tools/, store/, dist/.
@@ -100,9 +100,9 @@ function main({ release = true } = {}) {
     data: release && name === 'manifest.json' ? Buffer.from(`${JSON.stringify(releaseManifest(manifest), null, 2)}\n`) : fs.readFileSync(path.join(EXT, name)),
   }));
   fs.mkdirSync(DIST, { recursive: true });
-  const out = path.join(DIST, release ? 'applypilot-extension.zip' : 'applypilot-extension-dev.zip');
+  const out = path.join(DIST, release ? 'offerglide-extension.zip' : 'offerglide-extension-dev.zip');
   fs.writeFileSync(out, zip(entries));
-  console.log(`ApplyPilot extension v${manifest.version}${release ? '' : ' (dev)'}: ${entries.length} files -> ${path.relative(process.cwd(), out)} (${(fs.statSync(out).size / 1024).toFixed(1)} KB)`);
+  console.log(`Offerglide extension v${manifest.version}${release ? '' : ' (dev)'}: ${entries.length} files -> ${path.relative(process.cwd(), out)} (${(fs.statSync(out).size / 1024).toFixed(1)} KB)`);
   return out;
 }
 

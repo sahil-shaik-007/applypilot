@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 /*
- * End-to-end test of phone ↔ desktop zero-knowledge sync against the real ApplyPilot Cloud server.
+ * End-to-end test of phone ↔ desktop zero-knowledge sync against the real Offerglide Cloud server.
  *
  *   node scripts/cloud-sync.e2e.js            # dev build of the desktop app
- *   node scripts/cloud-sync.e2e.js --exe <ApplyPilot.exe>
+ *   node scripts/cloud-sync.e2e.js --exe <Offerglide.exe>
  *
  * Starts the server (web/server) on a spare port with a throwaway SQLite DB and dev login, plays
  * the "phone" with plain HTTP + the shared vault crypto, and drives the real Electron app.
@@ -88,7 +88,7 @@ async function phone(method, p, body, raw) {
     });
 
     console.log('\n▸ Desktop: link and push');
-    const env = { ...process.env, APPLYPILOT_USER_DATA: path.join(TMP, 'desktop'), APPLYPILOT_HEADLESS: '1' };
+    const env = { ...process.env, OFFERGLIDE_USER_DATA: path.join(TMP, 'desktop'), OFFERGLIDE_HEADLESS: '1' };
     app = EXE ? await _electron.launch({ executablePath: EXE, args: [], env }) : await _electron.launch({ executablePath: require('electron'), args: [ROOT], env, cwd: ROOT });
     page = await app.firstWindow();
     await page.waitForSelector('h1', { timeout: 30000 });

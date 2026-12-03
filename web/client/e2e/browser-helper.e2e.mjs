@@ -64,7 +64,7 @@ const FAKE_EXTENSION = () => {
 async function main() {
   const health = await fetch(`${BASE}/api/health`).then((r) => r.json()).catch(() => null);
   if (!health || !health.ok) { console.error(`Server not reachable at ${BASE}/api/health. Start it first (see header).`); process.exit(2); }
-  console.log(`ApplyPilot browser-helper e2e → ${BASE}\n`);
+  console.log(`Offerglide browser-helper e2e → ${BASE}\n`);
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'ap-helper-'));
   const pdfPath = path.join(tmp, 'Asha-Rao-Resume.pdf');
   fs.writeFileSync(pdfPath, makePdf(['Asha Rao', 'Electronics graduate', 'asha.rao@example.com', 'Skills: C, Python, PCB design, Embedded systems']));
@@ -103,7 +103,7 @@ async function main() {
     await more('settings');
     await page.locator('[data-testid="browser-helper"]').waitFor();
     assert((await page.locator('[data-testid="helper-status"]').textContent()).includes('Not connected'), 'status should say Not connected');
-    assert(await page.locator('a[href="/applypilot-extension.zip"]').count(), 'a download link for the extension');
+    assert(await page.locator('a[href="/offerglide-extension.zip"]').count(), 'a download link for the extension');
   });
 
   // ---- 2. profile + resume (the profile is filled from the resume)

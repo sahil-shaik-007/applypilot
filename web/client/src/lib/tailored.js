@@ -131,8 +131,8 @@ export async function renderResumePdf(doc) {
 
   pdf.setTitle(winAnsi(`${doc.name || 'Resume'} — Resume`));
   pdf.setAuthor(winAnsi(doc.name || ''));
-  pdf.setCreator('ApplyPilot');
-  pdf.setProducer('ApplyPilot (pdf-lib)');
+  pdf.setCreator('Offerglide');
+  pdf.setProducer('Offerglide (pdf-lib)');
   return pdf.save({ useObjectStreams: false });
 }
 

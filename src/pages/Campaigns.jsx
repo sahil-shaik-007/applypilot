@@ -291,13 +291,13 @@ export default function Campaigns({ params }) {
         <div className="grid g2"><AnimatePresence>{app.campaigns.map((c, i) => <CampaignCard key={c.id} c={c} index={i} onEdit={setEditing} onDetails={(camp, tab) => setDetails({ c: camp, tab })} />)}</AnimatePresence></div>
       ) : (
         <Empty icon={Rocket} title="Launch your first campaign" action={<Button variant="primary" icon={Plus} onClick={() => setEditing({})}>Create campaign</Button>}>
-          Tell ApplyPilot which roles you want. It searches every source on a schedule, scores each job against your resume and queues or applies to the best ones.
+          Tell Offerglide which roles you want. It searches every source on a schedule, scores each job against your resume and queues or applies to the best ones.
         </Empty>
       )}
       <div className="grid g3" style={{ marginTop: 28 }}>
         {[
           { icon: SearchIcon, t: 'Searches everywhere', d: 'Remote boards, job APIs and company career pages — every hour.' },
-          { icon: FileText, t: 'Right resume, every time', d: 'Pin a resume per campaign or let ApplyPilot pick the best fit per job.' },
+          { icon: FileText, t: 'Right resume, every time', d: 'Pin a resume per campaign or let Offerglide pick the best fit per job.' },
           { icon: Zap, t: 'Safe by design', d: 'Daily caps, duplicate & per-company guards, and nothing is ever guessed.' },
         ].map((x, i) => (
           <motion.div key={x.t} {...stagger(i + 3)} className="card pad"><x.icon size={18} color="var(--accent-2)" /><div style={{ fontWeight: 700, marginTop: 8 }}>{x.t}</div><div className="small muted">{x.d}</div></motion.div>

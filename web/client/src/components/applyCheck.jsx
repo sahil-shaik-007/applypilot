@@ -114,7 +114,7 @@ export function ApplyCheck({ open, job, resumeId = 'auto', mode = 'review', prof
             { value: 'auto', label: canAuto ? 'Submit after 30s' : 'Submit (not on this site)' },
           ]} />
           {!canAuto && <div className="tiny dim">Automatic submit works on Greenhouse, Lever, Ashby, Workable, SmartRecruiters and Recruitee. This job is filled for you to submit.</div>}
-          <div className="tiny dim"><Zap size={10} style={{ verticalAlign: -1 }} /> Your Windows PC applies when it is on and ApplyPilot is open.</div>
+          <div className="tiny dim"><Zap size={10} style={{ verticalAlign: -1 }} /> Your Windows PC applies when it is on and Offerglide is open.</div>
         </div>
       </div>
     </Sheet>

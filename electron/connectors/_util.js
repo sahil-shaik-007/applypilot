@@ -10,7 +10,7 @@
 //   salaryMin, salaryMax, salaryCurrency, salaryText, description, url, applyUrl,
 //   ats, atsMeta, tags, postedAt }
 
-const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36 ApplyPilot/1.0';
+const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36 Offerglide/1.0';
 
 async function fetchJson(url, opts = {}) {
   const res = await fetch(url, {

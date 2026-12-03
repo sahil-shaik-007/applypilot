@@ -77,7 +77,7 @@ export default function Landing() {
     { icon: Search, t: 'Search every job board', d: 'One search across 25+ live sources and hundreds of company career pages, de-duplicated.' },
     { icon: Target, t: 'Ranked to your resume', d: 'Explainable match score (title, skills, experience, location, freshness), computed on your phone.' },
     { icon: Smartphone, t: 'Apply from your phone', d: 'Open the job and fill it with one-tap copy for every profile field, saved answer and an AI cover letter.' },
-    { icon: Laptop, t: 'Or send it to your laptop', d: 'Queue jobs for the ApplyPilot desktop app: approve them there in one click, or let autopilot apply when it\'s next online.' },
+    { icon: Laptop, t: 'Or send it to your laptop', d: 'Queue jobs for the Offerglide desktop app: approve them there in one click, or let autopilot apply when it\'s next online.' },
     { icon: ShieldCheck, t: 'Zero-knowledge encryption', d: 'Everything is encrypted on your device with a key only your passphrase unlocks. We can\'t read it. Nobody can.' },
   ];
 
@@ -93,13 +93,13 @@ export default function Landing() {
         <motion.div className="hero" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }}>
           <span className="badge accent" style={{ marginBottom: 14 }}><Lock size={11} />End-to-end encrypted</span>
           <h1>Every job board.<br />One search.<br /><span className="pixel" style={{ color: 'var(--accent-2)' }}>On your phone.</span></h1>
-          <p>ApplyPilot searches every board at once, ranks each job against your resume, and lets you apply right from your phone or send it to your laptop to fill in.</p>
+          <p>Offerglide searches every board at once, ranks each job against your resume, and lets you apply right from your phone or send it to your laptop to fill in.</p>
         </motion.div>
 
         <motion.div {...stagger(1)} className="card pad" style={{ margin: '24px auto 0', maxWidth: 440, position: 'relative', zIndex: 1 }}>
           <div className="col" style={{ gap: 12 }}>
             {cfg.googleClientId ? <GoogleButton clientId={cfg.googleClientId} onCredential={(credential) => signIn('/auth/google', { credential })} />
-              : !cfg.devLogin && <div className="small muted" style={{ textAlign: 'center' }}>{cfg.offline ? 'Can\'t reach the ApplyPilot server right now.' : 'Google Sign-In is not configured on this server.'}</div>}
+              : !cfg.devLogin && <div className="small muted" style={{ textAlign: 'center' }}>{cfg.offline ? 'Can\'t reach the Offerglide server right now.' : 'Google Sign-In is not configured on this server.'}</div>}
             {cfg.devLogin && (
               <form className="col" style={{ gap: 8 }} onSubmit={(e) => { e.preventDefault(); if (email.trim()) signIn('/auth/dev', { email: email.trim() }); }} data-testid="dev-login">
                 {cfg.googleClientId && <div className="row" style={{ gap: 10 }}><hr className="hr grow" /><span className="tiny dim">or dev login</span><hr className="hr grow" /></div>}

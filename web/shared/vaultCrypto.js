@@ -1,4 +1,4 @@
-// ApplyPilot zero-knowledge vault crypto (format v1).
+// Offerglide zero-knowledge vault crypto (format v1).
 //
 // Runs unchanged in browsers and Node 20+ (WebCrypto via globalThis.crypto.subtle). Used by the
 // web PWA, the sync server's tests, and the desktop app. The server never sees passphrases,
@@ -76,6 +76,7 @@ async function deriveKek(passphrase, salt, iterations) {
   const base = await subtle.importKey('raw', te.encode(passphrase.normalize('NFKC')), 'PBKDF2', false, ['deriveKey']);
   return subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt, iterations }, base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
 }
+// NOTE: the HKDF info string below is a frozen wire-format value; it is intentionally NOT renamed with the product.
 async function deriveRecoveryKek(recoveryBytes, salt) {
   const base = await subtle.importKey('raw', recoveryBytes, 'HKDF', false, ['deriveKey']);
   return subtle.deriveKey({ name: 'HKDF', hash: 'SHA-256', salt, info: te.encode('applypilot-vault-recovery-v1') }, base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);

@@ -20,7 +20,7 @@ export function isTestMode() { return testMode; }
 const FALLBACK = {
   isNative: false,
   platform: 'web',
-  async applyInApp() { throw new Error('In-app auto-fill needs the ApplyPilot phone app.'); },
+  async applyInApp() { throw new Error('In-app auto-fill needs the Offerglide phone app.'); },
   notifications: { async requestPermission() { return false; }, async notify() {}, onTap() { return () => {}; } },
   background: { async register() {}, async lastRun() { return null; } },
   haptics: { tap() {}, success() {}, warning() {} },
@@ -44,7 +44,7 @@ loadNative();
 export function nat() {
   const stub = testMode && typeof window !== 'undefined' ? window.__AP_NATIVE_STUB__ : null;
   const m = stub || mod || {};
-  // A desktop browser with the ApplyPilot extension connected fills forms through it ("Apply in browser").
+  // A desktop browser with the Offerglide extension connected fills forms through it ("Apply in browser").
   const viaExtension = !m.isNative && extReady() ? { applyInApp: applyInBrowser } : {};
   return {
     ...FALLBACK,

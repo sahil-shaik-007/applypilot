@@ -69,7 +69,7 @@ export default function Home() {
     <div className="col" style={{ gap: 16 }}>
       <div>
         <h2 style={{ margin: 0, fontSize: 24, letterSpacing: '-.02em' }} data-testid="greeting">{greet}{first ? `, ${first}` : ''} 👋</h2>
-        <p className="small muted" style={{ margin: '4px 0 0' }}>{running.length ? `${running.length} campaign${running.length > 1 ? 's are' : ' is'} hunting for you.` : app.outbox.length ? `${app.outbox.length} job${app.outbox.length > 1 ? 's' : ''} waiting for your laptop.` : 'Start a campaign and let ApplyPilot hunt for you.'}</p>
+        <p className="small muted" style={{ margin: '4px 0 0' }}>{running.length ? `${running.length} campaign${running.length > 1 ? 's are' : ' is'} hunting for you.` : app.outbox.length ? `${app.outbox.length} job${app.outbox.length > 1 ? 's' : ''} waiting for your laptop.` : 'Start a campaign and let Offerglide hunt for you.'}</p>
       </div>
 
       <motion.div {...stagger(0)} className="card pad digest premium premium-shimmer" data-testid="digest">
@@ -189,7 +189,7 @@ export default function Home() {
               <Button size="sm" variant="ghost" icon={Trash2} aria-label="Remove from queue" onClick={() => cancelOutbox(o)} />
             </div>
           ))}
-          {!app.outbox.length && <div className="small dim">Jobs you send from your phone wait here until the ApplyPilot desktop app picks them up. It removes them once queued.</div>}
+          {!app.outbox.length && <div className="small dim">Jobs you send from your phone wait here until the Offerglide desktop app picks them up. It removes them once queued.</div>}
         </div>
       </motion.div>
 

@@ -25,7 +25,7 @@ const args = new Set(process.argv.slice(2));
 const KEEP_EMPTY = args.has('--keep-empty');
 const RECHECK_ONLY = args.has('--recheck');
 
-const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36 ApplyPilot/1.0';
+const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36 Offerglide/1.0';
 const ATS_ORDER = ['greenhouse', 'lever', 'ashby', 'workable', 'smartrecruiters', 'recruitee'];
 
 // Workable and Recruitee rate-limit per client IP (across all tenants), so they get tiny pools
@@ -47,7 +47,7 @@ async function throttle(url) {
 
 // Probe cache (outside the project) so iterative re-runs don't re-hit every endpoint.
 const os = require('os');
-const CACHE_FILE = path.join(os.tmpdir(), 'applypilot-verify-cache.json');
+const CACHE_FILE = path.join(os.tmpdir(), 'offerglide-verify-cache.json');
 const CACHE_TTL = 12 * 3600 * 1000;
 let cache = {};
 try { if (!args.has('--no-cache')) cache = JSON.parse(fs.readFileSync(CACHE_FILE, 'utf8')); } catch { cache = {}; }

@@ -52,13 +52,13 @@ function General() {
   const up = async (patch) => app.set({ settings: await app.run('settings:update', [patch]) });
   return (
     <div>
-      <Row title="Browser used for applying" desc="ApplyPilot drives your own Edge or Chrome in a separate profile — your normal browser is untouched.">
+      <Row title="Browser used for applying" desc="Offerglide drives your own Edge or Chrome in a separate profile — your normal browser is untouched.">
         <div className="row"><Seg value={s.browserChannel} onChange={(v) => up({ browserChannel: v })} options={[{ value: 'msedge', label: 'Edge' }, { value: 'chrome', label: 'Chrome' }, { value: 'custom', label: 'Custom' }]} />
           <Button size="sm" icon={Monitor} onClick={async () => setCheck(await app.run('browser:check'))}>Test</Button></div>
       </Row>
       {check && <div className={`small ${check.ok ? '' : ''}`} style={{ color: check.ok ? 'var(--green)' : 'var(--red)', padding: '8px 0' }}>{check.ok ? `✓ Browser ready (${check.channel})` : `✗ ${check.error}`}</div>}
       {s.browserChannel === 'custom' && <Row title="Browser executable path"><input className="input" style={{ width: 360 }} defaultValue={s.browserPath} onBlur={(e) => up({ browserPath: e.target.value })} placeholder="C:\\Program Files\\BraveSoftware\\…\\brave.exe" /></Row>}
-      <Row title="Sign in to job sites" desc="Open the ApplyPilot browser once and log in to LinkedIn, Naukri, Indeed… Logins are remembered for assisted applying.">
+      <Row title="Sign in to job sites" desc="Open the Offerglide browser once and log in to LinkedIn, Naukri, Indeed… Logins are remembered for assisted applying.">
         <div className="row">
           {[['LinkedIn', 'https://www.linkedin.com/login'], ['Naukri', 'https://www.naukri.com/nlogin/login'], ['Indeed', 'https://secure.indeed.com/auth']].map(([n, u]) => <Button key={n} size="sm" icon={LogIn} onClick={() => app.run('browser:open', [u])}>{n}</Button>)}
         </div>
@@ -158,7 +158,7 @@ function AI() {
       </div>
       {!local ? (
         <>
-          <p className="muted" style={{ marginTop: 0 }}>ApplyPilot uses Claude by Anthropic with <b>your own API key</b> — you pay Anthropic directly (usually a few cents per application) and your data never touches our servers. Get a key at <a href="#" onClick={(e) => { e.preventDefault(); app.run('shell:open', ['https://console.anthropic.com/settings/keys']); }}>console.anthropic.com</a>.</p>
+          <p className="muted" style={{ marginTop: 0 }}>Offerglide uses Claude by Anthropic with <b>your own API key</b> — you pay Anthropic directly (usually a few cents per application) and your data never touches our servers. Get a key at <a href="#" onClick={(e) => { e.preventDefault(); app.run('shell:open', ['https://console.anthropic.com/settings/keys']); }}>console.anthropic.com</a>.</p>
           <div className="card pad col" style={{ gap: 12 }}>
             <KeyField name="anthropic" label="Anthropic API key" />
             <div className="row"><Button size="sm" icon={KeyRound} loading={testing} disabled={!s.keys.anthropic} onClick={async () => { setTesting(true); try { await app.run('ai:testKey', [], 'Key works ✓'); } catch {} finally { setTesting(false); } }}>Test key</Button></div>
@@ -171,7 +171,7 @@ function AI() {
         </>
       ) : (
         <div className="card pad col" style={{ gap: 12 }}>
-          <p className="muted" style={{ margin: 0 }}>Run a model on this PC with <b>Ollama</b> (ollama.com) or <b>LM Studio</b> and ApplyPilot uses it for cover letters, tailored resumes, answers and plain-English search. Nothing leaves your machine. Your data only goes to the address below, so only point it at a server you run yourself.</p>
+          <p className="muted" style={{ margin: 0 }}>Run a model on this PC with <b>Ollama</b> (ollama.com) or <b>LM Studio</b> and Offerglide uses it for cover letters, tailored resumes, answers and plain-English search. Nothing leaves your machine. Your data only goes to the address below, so only point it at a server you run yourself.</p>
           <div>
             <span className="field-label">Server address</span>
             <div className="row" style={{ gap: 8 }}>
@@ -230,7 +230,7 @@ function Companies() {
   return (
     <div className="col" style={{ gap: 18 }}>
       <CareerPages />
-      <p className="muted" style={{ margin: 0 }}>ApplyPilot reads company career pages directly from their applicant tracking system — the freshest jobs, often before they hit LinkedIn, and auto-apply capable.</p>
+      <p className="muted" style={{ margin: 0 }}>Offerglide reads company career pages directly from their applicant tracking system — the freshest jobs, often before they hit LinkedIn, and auto-apply capable.</p>
       <div className="grid g3">{Object.entries(counts).map(([k, v]) => <div key={k} className="card pad metric"><div className="k">{k}</div><div className="v">{v} companies</div></div>)}</div>
       <div className="card pad">
         <div className="section-title">Add an ATS board by slug</div>
@@ -282,7 +282,7 @@ function CareerPages() {
   return (
     <div className="card pad col" style={{ gap: 12 }}>
       <div className="section-title" style={{ margin: 0 }}>Watch any company's careers page</div>
-      <div className="small muted">Paste the careers page of any company. ApplyPilot works out how the page lists its jobs (Greenhouse, Lever, Ashby, Workable, SmartRecruiters, Recruitee, Workday or the page itself), then includes them in every search and campaign so you can auto-apply like any other job.</div>
+      <div className="small muted">Paste the careers page of any company. Offerglide works out how the page lists its jobs (Greenhouse, Lever, Ashby, Workable, SmartRecruiters, Recruitee, Workday or the page itself), then includes them in every search and campaign so you can auto-apply like any other job.</div>
       <div className="row">
         <input className="input grow" value={url} onChange={(e) => setUrl(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && inspect()} placeholder="https://company.com/careers" />
         <Button icon={Search} onClick={inspect} disabled={!url.trim() || busy === 'inspect'}>{busy === 'inspect' ? 'Reading page…' : 'Inspect'}</Button>
@@ -338,7 +338,7 @@ function Cloud() {
   if (!st) return null;
   return (
     <div className="col" style={{ gap: 16 }}>
-      <p className="muted" style={{ margin: 0 }}>Apply from your phone when you're away from this PC: search and swipe through matches on the ApplyPilot website; jobs you send here wait in your Review queue (or apply on autopilot if you chose that) the next time this app is on. Your profile, resumes and applications sync <b>end-to-end encrypted</b> — the server only ever stores ciphertext it cannot read.</p>
+      <p className="muted" style={{ margin: 0 }}>Apply from your phone when you're away from this PC: search and swipe through matches on the Offerglide website; jobs you send here wait in your Review queue (or apply on autopilot if you chose that) the next time this app is on. Your profile, resumes and applications sync <b>end-to-end encrypted</b> — the server only ever stores ciphertext it cannot read.</p>
       {st.linked ? (
         <div className="card pad col premium" style={{ gap: 10 }}>
           <div className="row between">
@@ -355,7 +355,7 @@ function Cloud() {
         <div className="card pad col" style={{ gap: 12 }}>
           <div className="section-title" style={{ margin: 0 }}>Link this PC</div>
           <ol className="small" style={{ margin: 0, paddingLeft: 18, lineHeight: 1.8 }}>
-            <li>On your phone, open the ApplyPilot website and sign in with Google.</li>
+            <li>On your phone, open the Offerglide website and sign in with Google.</li>
             <li>Create your vault passphrase (first time only) → <b>Settings → Devices → Link desktop app</b>.</li>
             <li>Enter the 8-character code and your vault passphrase here.</li>
           </ol>
@@ -378,7 +378,7 @@ function Network() {
   useEffect(() => { load(); }, []); // eslint-disable-line
   return (
     <div className="col" style={{ gap: 16 }}>
-      <p className="muted" style={{ margin: 0 }}>Referrals get interviews several times more often than cold applications. Import your LinkedIn connections and ApplyPilot shows <b>who you already know</b> at every company you look at — with a one-click AI referral message. The file never leaves this PC.</p>
+      <p className="muted" style={{ margin: 0 }}>Referrals get interviews several times more often than cold applications. Import your LinkedIn connections and Offerglide shows <b>who you already know</b> at every company you look at — with a one-click AI referral message. The file never leaves this PC.</p>
       <div className="card pad">
         <div className="section-title">How to get the file (2 minutes)</div>
         <ol className="small" style={{ margin: 0, paddingLeft: 18, lineHeight: 1.8 }}>
@@ -452,7 +452,7 @@ function Backups() {
   const load = () => app.run('backups:list').then(setList).catch(() => setList([]));
   useEffect(() => { load(); }, []); // eslint-disable-line
   const restore = async (b) => {
-    if (!(await app.confirm({ title: 'Restore this backup?', message: `ApplyPilot restarts with the data from ${new Date(b.at).toLocaleString()} (${b.applications} applications, ${b.resumes} resumes, ${b.campaigns} campaigns). Your current data is backed up first.`, confirmLabel: 'Restore' }))) return;
+    if (!(await app.confirm({ title: 'Restore this backup?', message: `Offerglide restarts with the data from ${new Date(b.at).toLocaleString()} (${b.applications} applications, ${b.resumes} resumes, ${b.campaigns} campaigns). Your current data is backed up first.`, confirmLabel: 'Restore' }))) return;
     app.run('backups:restore', [b.name]);
   };
   return (
@@ -484,20 +484,20 @@ function Data() {
       <Backups />
       <div className="card pad" style={{ marginBottom: 14 }}>
         <div className="row"><Globe size={16} color="var(--green)" /><b>100% local.</b></div>
-        <div className="small muted" style={{ marginTop: 4 }}>Your profile, resumes, applications and API keys are stored only on this PC (keys encrypted with Windows DPAPI). ApplyPilot has no servers that receive your data. Job searches go directly from your PC to each job source.</div>
+        <div className="small muted" style={{ marginTop: 4 }}>Your profile, resumes, applications and API keys are stored only on this PC (keys encrypted with Windows DPAPI). Offerglide has no servers that receive your data. Job searches go directly from your PC to each job source.</div>
       </div>
       <Row title="Export full backup (JSON)" desc="Profile, campaigns, applications and answers."><Button onClick={() => app.run('data:export', [], 'Backup saved')}>Export</Button></Row>
       <Row title="Export applications (CSV)" desc="Open in Excel or Google Sheets."><Button onClick={() => app.run('data:exportCsv', [], 'CSV saved')}>Export CSV</Button></Row>
       <Row title="Open data folder" desc={app.userDataDir}><Button onClick={() => app.run('shell:openPath', [app.userDataDir])}>Open</Button></Row>
       <Row title="Re-run setup wizard"><Button onClick={async () => { app.set({ settings: await app.run('settings:update', [{ onboarded: false }]) }); }}>Start</Button></Row>
-      <Row title="Delete all my data" desc="Permanently erases your profile, resumes, applications, answers, API keys, license and the ApplyPilot browser profile from this PC, then restarts the app. Export a backup first if you might need it.">
+      <Row title="Delete all my data" desc="Permanently erases your profile, resumes, applications, answers, API keys, license and the Offerglide browser profile from this PC, then restarts the app. Export a backup first if you might need it.">
         <Button variant="danger" icon={Trash2} onClick={async () => {
-          if (!(await app.confirm({ title: 'Delete all ApplyPilot data?', message: 'Everything ApplyPilot stored on this PC will be permanently deleted and the app will restart as if newly installed. This cannot be undone.', confirmLabel: 'Delete everything' }))) return;
+          if (!(await app.confirm({ title: 'Delete all Offerglide data?', message: 'Everything Offerglide stored on this PC will be permanently deleted and the app will restart as if newly installed. This cannot be undone.', confirmLabel: 'Delete everything' }))) return;
           app.toast('Deleting your data…');
           try { await app.run('data:reset'); } catch {}
         }}>Delete everything</Button>
       </Row>
-      <Row title={`ApplyPilot ${app.version}`} desc="Updates download automatically in the background and install on restart.">
+      <Row title={`Offerglide ${app.version}`} desc="Updates download automatically in the background and install on restart.">
         <Button icon={RefreshCw} onClick={async () => { const r = await app.run('app:checkUpdates'); app.toast(r.message, r.status === 'error' ? 'error' : 'success'); }}>Check for updates</Button>
       </Row>
       <Row title="Export diagnostics" desc="A file for support: versions, settings (no keys), counts and recent errors. Contains no profile, resume or application contents.">
@@ -507,7 +507,7 @@ function Data() {
   );
 }
 
-// Pair the ApplyPilot browser extension with this PC. The extension fills application forms in your own
+// Pair the Offerglide browser extension with this PC. The extension fills application forms in your own
 // browser from your profile; nothing is submitted until you press submit.
 function Extension() {
   const app = useApp();
@@ -526,13 +526,13 @@ function Extension() {
   };
   return (
     <div className="col" style={{ gap: 16 }}>
-      <p className="muted" style={{ margin: 0 }}>The ApplyPilot extension fills job application forms in your own Chrome or Edge from your profile. It shows what it will fill and what is missing, fills only after you confirm, and never submits for you.</p>
+      <p className="muted" style={{ margin: 0 }}>The Offerglide extension fills job application forms in your own Chrome or Edge from your profile. It shows what it will fill and what is missing, fills only after you confirm, and never submits for you.</p>
       <div className="card pad col" style={{ gap: 10 }}>
         <div className="row between">
           <div className="section-title" style={{ margin: 0 }}>Connection</div>
           <span className={`badge ${st.running ? 'green' : 'red'}`}>{st.running ? `Running · port ${st.port}` : 'Not running'}</span>
         </div>
-        {!st.running && <div className="small dim">The local connection could not start. Restart ApplyPilot; if it keeps failing, another program may be using ports 47823-47833.</div>}
+        {!st.running && <div className="small dim">The local connection could not start. Restart Offerglide; if it keeps failing, another program may be using ports 47823-47833.</div>}
         {st.running && st.code && (
           <div className="col" style={{ gap: 6 }}>
             <span className="field-label">Pairing code (valid for 10 minutes, single use)</span>
@@ -547,8 +547,8 @@ function Extension() {
         <div className="section-title" style={{ margin: 0 }}>Install in 4 steps</div>
         <ol className="small muted" style={{ margin: 0, paddingLeft: 18, lineHeight: 1.8 }}>
           <li>Open <b>chrome://extensions</b> (or <b>edge://extensions</b>) and turn on <b>Developer mode</b>.</li>
-          <li>Click <b>Load unpacked</b> and choose the ApplyPilot extension folder (button below).</li>
-          <li>Pin the ApplyPilot icon, open it, and enter the pairing code above.</li>
+          <li>Click <b>Load unpacked</b> and choose the Offerglide extension folder (button below).</li>
+          <li>Pin the Offerglide icon, open it, and enter the pairing code above.</li>
           <li>Open a job application page, click the icon, review, and confirm to fill.</li>
         </ol>
         <div className="row"><Button icon={FolderOpen} disabled={!st.folderReady} onClick={() => app.run('extension:openFolder')}>Open extension folder</Button>{!st.folderReady && <span className="small dim">The extension folder was not found next to the app.</span>}</div>
@@ -575,7 +575,7 @@ export default function Settings({ params }) {
   const Comp = { general: General, sources: Sources, ai: AI, companies: Companies, network: Network, cloud: Cloud, extension: Extension, plan: Plan, data: Data }[tab];
   return (
     <div className="page">
-      <div className="page-head"><div><h1>Settings</h1><p>Tune how ApplyPilot searches and applies.</p></div></div>
+      <div className="page-head"><div><h1>Settings</h1><p>Tune how Offerglide searches and applies.</p></div></div>
       <div className="split">
         <div className="sticky side-list">{TABS.map((t) => <button key={t.id} className={tab === t.id ? 'on' : ''} onClick={() => setTab(t.id)}><t.icon size={15} />{t.label}</button>)}</div>
         <motion.div key={tab} initial={{ opacity: 0, x: 10 }} animate={{ opacity: 1, x: 0 }} className="card pad" style={{ padding: 26 }}><Comp /></motion.div>

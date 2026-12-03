@@ -1,4 +1,4 @@
-# ApplyPilot Cloud (`web/`)
+# Offerglide Cloud (`web/`)
 
 One Node 24 process that serves the **zero-knowledge sync + job-search API** (`web/server`) and the built
 **mobile PWA** (`web/client/dist`). The binding API and security spec is [`docs/CLOUD.md`](../docs/CLOUD.md);
@@ -54,7 +54,7 @@ $env:LIVE=1; npm test                 # same, PowerShell
 | `PORT` | `8787` | |
 | `APP_ORIGIN` | `http://localhost:5174` (dev only) | Exact browser origin. **Required and must be https in production.** Used for the Origin check. |
 | `GOOGLE_CLIENT_ID` | (empty) | OAuth Web client ID. Empty disables Google sign-in (503). |
-| `DATABASE_PATH` | `web/server/data/applypilot.db` | Docker: `/data/applypilot.db` on a persistent volume. |
+| `DATABASE_PATH` | `web/server/data/offerglide.db` | Docker: `/data/offerglide.db` on a persistent volume. |
 | `NODE_ENV` | | `production` enables HSTS and `upgrade-insecure-requests`, and forbids dev login. `npm start` sets it. |
 | `AP_DEV_LOGIN` | | `1` enables `POST /api/auth/dev` outside production only. |
 | `TRUST_PROXY` | `1` in production, else `0` | Reverse-proxy hops to trust for client IPs (rate limiting). |
@@ -66,7 +66,7 @@ $env:LIVE=1; npm test                 # same, PowerShell
 2. **APIs & Services → OAuth consent screen**: choose External and fill in the app name, support email and
    privacy policy URL. Only the basic scopes (`openid`, `email`, `profile`) are used.
 3. **APIs & Services → Credentials → Create credentials → OAuth client ID**, application type **Web application**.
-4. **Authorized JavaScript origins**: add your `APP_ORIGIN` (e.g. `https://app.applypilot.app`). For local
+4. **Authorized JavaScript origins**: add your `APP_ORIGIN` (e.g. `https://app.offerglide.com`). For local
    testing with Google, also add `http://localhost:5174` and `http://localhost`.
    No redirect URIs are needed: the PWA uses the Google Identity Services popup/One Tap and posts the ID token
    to `POST /api/auth/google`.
@@ -87,9 +87,9 @@ The build context is the repository root, because the server reuses `electron/co
 
 ```bash
 cp web/.dockerignore web/Dockerfile.dockerignore   # Docker applies <Dockerfile>.dockerignore for this context
-docker build -f web/Dockerfile -t applypilot-cloud .
-docker run -p 8787:8787 -v applypilot-data:/data \
-  -e APP_ORIGIN=https://app.example.com -e GOOGLE_CLIENT_ID=xxx.apps.googleusercontent.com applypilot-cloud
+docker build -f web/Dockerfile -t offerglide-cloud .
+docker run -p 8787:8787 -v offerglide-data:/data \
+  -e APP_ORIGIN=https://app.example.com -e GOOGLE_CLIENT_ID=xxx.apps.googleusercontent.com offerglide-cloud
 ```
 
 The image runs as the non-root `node` user and keeps the database on the `/data` volume. Put it behind a
@@ -104,7 +104,7 @@ and `GOOGLE_CLIENT_ID` in the dashboard. The 1 GB disk is mounted at `/data`, an
 
 ```bash
 fly launch --no-deploy --copy-config --config web/fly.toml      # or edit `app` in fly.toml first
-fly volumes create applypilot_data --size 1 --config web/fly.toml
+fly volumes create offerglide_data --size 1 --config web/fly.toml
 fly secrets set APP_ORIGIN=https://<app>.fly.dev GOOGLE_CLIENT_ID=... --config web/fly.toml
 fly deploy . --config web/fly.toml
 ```

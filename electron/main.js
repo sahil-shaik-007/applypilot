@@ -21,11 +21,16 @@ let cloud = null;
 let bridge = null; // local bridge for the browser extension (127.0.0.1 only)
 const PROFILE_SCHEMA = require('./data/profile-schema.json');
 
-// Allows isolated test profiles: APPLYPILOT_USER_DATA=C:\tmp\ap electron . (macOS: APPLYPILOT_USER_DATA=/tmp/ap)
-if (process.env.APPLYPILOT_USER_DATA) app.setPath('userData', process.env.APPLYPILOT_USER_DATA);
+// Allows isolated test profiles: OFFERGLIDE_USER_DATA=C:\tmp\ap electron . (macOS: OFFERGLIDE_USER_DATA=/tmp/ap)
+if (process.env.OFFERGLIDE_USER_DATA) app.setPath('userData', process.env.OFFERGLIDE_USER_DATA);
+else {
+  // The product was renamed ApplyPilot -> Offerglide: move the old per-user folder once, before anything touches userData.
+  const mig = require('./userDataMigration').migrateUserData({ appData: app.getPath('appData'), fs, log: (m) => console.log(`[userData] ${m}`) });
+  if (mig.action === 'fallback') app.setPath('userData', mig.userData);
+}
 
 if (!app.requestSingleInstanceLock()) { app.quit(); process.exit(0); }
-app.setAppUserModelId('com.applypilot.desktop');
+app.setAppUserModelId('com.offerglide.desktop');
 
 let win = null;
 let tray = null;
@@ -43,14 +48,18 @@ const getIcon = () => { if (!appIcon) { appIcon = nativeImage.createFromPath(ico
 function enc(v) {
   if (!v) return '';
   if (safeStorage.isEncryptionAvailable()) return `enc:${safeStorage.encryptString(v).toString('base64')}`;
-  throw new Error('This computer has no secure key storage (OS keychain), so ApplyPilot will not save API keys in plain text. Set up your system keyring and restart ApplyPilot.');
+  throw new Error('This computer has no secure key storage (OS keychain), so Offerglide will not save API keys in plain text. Set up your system keyring and restart Offerglide.');
 }
 function dec(v) {
   if (!v) return '';
   try {
     if (v.startsWith('enc:')) return safeStorage.decryptString(Buffer.from(v.slice(4), 'base64'));
     if (v.startsWith('b64:')) return Buffer.from(v.slice(4), 'base64').toString('utf8');
-  } catch { return ''; }
+  } catch (e) {
+    // e.g. the OS keychain item that held the key was created under the old app name: treat the key as missing so the user re-enters it.
+    if (!dec.warned) { dec.warned = true; logToFile('warn', 'A saved API key could not be decrypted (the secure-storage key changed) — please re-enter it in Settings.'); }
+    return '';
+  }
   return v;
 }
 function getSettings() {
@@ -100,7 +109,7 @@ function getEngine() {
       getSettings: () => {
         const s = getSettings();
         // Always visible: review/assisted tabs must be seen by the user. (Hidden only for automated tests.)
-        return { browserChannel: s.browserChannel, browserPath: s.browserPath, headless: process.env.APPLYPILOT_HEADLESS === '1', maxParallelBrowsers: Math.min(s.maxParallelBrowsers, getPlan().parallelBrowsers), humanDelays: s.humanDelays, slowMo: 0 };
+        return { browserChannel: s.browserChannel, browserPath: s.browserPath, headless: process.env.OFFERGLIDE_HEADLESS === '1', maxParallelBrowsers: Math.min(s.maxParallelBrowsers, getPlan().parallelBrowsers), humanDelays: s.humanDelays, slowMo: 0 };
       },
       log: (m) => { console.log('[engine]', m); logToFile('info', `[engine] ${m}`); },
     });
@@ -122,8 +131,8 @@ function logToFile(level, msg) {
   try {
     const dir = path.join(app.getPath('userData'), 'logs');
     fs.mkdirSync(dir, { recursive: true });
-    const file = path.join(dir, 'applypilot.log');
-    if (fs.existsSync(file) && fs.statSync(file).size > 2 * 1024 * 1024) fs.renameSync(file, path.join(dir, 'applypilot.1.log'));
+    const file = path.join(dir, 'offerglide.log');
+    if (fs.existsSync(file) && fs.statSync(file).size > 2 * 1024 * 1024) fs.renameSync(file, path.join(dir, 'offerglide.1.log'));
     fs.appendFileSync(file, line + '\n');
   } catch { /* logging must never crash the app */ }
 }
@@ -134,9 +143,9 @@ function safeOpenExternal(url) {
   if (!isSafeExternalUrl(url)) throw new Error('Only web (http/https) and email links can be opened.');
   return shell.openExternal(String(url));
 }
-// Opens a file ApplyPilot itself stored (resumes, screenshots, tailored PDFs, backups) — nothing outside userData.
+// Opens a file Offerglide itself stored (resumes, screenshots, tailored PDFs, backups) — nothing outside userData.
 function openOwnFile(p) {
-  if (!p || !isInside(app.getPath('userData'), p)) throw new Error('ApplyPilot only opens files in its own data folder.');
+  if (!p || !isInside(app.getPath('userData'), p)) throw new Error('Offerglide only opens files in its own data folder.');
   return shell.openPath(String(p));
 }
 
@@ -157,7 +166,7 @@ function createWindow() {
     minHeight: windowFit.MIN.height,
     backgroundColor: '#0a0a0a',
     show: false,
-    title: 'ApplyPilot',
+    title: 'Offerglide',
     icon: getIcon(),
     // The native window controls draw on top of the page: macOS traffic lights top-left, the
     // Windows/Linux overlay top-right. src/styles.css keeps content out of both (data-platform).
@@ -197,7 +206,7 @@ function createWindow() {
       e.preventDefault();
       win.hide();
       if (!store.settings.get().trayHintShown) {
-        notify('ApplyPilot is still running', 'Your campaigns keep applying in the background. Right-click the tray icon to quit.');
+        notify('Offerglide is still running', 'Your campaigns keep applying in the background. Right-click the tray icon to quit.');
         store.settings.update((s) => { s.trayHintShown = true; });
       }
     }
@@ -208,9 +217,9 @@ function createTray() {
   const icon = getIcon();
   if (!icon) return;
   tray = new Tray(icon.resize({ width: 16, height: 16 }));
-  tray.setToolTip('ApplyPilot');
+  tray.setToolTip('Offerglide');
   tray.setContextMenu(Menu.buildFromTemplate([
-    { label: 'Open ApplyPilot', click: showWindow },
+    { label: 'Open Offerglide', click: showWindow },
     { label: 'Pause all campaigns', click: () => manager.stopAll() },
     { type: 'separator' },
     { label: 'Quit', click: () => { quitting = true; app.quit(); } },
@@ -439,7 +448,7 @@ function registerIpc() {
   });
   handle('jobs:list', (filter) => jobsForUi(filter));
   handle('jobs:get', (id) => store.jobs.get().items[id] || null);
-  // Market salary range for similar roles, computed locally from every job ApplyPilot has seen.
+  // Market salary range for similar roles, computed locally from every job Offerglide has seen.
   handle('insights:salary', (jobId) => {
     const all = store.jobs.get().items;
     const job = all[jobId] || (store.applications.get().items.find((a) => a.jobId === jobId) || {}).job;
@@ -481,7 +490,7 @@ function registerIpc() {
     let app = apps.find((a) => a.jobId === jobId && manager.appProfileId(a) === owner.id);
     const resume = manager.resumeFor(owner.id, { resumeId: opts.resumeId, job });
     if (!resume) throw new Error('Upload a resume first (Resumes tab).');
-    if (isCurrentEmployer(job, owner.values || {})) throw new Error(`${job.company} is where ${owner.id === 'main' ? 'you' : owner.label} work${owner.id === 'main' ? '' : 's'} today, so ApplyPilot won't apply there. Change this in Profile → work history if that's out of date.`);
+    if (isCurrentEmployer(job, owner.values || {})) throw new Error(`${job.company} is where ${owner.id === 'main' ? 'you' : owner.label} work${owner.id === 'main' ? '' : 's'} today, so Offerglide won't apply there. Change this in Profile → work history if that's out of date.`);
     if (!app) {
       // The stored match was scored for the main profile; score it for the profile that is applying.
       const match = owner.id === 'main' ? job.match : scoreJob(job, { resumeText: resume.text || '', profile: owner.values || {}, campaign: { roles: [job.title] } });
@@ -675,12 +684,12 @@ function registerIpc() {
       const { autoUpdater } = require('electron-updater');
       const r = await autoUpdater.checkForUpdates();
       const latest = r && r.updateInfo ? r.updateInfo.version : null;
-      if (latest && latest !== app.getVersion()) return { status: 'available', version: latest, message: `Version ${latest} is downloading — it installs when you restart ApplyPilot.` };
+      if (latest && latest !== app.getVersion()) return { status: 'available', version: latest, message: `Version ${latest} is downloading — it installs when you restart Offerglide.` };
       return { status: 'latest', version: app.getVersion(), message: `You're on the latest version (${app.getVersion()}).` };
     } catch (e) { logToFile('warn', `update check failed: ${e.message}`); return { status: 'error', message: 'Could not check for updates right now.' }; }
   });
   handle('app:exportDiagnostics', async () => {
-    const r = await dialog.showSaveDialog(win, { title: 'Save diagnostics for support', defaultPath: `applypilot-diagnostics-${new Date().toISOString().slice(0, 10)}.json`, filters: [{ name: 'JSON', extensions: ['json'] }] });
+    const r = await dialog.showSaveDialog(win, { title: 'Save diagnostics for support', defaultPath: `offerglide-diagnostics-${new Date().toISOString().slice(0, 10)}.json`, filters: [{ name: 'JSON', extensions: ['json'] }] });
     if (r.canceled) return false;
     const s = store.settings.get();
     const counts = { resumes: store.resumes.get().items.length, campaigns: store.campaigns.get().items.length, applications: store.applications.get().items.length, qa: store.qa.get().items.length, jobsCached: Object.keys(store.jobs.get().items).length };
@@ -705,7 +714,7 @@ function registerIpc() {
     const end = new Date(start.getTime() + 60 * 60000);
     const fmt = (d) => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
     const esc = (t) => String(t || '').replace(/[\\;,]/g, (c) => `\\${c}`).replace(/\n/g, '\\n');
-    const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//ApplyPilot//EN', 'BEGIN:VEVENT', `UID:${a.id}@applypilot`, `DTSTAMP:${fmt(new Date())}`, `DTSTART:${fmt(start)}`, `DTEND:${fmt(end)}`,
+    const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Offerglide//EN', 'BEGIN:VEVENT', `UID:${a.id}@offerglide`, `DTSTAMP:${fmt(new Date())}`, `DTSTART:${fmt(start)}`, `DTEND:${fmt(end)}`,
       `SUMMARY:${esc(`Interview: ${a.job.title} at ${a.job.company}`)}`, `DESCRIPTION:${esc(`${a.job.applyUrl || a.job.url || ''}\n${a.notes || ''}`)}`,
       'BEGIN:VALARM', 'TRIGGER:-PT60M', 'ACTION:DISPLAY', 'DESCRIPTION:Interview in 1 hour', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
     const r = await dialog.showSaveDialog(win, { title: 'Save interview to calendar', defaultPath: `interview-${(a.job.company || 'company').replace(/[^\w-]+/g, '_')}.ics`, filters: [{ name: 'Calendar', extensions: ['ics'] }] });
@@ -753,7 +762,7 @@ function registerIpc() {
     return { count: jobs.length, jobs: jobsForUi({ ids: jobs.map((j) => j.id) }), pages: store.careerPages.get().items.map(cpPublic) };
   });
   handle('activity:clear', () => { store.activity.update((d) => { d.items = []; }); return true; });
-  // Privacy: wipe every ApplyPilot file on this PC (profile, resumes, applications, keys, browser profile) and restart fresh.
+  // Privacy: wipe every Offerglide file on this PC (profile, resumes, applications, keys, browser profile) and restart fresh.
   handle('data:reset', async () => {
     manager.stopAll();
     try { if (engine && engine.close) await engine.close(); } catch {}
@@ -901,7 +910,7 @@ ${p.linkedin}` : ''}`;
   handle('shell:openPath', (p) => openOwnFile(p));
 
   handle('data:export', async () => {
-    const r = await dialog.showSaveDialog(win, { title: 'Export ApplyPilot backup', defaultPath: `applypilot-backup-${new Date().toISOString().slice(0, 10)}.json`, filters: [{ name: 'JSON', extensions: ['json'] }] });
+    const r = await dialog.showSaveDialog(win, { title: 'Export Offerglide backup', defaultPath: `offerglide-backup-${new Date().toISOString().slice(0, 10)}.json`, filters: [{ name: 'JSON', extensions: ['json'] }] });
     if (r.canceled) return false;
     const data = { version: 1, exportedAt: new Date().toISOString(), profile: store.profile.get(), campaigns: store.campaigns.get(), applications: store.applications.get(), qa: store.qa.get(), resumes: store.resumes.get().items.map(({ path: p, ...x }) => x) };
     fs.writeFileSync(r.filePath, JSON.stringify(data, null, 1));
@@ -940,13 +949,13 @@ function digestTick() {
   store.settings.update((x) => { x.lastDigest = today; });
   if (!fresh && !needs && !follow && !pendingQ) return;
   const parts = [fresh && `${fresh} new match${fresh > 1 ? 'es' : ''}`, needs && `${needs} form${needs > 1 ? 's' : ''} ready to submit`, follow && `${follow} follow-up${follow > 1 ? 's' : ''} due`, pendingQ && `${pendingQ} question${pendingQ > 1 ? 's' : ''} to answer`].filter(Boolean);
-  notify('Your ApplyPilot morning digest', parts.join(' · '));
+  notify('Your Offerglide morning digest', parts.join(' · '));
 }
 
 function followUpTick() {
   const due = store.applications.get().items.filter((a) => a.status === 'applied' && a.followUpAt && new Date(a.followUpAt) < new Date() && !a.followUpNotified);
   if (!due.length) return;
-  notify('Time to follow up', `${due.length} application${due.length > 1 ? 's' : ''} had no response for a week. Open ApplyPilot to send a quick follow-up.`);
+  notify('Time to follow up', `${due.length} application${due.length > 1 ? 's' : ''} had no response for a week. Open Offerglide to send a quick follow-up.`);
   store.applications.update((d) => d.items.forEach((a) => { if (due.some((x) => x.id === a.id)) a.followUpNotified = true; }));
   emit('followups', due.map((a) => a.id));
 }
@@ -960,7 +969,7 @@ app.whenReady().then(() => {
   manager.recoverInterrupted();
   // Haiku 4.5 was the old "cheapest" choice in Settings; move saved settings to its successor.
   if (store.settings.get().aiModel === 'claude-haiku-4-5') store.settings.update((x) => { x.aiModel = 'claude-haiku-5-5'; });
-  cloud = new CloudSync({ store, manager, emit, notify, encrypt: enc, decrypt: dec, log: (m) => logToFile('info', `[cloud] ${m}`), deviceName: `ApplyPilot desktop — ${os.hostname()}` });
+  cloud = new CloudSync({ store, manager, emit, notify, encrypt: enc, decrypt: dec, log: (m) => logToFile('info', `[cloud] ${m}`), deviceName: `Offerglide desktop — ${os.hostname()}` });
   cloud.start();
   setTimeout(() => cloud.syncNow().catch(() => {}), 8000);
   registerIpc();

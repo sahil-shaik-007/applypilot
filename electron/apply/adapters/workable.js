@@ -63,7 +63,7 @@ function clearWorkableDraft() {
   } catch (e) { /* storage blocked: nothing to clear */ }
 }
 
-// True when the resume card shown on the page is the file ApplyPilot is uploading. The page shows the
+// True when the resume card shown on the page is the file Offerglide is uploading. The page shows the
 // original file name (e.g. "Sahul_Resume.pdf"), not the stored copy's id-based name.
 async function resumeShown(frame, resume) {
   const base = (resume && resume.fileName) || path.basename(resume.path || '');

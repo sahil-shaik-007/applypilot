@@ -1,23 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="160 160 704 704" width="704" height="704">
-  <title>ApplyPilot mark</title>
-  <!-- Mark only (transparent background) for dark UIs: indigo→cyan gradient with a soft glow. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="146 116 776 776" width="776" height="776">
+  <title>Offerglide mark</title>
+  <!-- Mark only (transparent background) for dark UIs: indigo→cyan ring, its trail fading in, soft glow. -->
   <defs>
-    <linearGradient id="lite" x1="0" y1="1" x2="1" y2="0">
-      <stop offset="0" stop-color="#6366f1"/><stop offset=".6" stop-color="#8b9cff"/><stop offset="1" stop-color="#7ce8ff"/>
+    <linearGradient id="ring" gradientUnits="userSpaceOnUse" x1="380" y1="760" x2="820" y2="250">
+      <stop offset="0" stop-color="#6366f1"/><stop offset=".55" stop-color="#8b9cff"/><stop offset="1" stop-color="#7ce8ff"/>
     </linearGradient>
-    <linearGradient id="dark" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#4f46e5"/><stop offset="1" stop-color="#262070"/>
+    <linearGradient id="trail" gradientUnits="userSpaceOnUse" x1="150" y1="0" x2="596" y2="0">
+      <stop offset="0" stop-color="#6366f1" stop-opacity="0"/><stop offset=".5" stop-color="#6b70f3" stop-opacity=".75"/><stop offset="1" stop-color="#7379f6"/>
     </linearGradient>
-    <linearGradient id="stroke" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#5b5ff0"/><stop offset="1" stop-color="#4338ca"/>
-    </linearGradient>
-    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="26"/></filter>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="20"/></filter>
   </defs>
-  <g filter="url(#glow)" opacity=".5">
-    <path d="M254 550 L 416 700" stroke="#6366f1" stroke-width="96" stroke-linecap="round"/>
-    <polygon points="812,226 330,640 474,664" fill="#7c8cff"/>
-  </g>
-  <path d="M254 550 L 416 700" stroke="url(#stroke)" stroke-width="96" stroke-linecap="round"/>
-  <polygon points="812,226 330,640 474,664" fill="url(#lite)"/>
-  <polygon points="812,226 474,664 486,780" fill="url(#dark)"/>
+  <path d="M346 500a250 250 0 1 0 500 0a250 250 0 1 0 -500 0ZM466 488a146 146 0 1 1 292 0a146 146 0 1 1 -292 0Z" fill-rule="evenodd" fill="#6366f1" filter="url(#glow)" opacity=".5"/>
+  <path d="M149.8 759C226.6 744.3 298.1 711.3 371.5 685.7C444.4 660.4 519.8 645.1 595.9 633.1L596.1 750C525.2 738.7 453.9 731.6 382.1 736.4C304.8 741.8 227 751.9 150.2 761Z" fill="url(#trail)"/>
+  <path d="M346 500a250 250 0 1 0 500 0a250 250 0 1 0 -500 0ZM466 488a146 146 0 1 1 292 0a146 146 0 1 1 -292 0Z" fill-rule="evenodd" fill="url(#ring)"/>
 </svg>

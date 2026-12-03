@@ -42,7 +42,7 @@ function signKey(privateKeyPem, payload) {
 }
 
 // ---- Online keys sold through Dodo Payments (public license endpoints, no secret needed) ----
-const DODO_BASE = process.env.APPLYPILOT_DODO_BASE || 'https://live.dodopayments.com';
+const DODO_BASE = process.env.OFFERGLIDE_DODO_BASE || 'https://live.dodopayments.com';
 const OFFLINE_GRACE_DAYS = 14;
 
 function planFromProductName(name = '') {
@@ -71,7 +71,7 @@ async function activate(key, deviceName) {
     if (!v.valid) throw new Error(v.error);
     return { key, provider: 'offline' };
   }
-  const r = await dodo('/licenses/activate', { license_key: key, name: deviceName || 'ApplyPilot device' });
+  const r = await dodo('/licenses/activate', { license_key: key, name: deviceName || 'Offerglide device' });
   if (r.status === 404) throw new Error('License key not found.');
   if (r.status === 403) throw new Error('This license key is not active (expired, refunded or disabled).');
   if (r.status === 422) throw new Error('Device limit reached for this key. Deactivate it on another PC or contact support.');

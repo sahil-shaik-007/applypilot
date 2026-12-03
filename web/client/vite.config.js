@@ -10,7 +10,7 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 // @capacitor/background-runner loads `public/<src>` ("runners/background.js", capacitor.config.json) from the
 // native bundle, so the runner must sit in dist/ before `npx cap sync`. Vite empties dist on every build.
 const backgroundRunner = () => ({
-  name: 'applypilot-background-runner',
+  name: 'offerglide-background-runner',
   apply: 'build',
   closeBundle() {
     const out = path.resolve(here, 'dist/runners');
@@ -25,21 +25,21 @@ const backgroundRunner = () => ({
 // Set AP_SKIP_EXTENSION_ZIP=1 to build without it on purpose.
 const extensionZip = () => {
   const pkg = () => createRequire(import.meta.url)('../../extension/tools/package.js');
-  const devBuild = () => { try { return pkg().main({ release: false }); } catch (e) { console.warn(`[applypilot] extension zip not built: ${e.message}`); return null; } };
+  const devBuild = () => { try { return pkg().main({ release: false }); } catch (e) { console.warn(`[offerglide] extension zip not built: ${e.message}`); return null; } };
   return {
-    name: 'applypilot-extension-zip',
+    name: 'offerglide-extension-zip',
     closeBundle() {
-      if (process.env.AP_SKIP_EXTENSION_ZIP === '1') { console.warn('[applypilot] AP_SKIP_EXTENSION_ZIP=1: dist has no applypilot-extension.zip'); return; }
+      if (process.env.AP_SKIP_EXTENSION_ZIP === '1') { console.warn('[offerglide] AP_SKIP_EXTENSION_ZIP=1: dist has no offerglide-extension.zip'); return; }
       let z;
-      try { z = pkg().main({ release: true }); } catch (e) { throw new Error(`[applypilot] extension zip could not be built: ${e.message}`); }
-      fs.copyFileSync(z, path.resolve(here, 'dist/applypilot-extension.zip'));
+      try { z = pkg().main({ release: true }); } catch (e) { throw new Error(`[offerglide] extension zip could not be built: ${e.message}`); }
+      fs.copyFileSync(z, path.resolve(here, 'dist/offerglide-extension.zip'));
     },
     configureServer(server) {
-      server.middlewares.use('/applypilot-extension.zip', (req, res, next) => {
+      server.middlewares.use('/offerglide-extension.zip', (req, res, next) => {
         const z = devBuild();
         if (!z) return next();
         res.setHeader('Content-Type', 'application/zip');
-        res.setHeader('Content-Disposition', 'attachment; filename="applypilot-extension.zip"');
+        res.setHeader('Content-Disposition', 'attachment; filename="offerglide-extension.zip"');
         fs.createReadStream(z).pipe(res);
       });
     },

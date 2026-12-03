@@ -186,7 +186,7 @@ class CampaignManager {
     let n = 0;
     for (const a of this.store.applications.get().items) {
       if (a.status === 'in-progress' && !this.applying.has(a.id)) {
-        this.patchApp(a.id, { status: 'failed', pendingSubmitUntil: null }, { type: 'error', message: 'Interrupted when ApplyPilot closed — retry it when you are ready' });
+        this.patchApp(a.id, { status: 'failed', pendingSubmitUntil: null }, { type: 'error', message: 'Interrupted when Offerglide closed — retry it when you are ready' });
         n++;
       }
     }
@@ -649,7 +649,7 @@ class CampaignManager {
     if (!secs) return Promise.resolve(true);
     const until = new Date(Date.now() + secs * 1000).toISOString();
     this.patchApp(appId, { pendingSubmitUntil: until }, { type: 'step', message: `Submitting in ${secs}s — you can hold it` });
-    this.notify('About to submit an application', `${job.title} at ${job.company} in ${secs}s — open ApplyPilot to hold it`);
+    this.notify('About to submit an application', `${job.title} at ${job.company} in ${secs}s — open Offerglide to hold it`);
     return new Promise((resolve) => {
       const done = (ok) => { clearTimeout(t); this.pendingSubmits.delete(appId); this.patchApp(appId, { pendingSubmitUntil: null }); resolve(ok); };
       const t = setTimeout(() => done(true), secs * 1000);

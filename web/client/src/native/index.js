@@ -1,4 +1,4 @@
-// ApplyPilot native bridge (Capacitor 8). Contract: docs/MOBILE.md, "Contract: web/client/src/native/index.js".
+// Offerglide native bridge (Capacitor 8). Contract: docs/MOBILE.md, "Contract: web/client/src/native/index.js".
 // Every export is safe in a plain browser (PWA) and falls back to a web behaviour or a no-op there.
 import { Capacitor } from '@capacitor/core';
 import { App } from '@capacitor/app';
@@ -23,7 +23,7 @@ export function apiBase() { return _apiBase(); }
 export async function authHeaders() { return _authHeaders(); }
 export async function applyInApp(opts) { return _applyInApp(opts); }
 
-const RUNNER_LABEL = 'com.applypilot.app.check';
+const RUNNER_LABEL = 'com.offerglide.app.check';
 const randId = () => (crypto.getRandomValues(new Uint32Array(1))[0] % 2000000000) + 1;
 const swallow = (p) => Promise.resolve(p).catch(() => undefined);
 
@@ -50,7 +50,7 @@ export function initNative() {
   return inited;
 }
 
-// ---------------------------------------------------------------- share intents ("Share to ApplyPilot")
+// ---------------------------------------------------------------- share intents ("Share to Offerglide")
 function deliverIncoming(raw) {
   const item = parseIncoming(raw);
   if (!item) return;
@@ -62,11 +62,11 @@ function captureWebShare() {
   try {
     const p = new URLSearchParams(window.location.search);
     const url = p.get('share_url') || p.get('url'); const text = p.get('share_text') || p.get('text') || '';
-    if (url || text) deliverIncoming(`applypilot://share?url=${encodeURIComponent(url || '')}&text=${encodeURIComponent(text)}`);
+    if (url || text) deliverIncoming(`offerglide://share?url=${encodeURIComponent(url || '')}&text=${encodeURIComponent(text)}`);
   } catch { /* */ }
 }
 export const share = {
-  /** fn({ url, text }) for each "Share to ApplyPilot" (queued ones from a cold start are delivered first). */
+  /** fn({ url, text }) for each "Share to Offerglide" (queued ones from a cold start are delivered first). */
   onIncoming(fn) {
     if (typeof fn !== 'function') return () => {};
     incoming.fns.add(fn);

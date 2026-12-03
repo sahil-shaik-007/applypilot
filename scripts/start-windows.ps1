@@ -3,14 +3,19 @@ $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue' # the progress bar makes Invoke-WebRequest very slow on Windows PowerShell 5
 $Root = Split-Path -Parent $PSScriptRoot
 $MinMajor = 24
-$LocalNode = Join-Path $env:LOCALAPPDATA 'ApplyPilot\node'
+$LocalNode = Join-Path $env:LOCALAPPDATA 'Offerglide\node'
+# Before the product rename this lived under ...\ApplyPilot\node; move it once so Node.js is not downloaded again.
+$OldLocalNode = Join-Path $env:LOCALAPPDATA 'ApplyPilot\node'
+if ((Test-Path $OldLocalNode) -and -not (Test-Path $LocalNode)) {
+  try { New-Item -ItemType Directory -Path (Split-Path $LocalNode) -Force | Out-Null; Move-Item $OldLocalNode $LocalNode } catch { }
+}
 
 function Get-NodeMajor($exe) {
   try { return [int](& $exe -p "process.versions.node.split('.')[0]") } catch { return 0 }
 }
 
 $found = Get-Command node -ErrorAction SilentlyContinue
-$candidates = @($env:APPLYPILOT_NODE, $(if ($found) { $found.Source }), (Join-Path $LocalNode 'node.exe')) | Where-Object { $_ -and (Test-Path $_) }
+$candidates = @($env:OFFERGLIDE_NODE, $(if ($found) { $found.Source }), (Join-Path $LocalNode 'node.exe')) | Where-Object { $_ -and (Test-Path $_) }
 $node = $candidates | Where-Object { (Get-NodeMajor $_) -ge $MinMajor } | Select-Object -First 1
 
 if (-not $node) {
@@ -18,7 +23,7 @@ if (-not $node) {
   Write-Host "Node.js $MinMajor+ was not found. Installing it for this user in $LocalNode (one time, no admin rights)..."
   [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
   $base = "https://nodejs.org/dist/latest-v$MinMajor.x"
-  $tmp = Join-Path ([IO.Path]::GetTempPath()) ("applypilot-node-" + [guid]::NewGuid())
+  $tmp = Join-Path ([IO.Path]::GetTempPath()) ("offerglide-node-" + [guid]::NewGuid())
   New-Item -ItemType Directory -Path $tmp | Out-Null
   try {
     $sums = [string](Invoke-WebRequest "$base/SHASUMS256.txt" -UseBasicParsing).Content

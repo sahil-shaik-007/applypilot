@@ -25,7 +25,7 @@ for (const a of Object.values(ADAPTERS)) {
   a.submit = async () => { throw new Error('SAFETY: submit() was called during a dry run'); };
 }
 
-const OUT = path.join(os.tmpdir(), 'applypilot-dryrun');
+const OUT = path.join(os.tmpdir(), 'offerglide-dryrun');
 fs.mkdirSync(OUT, { recursive: true });
 
 function makePdf(file) {

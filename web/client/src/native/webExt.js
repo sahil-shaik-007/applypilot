@@ -1,4 +1,4 @@
-// "Apply in browser": the ApplyPilot extension is the web app's native layer on desktop Chrome/Edge.
+// "Apply in browser": the Offerglide extension is the web app's native layer on desktop Chrome/Edge.
 // This module is the page side of the protocol in docs/WEB-BRIDGE.md. It never touches another site: it only
 // talks (window.postMessage) to the extension's content script on THIS origin, which opens the job's page in
 // a new tab, injects the auto-fill engine and streams events back. Same contract as native applyInApp().
@@ -79,7 +79,7 @@ export async function applyInBrowser(opts = {}) {
   if (!isHttpUrl(startUrl)) return { ...base, message: 'This job has no application link.' };
   const el = eligibility(job, profile || {});
   if (el.scam.length || (!el.ok && !ignoreEligibility)) { emit('blocked', el.blockers.join('; '), el); return { ...base, status: 'blocked', blockers: el.blockers, message: el.blockers.join('; ') }; }
-  if (!extReady() && !(await detectExtension())) return { ...base, status: 'failed', message: 'The ApplyPilot browser extension is not connected. Install it and allow it on this address (Settings → Browser helper).' };
+  if (!extReady() && !(await detectExtension())) return { ...base, status: 'failed', message: 'The Offerglide browser extension is not connected. Install it and allow it on this address (Settings → Browser helper).' };
 
   const target = resolveApplyUrl(job);
   const allowedSites = [...new Set([siteOf(startUrl), siteOf(target), siteOf(job.url || ''), siteOf(job.applyUrl || ''), ...ATS_SITES].filter(Boolean))];

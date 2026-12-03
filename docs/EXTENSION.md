@@ -1,7 +1,7 @@
 # Browser extension
 
-The ApplyPilot extension fills job application forms in your own Chrome or Edge, using the profile and resume
-you keep in ApplyPilot. It is the quickest way to apply from your laptop browser.
+The Offerglide extension fills job application forms in your own Chrome or Edge, using the profile and resume
+you keep in Offerglide. It is the quickest way to apply from your laptop browser.
 
 ## What it does
 
@@ -19,15 +19,15 @@ The desktop app ships the extension. Open **Settings → Browser extension**.
 
 1. Open `chrome://extensions` (or `edge://extensions`) and turn on **Developer mode**.
 2. Click **Load unpacked** and choose the extension folder (the **Open extension folder** button opens it).
-3. Pin the ApplyPilot icon, open it and enter the six-digit pairing code shown in the app.
+3. Pin the Offerglide icon, open it and enter the six-digit pairing code shown in the app.
 4. On a job application page, click the icon, review the check, and confirm.
 
 ## Use with the web app
 
-The extension can also do the filling for the ApplyPilot web app on a desktop browser.
+The extension can also do the filling for the Offerglide web app on a desktop browser.
 
 1. Open the extension's options and, under **Web app**, add the address your web app is served from
-   (for example `https://applypilot.example.com`; `http://localhost` works for local use). Reload the web app tab.
+   (for example `https://offerglide.example.com`; `http://localhost` works for local use). Reload the web app tab.
 2. In the web app, press **Apply in browser** on a job. The job's page opens in a new tab and is filled with the
    profile, answers and resume the web app sends for that one application; progress and the result show up in the web
    app.
@@ -50,6 +50,6 @@ In review mode you always press Submit yourself. This needs no pairing with the 
 
 ## Troubleshooting
 
-- "Not running" in Settings: restart ApplyPilot. Another program may be using the ports above.
+- "Not running" in Settings: restart Offerglide. Another program may be using the ports above.
 - The popup says it is not paired: open Settings → Browser extension, get a new code, and pair again.
 - Fields left blank: the check lists them as missing; type a value in the popup or in the form.

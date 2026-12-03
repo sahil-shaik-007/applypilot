@@ -1,9 +1,9 @@
-# ApplyPilot Privacy Policy
+# Offerglide Privacy Policy
 
 _Last updated: 15 October 2026_
 
-ApplyPilot has two parts. The **Windows app** runs on your computer and needs no account. The optional **phone and
-web portal** (ApplyPilot Cloud) needs a Google sign-in and a small server. This policy covers both, and says clearly
+Offerglide has two parts. The **Windows app** runs on your computer and needs no account. The optional **phone and
+web portal** (Offerglide Cloud) needs a Google sign-in and a small server. This policy covers both, and says clearly
 which data goes where.
 
 ## The Windows app (no account needed)
@@ -12,7 +12,7 @@ which data goes where.
 receives your profile, resumes, applications, answers or API keys when you use the app on its own.
 
 **Where your data lives.** Your profile, resumes, job matches, applications, saved answers and settings are stored
-in the app's user-data folder: `%APPDATA%\ApplyPilot` on Windows, `~/Library/Application Support/ApplyPilot` when
+in the app's user-data folder: `%APPDATA%\Offerglide` on Windows, `~/Library/Application Support/Offerglide` when
 run on macOS. API keys are encrypted with the operating system's keychain (Windows DPAPI, macOS Keychain). The app
 keeps automatic backups of your data files in the `backups` folder inside it (the newest ten). "Delete all my data"
 removes the data, the backups, resumes and the app's browser profile.
@@ -44,18 +44,18 @@ key, your data cannot be recovered by us.
 **Deleting your data.** "Delete account" in Settings removes your account, encrypted records, files, saved
 searches and notification addresses from the server.
 
-## Who ApplyPilot talks to, and only when you use the feature
+## Who Offerglide talks to, and only when you use the feature
 
 - **Job sources** (for example Greenhouse, Lever, Ashby, Workable, Himalayas, Remote OK, Adzuna). Search terms and
   location are sent to fetch listings (from your PC in the Windows app, from our server for the portal).
-- **Employers' application forms.** When you apply, ApplyPilot fills the employer's form with the profile details
+- **Employers' application forms.** When you apply, Offerglide fills the employer's form with the profile details
   and resume you chose. The employer's privacy policy then applies.
 - **Anthropic (Claude)**, if you add your own API key. Your resume text, profile summary and the job description
   are sent to generate cover letters, tailoring or answers, under Anthropic's commercial terms. If you use a local
   model instead, data goes only to the address you enter.
 - **Google**, for sign-in.
 - **Dodo Payments**, if you buy a license. Activation sends your license key and a device name. Payment details
-  are handled by Dodo Payments, never by ApplyPilot.
+  are handled by Dodo Payments, never by Offerglide.
 
 ## Several profiles
 
@@ -64,11 +64,11 @@ permission. Each profile's details, resumes and answers are kept separately.
 
 ## Children
 
-ApplyPilot is not intended for anyone under 16.
+Offerglide is not intended for anyone under 16.
 
 ## Contact
 
-support@applypilot.app
+support@offerglide.com
 
 _This policy describes how the software behaves. Before you publish the portal, have it reviewed for the countries
 you operate in and host it at a public address (app stores require a link)._

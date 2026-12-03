@@ -1,4 +1,4 @@
-# Working on ApplyPilot
+# Working on Offerglide
 
 ## Setup
 
@@ -36,13 +36,13 @@ Requirements: Node 24+, Windows 10/11 or macOS, and Microsoft Edge or Google Chr
 
 - Use `scripts/apply-dryrun.js` (never submits). Do not submit test applications to real employers.
 - Respect job-source rate limits; connectors already cache and throttle.
-- Use an isolated profile so you never touch real user data: `APPLYPILOT_USER_DATA=C:\tmp\ap-test` on Windows, `APPLYPILOT_USER_DATA=/tmp/ap-test` on macOS.
+- Use an isolated profile so you never touch real user data: `OFFERGLIDE_USER_DATA=C:\tmp\ap-test` on Windows, `OFFERGLIDE_USER_DATA=/tmp/ap-test` on macOS.
 
 ## Release checklist (every change)
 
 1. `node scripts/e2e.js` — all checks green. Add checks for anything new: every add must have a matching remove/edit on every screen where it appears, including onboarding.
-2. `npm run dist`, then `node scripts/e2e.js --exe release/win-unpacked/ApplyPilot.exe --screenshots`.
-3. Update the installed app by running the new installer **over** the existing install: `release\ApplyPilot-Setup-<ver>.exe /S`. Don't run the uninstaller first: a full uninstall unpins ApplyPilot from the taskbar, while an in-place update keeps pins, shortcuts and user data.
+2. `npm run dist`, then `node scripts/e2e.js --exe release/win-unpacked/Offerglide.exe --screenshots`.
+3. Update the installed app by running the new installer **over** the existing install: `release\Offerglide-Setup-<ver>.exe /S`. Don't run the uninstaller first: a full uninstall unpins Offerglide from the taskbar, while an in-place update keeps pins, shortcuts and user data.
 4. Update `CHANGELOG.md`, docs and screenshots; commit and push.
 
 ## Building and releasing

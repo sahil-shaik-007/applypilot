@@ -119,7 +119,7 @@ describe('static PWA serving', () => {
   test('serves built client with SPA fallback and caching rules', async () => {
     const dist = fs.mkdtempSync(path.join(os.tmpdir(), 'ap-dist-'));
     fs.mkdirSync(path.join(dist, 'assets'));
-    fs.writeFileSync(path.join(dist, 'index.html'), '<!doctype html><title>ApplyPilot</title>');
+    fs.writeFileSync(path.join(dist, 'index.html'), '<!doctype html><title>Offerglide</title>');
     fs.writeFileSync(path.join(dist, 'assets', 'app-abc123.js'), 'console.log(1)');
     fs.writeFileSync(path.join(dist, 'sw.js'), '//sw');
     const t = await startTestServer({ overrides: { clientDist: dist } });
@@ -127,7 +127,7 @@ describe('static PWA serving', () => {
       const c = t.client();
       const deep = await c.get('/jobs/123?x=1');
       assert.equal(deep.status, 200);
-      assert.match(deep.buf.toString(), /ApplyPilot/);
+      assert.match(deep.buf.toString(), /Offerglide/);
       assert.equal(deep.headers.get('cache-control'), 'no-cache');
       assert.ok(deep.headers.get('content-security-policy'));
       const asset = await c.get('/assets/app-abc123.js');
@@ -135,7 +135,7 @@ describe('static PWA serving', () => {
       assert.equal((await c.get('/sw.js')).headers.get('cache-control'), 'no-cache');
       assert.equal((await c.get('/api/missing')).status, 404, 'API paths never fall back to index.html');
       assert.equal((await c.get('/assets/stale-old.js')).status, 404, 'a stale asset is a 404, not index.html');
-      assert.equal((await c.get('/applypilot-extension.zip')).status, 404, 'a missing file is a 404, not index.html');
+      assert.equal((await c.get('/offerglide-extension.zip')).status, 404, 'a missing file is a 404, not index.html');
     } finally { await t.stop(); fs.rmSync(dist, { recursive: true, force: true }); }
   });
 });

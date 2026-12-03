@@ -1,6 +1,6 @@
-# ApplyPilot Cloud: mobile website + encrypted sync
+# Offerglide Cloud: mobile website + encrypted sync
 
-The ApplyPilot website (`web/`) is a **mobile-first PWA**. People use it from their phone when their laptop isn't around: search jobs, review matches, apply from the phone with a quick-fill sheet, or **send jobs to the desktop app**, which fills them in when it's next online. Data syncs between devices through an **end-to-end encrypted (zero-knowledge) vault**.
+The Offerglide website (`web/`) is a **mobile-first PWA**. People use it from their phone when their laptop isn't around: search jobs, review matches, apply from the phone with a quick-fill sheet, or **send jobs to the desktop app**, which fills them in when it's next online. Data syncs between devices through an **end-to-end encrypted (zero-knowledge) vault**.
 
 ## Security model (strict by design)
 
@@ -23,7 +23,7 @@ The ApplyPilot website (`web/`) is a **mobile-first PWA**. People use it from th
 | CORS | Sent **only** for the Capacitor origins in `APP_NATIVE_ORIGINS` (default in production `capacitor://localhost, https://localhost`; in development `http://localhost` is added for the Android http scheme). Exact match, no credentials mode, methods `GET/POST/PUT/DELETE`, headers `Authorization, Content-Type` only (no `X-CSRF-Token`), preflight max-age 600 s. Other origins get no CORS headers (preflight 403). Cookies on requests from app origins are ignored. The web app is same-origin and unchanged. |
 | Watchlist (plaintext, opt-in) | See "Cloud watchlist" below. The **only** unencrypted user data: up to 10 normalized queries (role ≤ 200 chars, location ≤ 120, remote filter). It requires `consent: true` on every add. It is stored once per distinct query and shared by subscribers. It is deleted when the last subscriber removes it, on opt-out (`DELETE /api/watchlist`) and on account deletion, and it is included in export. |
 | Job history | `job_history` / `job_fingerprints` hold public job ids, a hash of company+title+location, and first/last-seen timestamps and counts. There are **no user ids and no queries**. Rows are purged after 365 days unseen. |
-| Push | Notifications carry **no content**: the title is "ApplyPilot" and the body is "N new matches — open ApplyPilot" (Web Push payloads are additionally E2E-encrypted to the browser, RFC 8291). Web Push endpoints must be `https`, default port, on an allow-listed push-service host (`PUSH_ENDPOINT_HOSTS`, an SSRF guard, re-checked at send time; redirects are not followed; 10 s timeout). Endpoints and device tokens are stored (needed to deliver), never logged and never exported. Each target is tied to the session or device that registered it, and is deleted with it, on sign-out everywhere, on account deletion, and on 404/410/unregistered responses. Max 10 targets per user and at most one "new matches" push per user per 30 min. VAPID keys are auto-generated into `<data dir>/vapid.json` (mode 0600, gitignored) if not supplied. FCM/APNs only run when configured. |
+| Push | Notifications carry **no content**: the title is "Offerglide" and the body is "N new matches — open Offerglide" (Web Push payloads are additionally E2E-encrypted to the browser, RFC 8291). Web Push endpoints must be `https`, default port, on an allow-listed push-service host (`PUSH_ENDPOINT_HOSTS`, an SSRF guard, re-checked at send time; redirects are not followed; 10 s timeout). Endpoints and device tokens are stored (needed to deliver), never logged and never exported. Each target is tied to the session or device that registered it, and is deleted with it, on sign-out everywhere, on account deletion, and on 404/410/unregistered responses. Max 10 targets per user and at most one "new matches" push per user per 30 min. VAPID keys are auto-generated into `<data dir>/vapid.json` (mode 0600, gitignored) if not supplied. FCM/APNs only run when configured. |
 | Limits (new endpoints) | 16 KB JSON bodies on `/auth`, `/devices`, `/sessions`, `/watchlist`, `/push`, `/jobs`, `/account`. Per-user rate limits: watchlist writes 60/15 min, history 60/min, push 30/15 min. The scheduler runs one search at a time (≥ 4 s + 0–4 s jitter apart), at most 120 per rolling hour, with a 2 h+ backoff for failing queries. |
 
 Trade-off, stated openly to users: if they lose **both** the passphrase and the recovery key, their data cannot be recovered by anyone, including us. That's the price of zero-knowledge.
@@ -148,7 +148,7 @@ Verified end-to-end by `scripts/cloud-sync.e2e.js`, which includes searching the
 - One Node 24 process serves the built PWA and the API. SQLite (`node:sqlite`) sits on a persistent volume. Dockerfile and Render/Fly configs live in `web/`.
 - Env vars:
   - `GOOGLE_CLIENT_ID` (Google Cloud Console → Credentials → OAuth client ID → Web application; add `APP_ORIGIN` as an authorized JavaScript origin)
-  - `APP_ORIGIN` (e.g. `https://app.applypilot.app`)
+  - `APP_ORIGIN` (e.g. `https://app.offerglide.com`)
   - `DATABASE_PATH`
   - `NODE_ENV=production`
 - Local dev: `cd web && npm install && npm run dev`, with `AP_DEV_LOGIN=1` to use email-only dev login without a Google client ID.

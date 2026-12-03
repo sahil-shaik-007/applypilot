@@ -1,4 +1,4 @@
-# Selling & distributing ApplyPilot
+# Selling & distributing Offerglide
 
 A step-by-step playbook for a solo developer in India. Background research and sources are in [MARKET_RESEARCH.md](MARKET_RESEARCH.md).
 
@@ -19,15 +19,15 @@ Users pay Anthropic directly for AI (their own key), so your cost per user is ne
 
 1. Sign up at dodopayments.com and complete individual KYC (PAN + bank account).
 2. Create products and **enable license keys** on each:
-   - `ApplyPilot Pro (monthly)`, `ApplyPilot Pro (yearly)`: subscription, activation limit 2.
-   - `ApplyPilot Sprint Pass (90 days)`: one-time, key expiry 90 days, activation limit 2.
-   - `ApplyPilot Lifetime`: one-time, activation limit 3.
+   - `Offerglide Pro (monthly)`, `Offerglide Pro (yearly)`: subscription, activation limit 2.
+   - `Offerglide Sprint Pass (90 days)`: one-time, key expiry 90 days, activation limit 2.
+   - `Offerglide Lifetime`: one-time, activation limit 3.
    
    The app maps the product name to a plan: names containing "Lifetime" → lifetime, "Sprint" → sprint, anything else → pro.
 3. Copy each product's hosted checkout link into `src/config.js` → `CONFIG.checkout`, plus the customer-portal link (`customerPortal`) for one-click cancellation.
 4. Rebuild (`npm run dist`). When a buyer pastes their key under **Settings → Plan & license**, the app calls Dodo's public `/licenses/activate` endpoint. It re-validates on every launch with a 14-day offline grace period. A refunded or revoked key quietly drops back to Free, and user data is never locked.
 
-To test against Dodo's test mode, launch with `APPLYPILOT_DODO_BASE=https://test.dodopayments.com`.
+To test against Dodo's test mode, launch with `OFFERGLIDE_DODO_BASE=https://test.dodopayments.com`.
 
 **Fallback provider:** Polar.sh also has license keys and pays out to India. Swap the two `fetch` calls in `electron/license.js`.
 
@@ -46,11 +46,11 @@ Keys are Ed25519-signed with `keys/license-private.pem`. **Back that file up and
 ## 4. Ship the installer
 
 1. Bump `version` in `package.json`.
-2. Run `npm run dist` to produce `release/ApplyPilot-Setup-x.y.z.exe`.
+2. Run `npm run dist` to produce `release/Offerglide-Setup-x.y.z.exe`.
 3. Distribute it:
    - **GitHub Releases** (free). Add a `publish` block to `package.json` → `build` and `electron-updater` auto-updates users on every launch:
      ```json
-     "publish": [{ "provider": "github", "owner": "<you>", "repo": "applypilot-releases" }]
+     "publish": [{ "provider": "github", "owner": "<you>", "repo": "offerglide-releases" }]
      ```
    - **Microsoft Store** (free individual developer account). Add `appx` to `build.win.target`; the Store signs the package, so users see no SmartScreen warning. This is the best first channel.
    - **winget**: submit a manifest pointing at your GitHub release.

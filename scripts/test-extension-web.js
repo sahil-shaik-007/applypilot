@@ -16,9 +16,9 @@ const fs = require('fs');
 
 // Edge when installed, else Playwright's own Chromium (`npx playwright-core install chromium`):
 // branded Chrome 137+ ignores --load-extension. The 'chromium' channel is the full build, not the
-// headless shell, which cannot run extensions. Override with APPLYPILOT_BROWSER.
+// headless shell, which cannot run extensions. Override with OFFERGLIDE_BROWSER.
 const EDGE_PATHS = ['C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe', 'C:\\Program Files\\Microsoft\\Edge\\Application\\msedge.exe', '/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge', '/usr/bin/microsoft-edge'];
-const BROWSER = process.env.APPLYPILOT_BROWSER || (EDGE_PATHS.some((p) => fs.existsSync(p)) ? 'msedge' : 'chromium');
+const BROWSER = process.env.OFFERGLIDE_BROWSER || (EDGE_PATHS.some((p) => fs.existsSync(p)) ? 'msedge' : 'chromium');
 const BROWSER_OPTS = { channel: BROWSER };
 const os = require('os');
 const path = require('path');
@@ -51,7 +51,7 @@ const hits = { post: 0, form: 0, formByTag: {} };
 
 // The web app side of the protocol, as the real web app implements it: it posts to-ext messages, logs everything coming
 // back and answers `ask` from a configurable list (window.__answers = [[regexSource, answer]]).
-const WEB_APP = `<!doctype html><html><head><title>ApplyPilot web app (fixture)</title></head><body><h1>Web app</h1><script>
+const WEB_APP = `<!doctype html><html><head><title>Offerglide web app (fixture)</title></head><body><h1>Web app</h1><script>
 window.__log = []; window.__answers = [['secret word', 'pineapple']];
 window.apSend = (type, o) => window.postMessage(Object.assign({ apWeb: 1, dir: 'to-ext', type: type }, o), location.origin);
 window.addEventListener('message', (e) => {
@@ -131,7 +131,7 @@ const RESUME_NAME = 'Asha_Rao_Resume.pdf';
 // ------------------------------------------------------------------ main
 (async () => {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'ap-ext-web-'));
-  const resumeBytes = Buffer.from('%PDF-1.4\n% ApplyPilot web bridge test resume\n1 0 obj<<>>endobj\ntrailer<<>>\n%%EOF\n');
+  const resumeBytes = Buffer.from('%PDF-1.4\n% Offerglide web bridge test resume\n1 0 obj<<>>endobj\ntrailer<<>>\n%%EOF\n');
   const resumeB64 = resumeBytes.toString('base64');
   const srv = await startServer();
   const srv2 = await startServer(); // a second "web app" address that is NOT in the manifest (added through the options page)
@@ -187,7 +187,7 @@ const RESUME_NAME = 'Asha_Rao_Resume.pdf';
         file: $('resume').files[0] ? `${$('resume').files[0].name}:${$('resume').files[0].size}` : '', auth: $('q_auth').selectedOptions[0].textContent,
         sponsor: (document.querySelector('input[name=sponsor]:checked') || {}).value || '', fav: $('q_fav').value, secret: $('q_secret').value,
         pw: $('pw').value, notrobot: $('notrobot').checked, captchaHtml: $('captcha').innerHTML.length,
-        leaked: typeof window.mobileApp + ',' + typeof window.__ApplyPilotAutofill,
+        leaked: typeof window.mobileApp + ',' + typeof window.__OfferglideAutofill,
       };
     });
     const pong = (page, id, ms = 3000) => page.evaluate(([i, t]) => new Promise((resolve) => {
@@ -235,7 +235,7 @@ const RESUME_NAME = 'Asha_Rao_Resume.pdf';
     check('question event reports the answer', (await events(wp, 'a1')).some((e) => e.type === 'question' && e.data && e.data.answered === true));
     check('password untouched', v.pw === '');
     check('CAPTCHA decoy untouched', v.notrobot === false && done && (await events(wp, 'a1')).some((e) => e.type === 'captcha'), `checked=${v.notrobot}`);
-    check('job page cannot see the engine bridge (window.mobileApp / __ApplyPilotAutofill)', v.leaked === 'undefined,undefined', v.leaked);
+    check('job page cannot see the engine bridge (window.mobileApp / __OfferglideAutofill)', v.leaked === 'undefined,undefined', v.leaked);
     await sleep(500);
     check('review mode never submits', hits.post === 0 && !(await events(wp, 'a1')).some((e) => /countdown|submit-clicked|submitted/.test(e.type)), `POSTs ${hits.post}`);
     check('no result yet while the tab is open', !(await resultsOf(wp, 'a1')).length);
@@ -254,7 +254,7 @@ const RESUME_NAME = 'Asha_Rao_Resume.pdf';
     await sleep(2500);
     const probe = await extEval(async (u) => {
       const [t] = await chrome.tabs.query({ url: u });
-      const [r] = await chrome.scripting.executeScript({ target: { tabId: t.id }, func: () => `${typeof window.__ApplyPilotAutofill},${typeof window.mobileApp}` });
+      const [r] = await chrome.scripting.executeScript({ target: { tabId: t.id }, func: () => `${typeof window.__OfferglideAutofill},${typeof window.mobileApp}` });
       return r.result;
     }, formUrl('n1'));
     const nv = njob ? await formValues(njob) : {};

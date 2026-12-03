@@ -7,7 +7,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
 	<key>CFBundleDisplayName</key>
-	<string>ApplyPilot</string>
+	<string>Offerglide</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -23,7 +23,7 @@
 	<key>CFBundleVersion</key>
 	<string>$(CURRENT_PROJECT_VERSION)</string>
 
-	<!-- Deep links: applypilot://… (job links, "share to ApplyPilot" fallback, auth callbacks).
+	<!-- Deep links: offerglide://… (job links, "share to Offerglide" fallback, auth callbacks).
 	     Google Sign-In needs a second scheme: the REVERSED iOS client ID
 	     (com.googleusercontent.apps.<id>). The placeholder below is replaced via the
 	     GOOGLE_IOS_REVERSED_CLIENT_ID build setting (see docs/IOS.md). -->
@@ -31,17 +31,17 @@
 	<array>
 		<dict>
 			<key>CFBundleURLName</key>
-			<string>com.applypilot.app</string>
+			<string>com.offerglide.app</string>
 			<key>CFBundleTypeRole</key>
 			<string>Editor</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
-				<string>applypilot</string>
+				<string>offerglide</string>
 			</array>
 		</dict>
 		<dict>
 			<key>CFBundleURLName</key>
-			<string>com.applypilot.app.google</string>
+			<string>com.offerglide.app.google</string>
 			<key>CFBundleTypeRole</key>
 			<string>Editor</string>
 			<key>CFBundleURLSchemes</key>
@@ -55,7 +55,7 @@
 	     plugins.BackgroundRunner.label in capacitor.config.json. -->
 	<key>BGTaskSchedulerPermittedIdentifiers</key>
 	<array>
-		<string>com.applypilot.app.check</string>
+		<string>com.offerglide.app.check</string>
 	</array>
 	<key>UIBackgroundModes</key>
 	<array>
@@ -69,13 +69,13 @@
 	     Camera / microphone: WKWebView file inputs on application pages offer "Take Photo or Video",
 	     which crashes without these keys. Photo-library add: "Save Image" in the share sheet. -->
 	<key>NSFaceIDUsageDescription</key>
-	<string>ApplyPilot uses Face ID to unlock your encrypted vault without typing your passphrase.</string>
+	<string>Offerglide uses Face ID to unlock your encrypted vault without typing your passphrase.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
-	<string>ApplyPilot saves exported resumes and cover letters you choose to save to your photo library.</string>
+	<string>Offerglide saves exported resumes and cover letters you choose to save to your photo library.</string>
 	<key>NSCameraUsageDescription</key>
-	<string>Some job application pages ask you to take a photo or scan a document. ApplyPilot only uses the camera when you choose to.</string>
+	<string>Some job application pages ask you to take a photo or scan a document. Offerglide only uses the camera when you choose to.</string>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>Some job application pages ask for a short video or voice answer. ApplyPilot only uses the microphone when you choose to.</string>
+	<string>Some job application pages ask for a short video or voice answer. Offerglide only uses the microphone when you choose to.</string>
 
 	<!-- App Transport Security: HTTPS only. The localhost / local-network exception below is
 	     removed from Release builds by the "Strip debug ATS exceptions" build phase. -->
@@ -97,7 +97,7 @@
 		</dict>
 	</dict>
 
-	<!-- Exported files (resume PDFs) appear in the Files app under "On My iPhone > ApplyPilot". -->
+	<!-- Exported files (resume PDFs) appear in the Files app under "On My iPhone > Offerglide". -->
 	<key>UIFileSharingEnabled</key>
 	<true/>
 	<key>LSSupportsOpeningDocumentsInPlace</key>

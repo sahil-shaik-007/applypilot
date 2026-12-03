@@ -80,7 +80,7 @@ export function ApplyHost() {
         {done && s.status !== 'applied' && (s.error || (s.result && s.result.unanswered && s.result.unanswered.length > 0)) && (
           <div className="card pad small col" style={{ gap: 6, borderColor: 'rgba(251,191,36,.35)' }}>
             {s.error && <div className="row" style={{ color: 'var(--red)', alignItems: 'flex-start' }}><CircleAlert size={14} style={{ flexShrink: 0, marginTop: 3 }} />{s.error}</div>}
-            {s.result && s.result.unanswered && s.result.unanswered.length > 0 && <div>{s.result.unanswered.length} question(s) need your answer. <a href="#/answers" onClick={(e) => { e.preventDefault(); dismissSession(s.id); go('answers'); }}>Answer them once</a> and ApplyPilot reuses them everywhere.</div>}
+            {s.result && s.result.unanswered && s.result.unanswered.length > 0 && <div>{s.result.unanswered.length} question(s) need your answer. <a href="#/answers" onClick={(e) => { e.preventDefault(); dismissSession(s.id); go('answers'); }}>Answer them once</a> and Offerglide reuses them everywhere.</div>}
           </div>
         )}
         <div>
@@ -239,7 +239,7 @@ export async function startInAppApply(app, { applicationId, job, resumeId, mode,
   const run = (force) => (applicationId ? applyInApp(app, applicationId, { mode, force }) : applyJobInApp(app, job, { resumeId, mode, force, profileId }));
   try { return await run(false); } catch (e) {
     if (e.code === 'ineligible') {
-      const ok = await app.confirm({ title: 'Apply anyway?', message: `${e.reasons.join(' · ')}. ApplyPilot can still fill this application if you're sure.`, confirmLabel: 'Apply anyway', danger: false });
+      const ok = await app.confirm({ title: 'Apply anyway?', message: `${e.reasons.join(' · ')}. Offerglide can still fill this application if you're sure.`, confirmLabel: 'Apply anyway', danger: false });
       if (!ok) return undefined;
       try { return await run(true); } catch (e2) { app.toast(e2.message, 'error'); return undefined; }
     }

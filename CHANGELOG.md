@@ -1,6 +1,21 @@
 # Changelog
 
-All notable changes to ApplyPilot. Format based on [Keep a Changelog](https://keepachangelog.com/).
+All notable changes to Offerglide. Format based on [Keep a Changelog](https://keepachangelog.com/).
+
+## [1.11.0] — 2026-12-03
+
+ApplyPilot is now **Offerglide** — "Glide to your next offer."
+
+### Changed
+- **New name and logo** on the desktop app, the Windows installer, the tray icon, the phone/web app, the Android and iOS app and the browser extension.
+- **Your data moves automatically.** On first start the desktop data folder is moved from ApplyPilot to Offerglide; there is nothing to do.
+- **macOS: re-enter your API keys once.** The Keychain item is tied to the app name, so saved keys don't carry over.
+- **Update the browser extension (1.2.0) together with the desktop app.** The two identify each other by name, so an old extension won't pair with the new app.
+
+### For developers
+- Renamed IDs: `com.offerglide.desktop`, `com.offerglide.app`, `offerglide://` links, `offerglide-cloud` deploy names, `OFFERGLIDE_*` environment variables, `@offerglide/*` packages and `offerglide-extension.zip`.
+- The cloud default URL is now `https://app.offerglide.com`.
+- Gradle signing properties are now `offerglide.*` (the old `applypilot.*` names are still accepted).
 
 ## [1.10.2] — 2026-12-02
 
@@ -13,7 +28,7 @@ Job search that actually finds jobs: "Graduate Engineer Trainee" in India went f
 - Rate limits, outages and timeouts are shown as an amber "busy" badge, not a red error; red now means a real problem. Workday reports "busy" when every board is rate-limited instead of a silent 0.
 - Sources with nothing to search (a board source with no companies, Career pages with none added) are no longer searched, counted or listed in Settings.
 
-- **macOS: the window buttons (close / minimize / zoom) covered the ApplyPilot logo.** The window has no title bar, so the OS draws its controls over the page; the layout only made room for the Windows controls (top-right). The traffic lights now sit at a fixed spot (16, 13) and the sidebar starts below them; drawers and dialogs start below the 40px title-bar strip on every OS, so the Windows overlay can't cover a drawer's close button either. The interface knows the OS (`data-platform`) and keeps a clear zone for each.
+- **macOS: the window buttons (close / minimize / zoom) covered the Offerglide logo.** The window has no title bar, so the OS draws its controls over the page; the layout only made room for the Windows controls (top-right). The traffic lights now sit at a fixed spot (16, 13) and the sidebar starts below them; drawers and dialogs start below the 40px title-bar strip on every OS, so the Windows overlay can't cover a drawer's close button either. The interface knows the OS (`data-platform`) and keeps a clear zone for each.
 - **Android: the phone app's header and tab bar could sit under the status and navigation bars.** Android 15+ draws apps edge to edge, and Capacitor reports the bar sizes as `--safe-area-inset-*` variables that the styles ignored (only iOS's `env()` was read). Both are used now, and the wide-screen rail and logo respect them too.
 - **Regression guards:** the desktop E2E now fails if any text, button, link or icon sits under the macOS or Windows/Linux window controls, on every page at four window sizes plus onboarding, a drawer and a dialog, and checks where macOS really draws the traffic lights. The mobile E2E fails if fixed chrome sits under a 48px status bar / notch or a 34px navigation bar on phone and wide layouts.
 - The desktop app dropped every bundled Workday company (they're identified by URL, not slug) when merging them with your custom companies, so Workday searched nothing.
@@ -24,7 +39,7 @@ Job search that actually finds jobs: "Graduate Engineer Trainee" in India went f
 - Settings → Job sources shows how many companies each board source covers.
 - `scripts/verify-boards.js` + `scripts/board-candidates-extra.js`: verify candidate companies for the extra ATSs live and write `boards-extra.json` (`--only`, `--add`, `--dry-run`).
 - Tests: feature units 33 (entry-level matching, stems, unconfigured sources), desktop E2E adds the "Graduate Engineer Trainee in India" search (≥ 5 jobs, no red source) and the Job sources company counts.
-- **One-step launcher:** `start.command` (macOS/Linux) and `start.cmd` (Windows). It identifies the machine, installs Node.js 24 if needed (checksum-verified, per user), installs dependencies and rebuilds the interface only when something changed or the folder was set up on another OS or processor, then starts ApplyPilot in the background. It never opens a second copy: a running app is brought to the front, and simultaneous launches start one app. Options: `--status`, `--stop`, `--foreground`, `--rebuild`.
+- **One-step launcher:** `start.command` (macOS/Linux) and `start.cmd` (Windows). It identifies the machine, installs Node.js 24 if needed (checksum-verified, per user), installs dependencies and rebuilds the interface only when something changed or the folder was set up on another OS or processor, then starts Offerglide in the background. It never opens a second copy: a running app is brought to the front, and simultaneous launches start one app. Options: `--status`, `--stop`, `--foreground`, `--rebuild`.
 
 ## [1.10.1] — 2026-11-30
 
@@ -64,7 +79,7 @@ A safety and reliability release from a full audit of the desktop app, UI, exten
 The web app can now apply from a desktop browser. Found by using the web app end to end in Edge with a real resume (fresher, ECE graduate) on real job boards.
 
 ### Added
-- **Apply in browser (web app + extension).** A web page cannot fill another site's form, so on a laptop the web app could only copy fields or send the job to the Windows app. The ApplyPilot extension is now the web app's native layer: **Apply in browser** opens the job in a new tab, fills it from your profile, answers and resume, asks the web app for answers it does not know, and reports back. You review and press Submit. Protocol and safety rules: [docs/WEB-BRIDGE.md](docs/WEB-BRIDGE.md). Settings → **Browser helper** shows whether it is connected and has the download and steps.
+- **Apply in browser (web app + extension).** A web page cannot fill another site's form, so on a laptop the web app could only copy fields or send the job to the Windows app. The Offerglide extension is now the web app's native layer: **Apply in browser** opens the job in a new tab, fills it from your profile, answers and resume, asks the web app for answers it does not know, and reports back. You review and press Submit. Protocol and safety rules: [docs/WEB-BRIDGE.md](docs/WEB-BRIDGE.md). Settings → **Browser helper** shows whether it is connected and has the download and steps.
 - **Profile from resume (web).** Uploading a resume fills the empty profile fields (name, email, phone, date of birth, nationality, languages, state, education, skills). **Fill from resume** on the Profile page does the same on demand. Nothing you typed is overwritten.
 - **Suggested searches** under the job search: your target titles, and for beginners "Graduate trainee", "Trainee engineer", "Junior engineer", "Associate engineer", "Apprentice", "Intern", "Fresher".
 - Extension 1.1.0 (web-app mode, Options → Web app address).
@@ -93,7 +108,7 @@ Found by applying for real, with a real resume, on real job boards (fill-only; n
 - **A fresher was shown as having 26 years of experience.** The resume extractor counted the date of birth and school years. Only the work-experience section counts now. That wrong number also made Ashby answer "5 plus" years of experience.
 - **Beginner guard.** Jobs asking for three or more years beyond your experience are no longer queued (turn off per campaign with `skipExperienceGap`). Before, 4-10 year roles ranked as top matches for a fresher.
 - **Education is read from the resume** (degree, branch, college, years); School/Degree/Discipline were blank on forms. Grades are never guessed.
-- **Sites that block automated visitors** (SmartRecruiters showed "Access is temporarily restricted") are now named in the message. ApplyPilot does not try to get around such walls.
+- **Sites that block automated visitors** (SmartRecruiters showed "Access is temporarily restricted") are now named in the message. Offerglide does not try to get around such walls.
 
 ### Tests
 - Feature units 23/23 (new: experience, bot wall, education, resume path repair).
@@ -158,7 +173,7 @@ Found by applying for real, with a real resume, on real job boards (fill-only; n
 - **Pending jobs.** A job that couldn't be filled stays under "Needs you" with the missing questions. Answer them, press "Review and apply", confirm in the check sheet, and the job goes back to your PC to apply. The Queue shows how many jobs are waiting for answers.
 - **Retry from the PC.** A job sent again for a profile whose application is waiting, failed or queued restarts that application instead of being ignored.
 - **Profiles on the desktop.** Switch, add, rename and delete profiles; pick the profile for a campaign, a manual apply and each resume. Per-profile "applied today" counts on the dashboard.
-- **Browser state is not shared between profiles.** Before an application form opens for a different profile than the last one, ApplyPilot clears that site's saved data (storage and cookies for that site only). Your logins on LinkedIn, Indeed, Naukri and similar sites are kept.
+- **Browser state is not shared between profiles.** Before an application form opens for a different profile than the last one, Offerglide clears that site's saved data (storage and cookies for that site only). Your logins on LinkedIn, Indeed, Naukri and similar sites are kept.
 - **Bridge and extension** return only the current profile's answers, and answers typed in the extension are saved for that profile.
 
 ### Changed
@@ -215,14 +230,14 @@ Found by applying for real, with a real resume, on real job boards (fill-only; n
   - a campaign card shows its period, for example "posted last 2 weeks"
 
 ### Changed
-- Reinstalled ApplyPilot: uninstalled 1.4.0 and installed 1.4.1 fresh. Your saved data folder is kept by the uninstaller.
+- Reinstalled Offerglide: uninstalled 1.4.0 and installed 1.4.1 fresh. Your saved data folder is kept by the uninstaller.
 
 ## [1.4.0] — 2026-10-11
 
 ### Added
 - **Plain-English job search** (Find jobs → "Describe what you want"). For example: *"List data analyst roles at Stripe and Notion that sponsor visas in India."*
   - The AI (your Claude key or a local model) turns the request into a plan: companies, role words, visa requirement and countries.
-  - ApplyPilot then reads the named companies' job boards (Greenhouse, Lever, Ashby, Workable, SmartRecruiters, Recruitee, Workday and the other ATS connectors) and your career pages. Only real postings from those boards are returned; a company with nothing open is reported as "none open".
+  - Offerglide then reads the named companies' job boards (Greenhouse, Lever, Ashby, Workable, SmartRecruiters, Recruitee, Workday and the other ATS connectors) and your career pages. Only real postings from those boards are returned; a company with nothing open is reported as "none open".
   - Results are normal jobs, so they can be applied for like any other job. The closed-job check still runs before anything is sent.
   - A suggested careers URL is used only if that page really loads and lists jobs.
 - **Local AI models** (Settings → AI → Local model on your PC). Works with Ollama and LM Studio (any OpenAI-compatible server). Find models, pick one, and cover letters, resume tailoring, answers, interview prep and plain-English search use it. Your data only goes to the address you enter. See docs/LOCAL_AI.md.
@@ -230,7 +245,7 @@ Found by applying for real, with a real resume, on real job boards (fill-only; n
 - **Date and month filters**:
   - "Posted within": last 24 hours, 3, 7 or 30 days (campaigns and Find jobs)
   - "Only in these months" (campaigns)
-  - "Found within": last hour, 6 hours or 24 hours (Find jobs), based on when ApplyPilot first saw the job. Job boards don't report a reliable time of day, so this is the honest "time" filter.
+  - "Found within": last hour, 6 hours or 24 hours (Find jobs), based on when Offerglide first saw the job. Job boards don't report a reliable time of day, so this is the honest "time" filter.
 - **Where applications came from**:
   - Clicking *Found*, *Applied* or *Queued* on a campaign opens its details.
   - The *Sources* tab shows, per job board, how many jobs it returned in the last run, how many were applied for and how many are queued, and any errors.
@@ -244,7 +259,7 @@ Found by applying for real, with a real resume, on real job boards (fill-only; n
 - Settings → AI has a provider switch: *Claude (cloud, your key)* or *Local model (on your PC)*. Both count against your plan's daily AI allowance.
 
 ### Known limits
-- Visa sponsorship is read from the posting's text. ApplyPilot can't verify an employer's visa policy beyond what the posting says.
+- Visa sponsorship is read from the posting's text. Offerglide can't verify an employer's visa policy beyond what the posting says.
 - Plain-English search quality depends on the model. Small local models can miss company names or role words; check the summary (it lists the companies it searched).
 - The e2e run uses a mock local model for the plan and the live sources for the search. Live discovery took about 20 seconds for two companies in testing.
 
@@ -256,7 +271,7 @@ Found by applying for real, with a real resume, on real job boards (fill-only; n
 ## [1.3.0] — 2026-10-11
 
 ### Added
-- **Watch any company's careers page** (Settings → Career pages). Paste a careers link, ApplyPilot works out how the page lists its jobs and previews them before you add it:
+- **Watch any company's careers page** (Settings → Career pages). Paste a careers link, Offerglide works out how the page lists its jobs and previews them before you add it:
   - Greenhouse, Lever, Ashby, Workable, SmartRecruiters and Recruitee boards are read from their public APIs, so those jobs are auto-apply capable
   - Workday sites are read through Workday's public job endpoint
   - pages with schema.org JobPosting data are read directly
@@ -265,13 +280,13 @@ Found by applying for real, with a real resume, on real job boards (fill-only; n
   - new modules: `electron/careerPages.js` and the `careerpages` connector. Verified live against Lever, Ashby, Greenhouse, Workday and plain-HTML pages.
 - **Interview calendar export**: "Add to calendar" writes an .ics file with a one-hour reminder (Applications drawer).
 - **Diagnostics and update check** (Settings → Data & privacy): "Export diagnostics" saves versions, settings (no keys), counts and recent errors, with no profile, resume or application contents. "Check for updates" reports the installed version.
-- **Local log file** at `%APPDATA%\ApplyPilot\logs\applypilot.log` (rotating, 2 MB) for engine, cloud and crash messages.
+- **Local log file** at `%APPDATA%\Offerglide\logs\offerglide.log` (rotating, 2 MB) for engine, cloud and crash messages.
 - **New logo: "check-plane"**, a check mark whose long stroke is a paper plane. See docs/BRAND.md.
 - **Mobile projects** (see docs/MOBILE.md, docs/IOS.md, docs/ANDROID.md):
   - Capacitor 8 wraps the web app as `web/client/android` and `web/client/ios`
   - the iOS project builds and launches in the Simulator on GitHub's macOS runners (`.github/workflows/ios.yml`, branch `ci/ios-build`)
   - the Android debug APK builds locally
-- **ApplyPilot Cloud (server)**:
+- **Offerglide Cloud (server)**:
   - native sign-in tokens for the mobile apps (`POST /api/auth/google` with `client:'native'`), with per-session separation from browser cookies
   - a cloud watchlist: saved searches the server re-runs hourly, with a consent step and privacy text; new matches are queued for the app
   - ghost-job signal: `firstSeen`, repost detection and job history per id, with no user data
@@ -313,7 +328,7 @@ Found by applying for real, with a real resume, on real job boards (fill-only; n
 - **Market pay**: 25th–75th percentile salary for similar roles, computed locally.
 - **Morning digest** notification (new matches, forms to submit, follow-ups due, questions to answer).
 - **Tracker import** from Teal, Huntr, Simplify or any spreadsheet CSV (auto-detects columns, maps statuses, skips duplicates), and a **work-search log** export.
-- **Phone & web companion (ApplyPilot Cloud)** — see docs/CLOUD.md and web/README.md:
+- **Phone & web companion (Offerglide Cloud)** — see docs/CLOUD.md and web/README.md:
   - mobile-first PWA with Google sign-in, job search, swipe triage, a quick-fill sheet for applying from the phone, and "send to my laptop"
   - **zero-knowledge, end-to-end encrypted** sync: AES-256-GCM, PBKDF2-SHA256 600k, recovery key, AAD-bound records, non-extractable keys, auto-lock
   - hardened server: hashed session/device tokens, CSRF double-submit + Origin checks, strict CSP, HSTS, rate limits, quotas, hard-delete account

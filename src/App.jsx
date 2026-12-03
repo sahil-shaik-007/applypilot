@@ -61,7 +61,7 @@ export default function App() {
       <aside className="sidebar">
         <div className="brand">
           <img src={markUrl} alt="" width={28} height={28} className="brand-mark" />
-          <div>ApplyPilot<small>autopilot for job hunting</small></div>
+          <div>Offerglide<small>autopilot for job hunting</small></div>
         </div>
         {NAV.map((n, i) => (n.group ? <div className="nav-label" key={i}>{n.group}</div> : (
           <button key={n.id} title={n.label} className={`nav-item ${current.id === n.id ? 'active' : ''}`} onClick={() => app.go(n.id)}>

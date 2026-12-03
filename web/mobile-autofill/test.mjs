@@ -5,7 +5,7 @@
 //   node web/mobile-autofill/test.mjs --headed     watch it
 //
 // Browser: Microsoft Edge via playwright-core (Chrome where Edge isn't installed; AP_E2E_CHANNEL overrides), emulating a 390x844 touch phone.
-// Fixtures (web/mobile-autofill/fixtures/*.html) are served from fake https://*.applypilot.test hosts by
+// Fixtures (web/mobile-autofill/fixtures/*.html) are served from fake https://*.offerglide.test hosts by
 // request interception, so the engine sees realistic URLs and nothing touches the network.
 // Live pages run with the desktop dry-run guards: every form submit is cancelled in the page and every
 // non-GET request (including file uploads) is aborted, except read-only GraphQL queries the forms need
@@ -73,7 +73,7 @@ const COVER = 'Dear Acme team,\n\nI would love to join as a Senior Software Engi
 const cfgFor = (over = {}) => ({ nonce: 'test-nonce', profile: PROFILE, answers: ANSWERS, resume: RESUME, coverLetter: COVER, mode: 'review', allowSubmit: false, cancelWindowSec: 1, resumeAfterCaptcha: false, job: { title: 'Senior Software Engineer', company: 'Acme', location: 'San Francisco, CA' }, ...over });
 
 // ------------------------------------------------------------------ 1. pure unit tests
-console.log(`\nApplyPilot mobile auto-fill tests (engine ${AUTOFILL_VERSION}, ${(AUTOFILL_SOURCE.length / 1024).toFixed(0)} KB)\n\nUnit`);
+console.log(`\nOfferglide mobile auto-fill tests (engine ${AUTOFILL_VERSION}, ${(AUTOFILL_SOURCE.length / 1024).toFixed(0)} KB)\n\nUnit`);
 await check('ats: detection and form URLs match the desktop adapters', () => {
   eq(ats.detectAts({}, 'https://boards.greenhouse.io/acme/jobs/123'), 'greenhouse', 'gh');
   eq(ats.resolveApplyUrl({ url: 'https://job-boards.greenhouse.io/acme/jobs/4012345' }), 'https://job-boards.greenhouse.io/embed/job_app?for=acme&token=4012345', 'gh embed');
@@ -106,10 +106,10 @@ await check('siteOf: shared hosting keeps the full hostname', () => {
   eq(ats.siteOf('https://shop.myshopify.com/'), 'shop.myshopify.com', 'myshopify');
   eq(ats.siteOf('https://careers.acme.com/'), 'acme.com', 'normal domain unchanged');
 });
-await check('share: parses applypilot://share links and shared text', () => {
-  eq(parseIncoming('applypilot://share?url=https%3A%2F%2Fwww.linkedin.com%2Fjobs%2Fview%2F123&text=Look').url, 'https://www.linkedin.com/jobs/view/123', 'scheme');
+await check('share: parses offerglide://share links and shared text', () => {
+  eq(parseIncoming('offerglide://share?url=https%3A%2F%2Fwww.linkedin.com%2Fjobs%2Fview%2F123&text=Look').url, 'https://www.linkedin.com/jobs/view/123', 'scheme');
   eq(parseIncoming('Senior dev at Acme https://www.naukri.com/job-listings-abc-123. Apply now').url, 'https://www.naukri.com/job-listings-abc-123', 'text');
-  eq(parseIncoming('https://app.applypilot.app/share?url=https%3A%2F%2Fjobs.lever.co%2Fa%2Fb').url, 'https://jobs.lever.co/a/b', 'universal link');
+  eq(parseIncoming('https://app.offerglide.com/share?url=https%3A%2F%2Fjobs.lever.co%2Fa%2Fb').url, 'https://jobs.lever.co/a/b', 'universal link');
   eq((parseIncoming('javascript:alert(1)') || { url: '' }).url, '', 'no js urls');
   eq(parseIncoming(''), null, 'empty');
 });
@@ -134,10 +134,10 @@ await check('background runner: configure, first run silent, then "N new matches
   vm.runInNewContext(src, sandbox, { filename: 'background.js' });
   const fire = (ev, args) => new Promise((resolve, reject) => handlers[ev](resolve, reject, args));
   const token = 'tok_' + 'x'.repeat(40);
-  eq((await fire('configure', { apiBase: 'https://app.applypilot.app', token, queries: [{ q: 'Backend Engineer', location: 'Remote', remote: 'remote', campaignId: 'c1' }] })).ok, true, 'configure');
+  eq((await fire('configure', { apiBase: 'https://app.offerglide.com', token, queries: [{ q: 'Backend Engineer', location: 'Remote', remote: 'remote', campaignId: 'c1' }] })).ok, true, 'configure');
   eq((await fire('configure', { apiBase: 'http://evil.example', token })).ok, false, 'rejects http api base');
   const r1 = await fire('checkJobs'); eq(r1.notified, 0, 'first run is silent');
-  assert(calls[0].url === 'https://app.applypilot.app/api/jobs/search?q=Backend%20Engineer&location=Remote&remote=remote', `query url ${calls[0].url}`);
+  assert(calls[0].url === 'https://app.offerglide.com/api/jobs/search?q=Backend%20Engineer&location=Remote&remote=remote', `query url ${calls[0].url}`);
   eq(calls[0].auth, `Bearer ${token}`, 'bearer');
   serverJobs = [{ id: 'b', title: 'Backend Engineer', company: 'Acme' }, { id: 'c', title: 'Platform Engineer', company: 'Beta' }, { id: 'a' }];
   const r2 = await fire('checkJobs'); eq(r2.notified, 1, 'notified once'); eq(r2.newJobs, 2, 'two new');
@@ -156,12 +156,12 @@ const CHANNEL = process.env.AP_E2E_CHANNEL
   || (process.platform === 'win32' || fs.existsSync('/Applications/Microsoft Edge.app') || fs.existsSync('/usr/bin/microsoft-edge') ? 'msedge' : 'chrome');
 const browser = await chromium.launch({ channel: CHANNEL, headless: !HEADED });
 const PHONE = { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true,
-  userAgent: 'Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36 ApplyPilot/1.0' };
+  userAgent: 'Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36 Offerglide/1.0' };
 const SHIM = () => {
   window.__apEvents = [];
   window.mobileApp = { postMessage: (m) => window.__apEvents.push(m && m.detail ? m.detail : m), close: () => { window.__apClosed = true; } };
 };
-const FIXTURE_HOSTS = /^https:\/\/([a-z0-9-]+\.applypilot\.test|job-boards\.greenhouse\.io)\//;
+const FIXTURE_HOSTS = /^https:\/\/([a-z0-9-]+\.offerglide\.test|job-boards\.greenhouse\.io)\//;
 async function fixtureContext() {
   const ctx = await browser.newContext(PHONE);
   await ctx.addInitScript(SHIM);
@@ -175,7 +175,7 @@ async function fixtureContext() {
   await ctx.route((u) => !FIXTURE_HOSTS.test(u.href), (route) => route.abort()); // no network for fixtures
   return ctx;
 }
-async function open(ctx, name, url = `https://acme.applypilot.test/${name}`) {
+async function open(ctx, name, url = `https://acme.offerglide.test/${name}`) {
   const page = await ctx.newPage();
   await page.goto(url, { waitUntil: 'load' });
   await page.evaluate(AUTOFILL_SOURCE);
@@ -183,7 +183,7 @@ async function open(ctx, name, url = `https://acme.applypilot.test/${name}`) {
 }
 // Auto-submit is decided from the page's real host, so autopilot fixtures are served from the ATS's own host.
 const GH_FORM = 'https://job-boards.greenhouse.io/embed/job_app?for=acme&token=1';
-const run = (page, cfg) => page.evaluate((c) => window.__ApplyPilotAutofill.run(c), cfg);
+const run = (page, cfg) => page.evaluate((c) => window.__OfferglideAutofill.run(c), cfg);
 const events = (page, type) => page.evaluate((t) => window.__apEvents.filter((e) => !t || e.type === t), type);
 const val = (page, sel) => page.$eval(sel, (e) => e.value);
 const single = (page, id) => page.$eval(`#${id}`, (e) => { const c = e.closest('.select__control'); const v = c && c.querySelector('.select__single-value'); return v ? v.textContent : ''; });
@@ -214,7 +214,7 @@ await check('Greenhouse-like: fills text, react-select comboboxes, selects, cons
   assert((await events(page, 'question')).some((e) => /secret word/i.test(e.message)), 'question event');
   eq(await page.evaluate(() => window.__submits + window.__submitClicks), 0, 'no submit');
   assert(!(await events(page, 'submit-clicked')).length, 'no submit-clicked');
-  assert(await page.$('#__applypilot_bar'), 'top bar shown');
+  assert(await page.$('#__offerglide_bar'), 'top bar shown');
   fs.mkdirSync(SHOTS, { recursive: true });
   await page.screenshot({ path: path.join(SHOTS, 'mobile-autofill-fixture-greenhouse.png'), fullPage: true });
   await page.close();
@@ -256,7 +256,7 @@ await check('autopilot: cancel during the window stops the submit', async () => 
   const page = await open(ctx, 'greenhouse', GH_FORM);
   await run(page, cfgFor({ ats: 'greenhouse', mode: 'auto', allowSubmit: true, cancelWindowSec: 3, answers: [...ANSWERS, { question: 'What is the secret word from our onboarding email?', answer: 'pineapple' }] }));
   await wait(800);
-  await page.evaluate(() => window.__ApplyPilotAutofill.cancelSubmit());
+  await page.evaluate(() => window.__OfferglideAutofill.cancelSubmit());
   await wait(3500);
   eq(await page.evaluate(() => window.__submits + window.__submitClicks), 0, 'no submit after cancel');
   assert((await events(page, 'submit-cancelled')).length === 1, 'cancel event');
@@ -377,9 +377,9 @@ await check('site guard: refuses to fill on a site that is not part of the appli
   const s = await run(page, cfgFor({ allowedSites: ['greenhouse.io'] }));
   eq(s.status, 'blocked-site', 'blocked'); eq(await val(page, '#fn'), '', 'nothing filled');
   await page.evaluate(AUTOFILL_SOURCE); // re-injecting is a no-op
-  await page.evaluate(() => window.__ApplyPilotAutofill.ping());
+  await page.evaluate(() => window.__OfferglideAutofill.ping());
   const r = (await events(page, 'ready')).pop();
-  eq(r.data.host, 'acme.applypilot.test', 'ready host');
+  eq(r.data.host, 'acme.offerglide.test', 'ready host');
   await page.close();
 });
 
@@ -389,8 +389,8 @@ await check('ask protocol: unknown question is asked to the app and the answer f
     const orig = window.mobileApp.postMessage;
     window.mobileApp.postMessage = (m) => {
       orig(m); const d = m.detail;
-      if (d.type === 'ask' && /secret word/i.test(d.data.question)) setTimeout(() => window.dispatchEvent(new CustomEvent('messageFromNative', { detail: { ap: 'applypilot', nonce: d.nonce, type: 'answer', id: d.data.id, answer: 'mango' } })), 50);
-      else if (d.type === 'ask') setTimeout(() => window.dispatchEvent(new CustomEvent('messageFromNative', { detail: { ap: 'applypilot', nonce: d.nonce, type: 'answer', id: d.data.id, answer: null } })), 10);
+      if (d.type === 'ask' && /secret word/i.test(d.data.question)) setTimeout(() => window.dispatchEvent(new CustomEvent('messageFromNative', { detail: { ap: 'offerglide', nonce: d.nonce, type: 'answer', id: d.data.id, answer: 'mango' } })), 50);
+      else if (d.type === 'ask') setTimeout(() => window.dispatchEvent(new CustomEvent('messageFromNative', { detail: { ap: 'offerglide', nonce: d.nonce, type: 'answer', id: d.data.id, answer: null } })), 10);
     };
   });
   const s = await run(page, cfgFor({ ats: 'greenhouse', canAsk: true }));

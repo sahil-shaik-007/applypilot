@@ -1,9 +1,9 @@
 # Local AI models
 
-ApplyPilot can use an AI model that runs on your own PC instead of Claude. Cover letters, tailored
+Offerglide can use an AI model that runs on your own PC instead of Claude. Cover letters, tailored
 resumes, screening answers, interview prep and plain-English job search all use whichever model you choose.
 
-Your data stays on this PC: the only address ApplyPilot sends it to is the one you enter in
+Your data stays on this PC: the only address Offerglide sends it to is the one you enter in
 **Settings → AI → Local model**. Point it only at a server you run yourself.
 
 ## Set up Ollama (recommended)
@@ -15,13 +15,13 @@ Your data stays on this PC: the only address ApplyPilot sends it to is the one y
    ollama pull llama3.1
    ```
 
-3. Ollama serves an OpenAI-compatible API at `http://localhost:11434/v1`, which is ApplyPilot's default.
-4. In ApplyPilot: **Settings → AI → Local model on your PC** → **Find models** → pick the model.
+3. Ollama serves an OpenAI-compatible API at `http://localhost:11434/v1`, which is Offerglide's default.
+4. In Offerglide: **Settings → AI → Local model on your PC** → **Find models** → pick the model.
 
 ## LM Studio
 
 Start the local server in LM Studio (Developer tab). Its address is usually `http://localhost:1234/v1`.
-Enter that address in ApplyPilot and click **Find models**.
+Enter that address in Offerglide and click **Find models**.
 
 ## Which model?
 
@@ -32,8 +32,8 @@ Enter that address in ApplyPilot and click **Find models**.
 ## Limits and safety
 
 - Local models count toward your plan's daily AI allowance, the same as Claude.
-- ApplyPilot's verification still applies: the tailored resume is checked against your original, and
+- Offerglide's verification still applies: the tailored resume is checked against your original, and
   every job from plain-English search is a real posting from a live source. A model can propose a
   company or a role, but it can't add a job.
-- If the server isn't running, ApplyPilot says so and falls back to the manual path (for example
+- If the server isn't running, Offerglide says so and falls back to the manual path (for example
   the Answer bank for screening questions).

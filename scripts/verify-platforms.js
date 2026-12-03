@@ -18,7 +18,7 @@
 //   notfound  404/410
 //   error     DNS / TLS / timeout / connection failure (site dead or moved)
 //   skipped   Google/X/Reddit/LinkedIn-content search helpers (they always bot-wall scripts)
-// The JSON report goes to --out (default: <os tmp>/applypilot-platforms-report.json) and a
+// The JSON report goes to --out (default: <os tmp>/offerglide-platforms-report.json) and a
 // summary is printed. Exit code is 0 unless the script itself crashes.
 
 const fs = require('fs');
@@ -29,7 +29,7 @@ const ROOT = path.join(__dirname, '..');
 const argv = process.argv.slice(2);
 const opt = (name, def) => { const i = argv.indexOf(`--${name}`); return i >= 0 ? argv[i + 1] : def; };
 const FILE = path.resolve(opt('file', path.join(ROOT, 'electron', 'data', 'platforms.json')));
-const OUT = path.resolve(opt('out', path.join(os.tmpdir(), 'applypilot-platforms-report.json')));
+const OUT = path.resolve(opt('out', path.join(os.tmpdir(), 'offerglide-platforms-report.json')));
 const CONCURRENCY = Number(opt('concurrency', process.env.VERIFY_CONCURRENCY || 8));
 const IDS = opt('ids', '') ? new Set(opt('ids').split(',').map((s) => s.trim())) : null;
 const REGION = opt('region', '');

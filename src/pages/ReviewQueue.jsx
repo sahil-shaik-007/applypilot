@@ -88,7 +88,7 @@ function QuestionRow({ appId, profileId, q }) {
         <span className={`badge ${q.answered ? 'green' : 'amber'}`}>{q.answered ? (q.bank && !q.bank.profileId && multi ? 'Answered · shared answer' : 'Answered · in your Answer bank') : 'Open'}</span>
       </div>
       {q.hint && <div className="tiny muted" style={{ marginTop: 4 }}>{q.hint}</div>}
-      {!q.raw && <div className="tiny muted" style={{ marginTop: 4 }}>ApplyPilot did not record this field's question. Answer it on the form, then dismiss it here.</div>}
+      {!q.raw && <div className="tiny muted" style={{ marginTop: 4 }}>Offerglide did not record this field's question. Answer it on the form, then dismiss it here.</div>}
       <div className="row" style={{ marginTop: 8, gap: 8, flexWrap: 'wrap' }}>
         {opts.length ? (
           <select className="select" style={{ width: 280 }} value={draft} onChange={(e) => setDraft(e.target.value)}>
@@ -96,7 +96,7 @@ function QuestionRow({ appId, profileId, q }) {
             {opts.map((o) => <option key={o} value={o}>{o}</option>)}
           </select>
         ) : (
-          <input className="input" style={{ flex: 1, minWidth: 220 }} value={draft} disabled={!q.raw} placeholder="Type your answer once — ApplyPilot reuses it on every form that asks this" onChange={(e) => setDraft(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter') save(); }} />
+          <input className="input" style={{ flex: 1, minWidth: 220 }} value={draft} disabled={!q.raw} placeholder="Type your answer once — Offerglide reuses it on every form that asks this" onChange={(e) => setDraft(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter') save(); }} />
         )}
         <Button size="sm" variant="primary" icon={Check} disabled={!canSave} onClick={save}>Save answer</Button>
         {q.answered
@@ -168,12 +168,12 @@ export default function ReviewQueue() {
   return (
     <div className="page">
       <div className="page-head">
-        <div><h1>Review queue</h1><p>You stay in control: approve matches in bulk, and finish anything ApplyPilot couldn't answer with certainty.</p></div>
+        <div><h1>Review queue</h1><p>You stay in control: approve matches in bulk, and finish anything Offerglide couldn't answer with certainty.</p></div>
       </div>
 
       {pendingQ > 0 && (
         <motion.div className="card pad row between" style={{ marginBottom: 20, borderColor: 'rgba(129,140,248,.4)' }} initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
-          <div className="row"><MessageSquareText size={18} color="var(--accent-2)" /><span><b>{pendingQ} new screening question{pendingQ > 1 ? 's' : ''}</b> <span className="muted">— answer once and ApplyPilot remembers forever.</span></span></div>
+          <div className="row"><MessageSquareText size={18} color="var(--accent-2)" /><span><b>{pendingQ} new screening question{pendingQ > 1 ? 's' : ''}</b> <span className="muted">— answer once and Offerglide remembers forever.</span></span></div>
           <Button size="sm" variant="primary" onClick={() => app.go('qa')}>Answer now</Button>
         </motion.div>
       )}

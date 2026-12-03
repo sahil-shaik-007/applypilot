@@ -88,7 +88,7 @@ function SectionForm({ section, values, set }) {
   );
 }
 
-// Switcher for the people ApplyPilot applies for: the main profile (the default) plus extra ones, each with
+// Switcher for the people Offerglide applies for: the main profile (the default) plus extra ones, each with
 // its own values, resumes, campaigns and answers. Add, rename and delete live here.
 function ProfileSwitcher({ list, selected, onSelect, onAdd, onRename, onDelete, busy }) {
   const [adding, setAdding] = useState(false);
@@ -224,7 +224,7 @@ export default function Profile() {
   return (
     <div className="page">
       <div className="page-head">
-        <div><h1>{selected === 'main' ? 'Your profile' : (list.find((p) => p.id === selected) || {}).label || 'Profile'}</h1><p>Fill this once — ApplyPilot uses it to answer every application form and screening question. Stored only on this PC.</p></div>
+        <div><h1>{selected === 'main' ? 'Your profile' : (list.find((p) => p.id === selected) || {}).label || 'Profile'}</h1><p>Fill this once — Offerglide uses it to answer every application form and screening question. Stored only on this PC.</p></div>
         <div className="row" style={{ gap: 14 }}>
           <span className="small muted row" style={{ gap: 6 }}>{saveState === 'saving' || saveState === 'dirty' ? <><Loader2 size={13} className="spin" />Saving…</> : saveState === 'error' ? 'Save failed' : <><Check size={13} color="var(--green)" />Saved</>}</span>
           <ScoreRing score={pct} size={54} stroke={5} />

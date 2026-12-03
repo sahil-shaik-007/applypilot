@@ -10,7 +10,7 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 
 export function serviceWorker() {
   return {
-    name: 'applypilot-sw',
+    name: 'offerglide-sw',
     apply: 'build',
     generateBundle(_opts, bundle) {
       const files = Object.keys(bundle).filter((f) => f !== 'sw.js');

@@ -1,4 +1,4 @@
-# ApplyPilot mobile apps (iOS + Android)
+# Offerglide mobile apps (iOS + Android)
 
 **Goal:** the phone app does what the Windows app does, adapted to a phone:
 - search every source
@@ -58,7 +58,7 @@ export async function applyInApp({ job, profile, answers, resume /* {name, bytes
 export const notifications: { requestPermission(), notify({ title, body, data }), onTap(fn) };
 export const background: { register(), lastRun(): Promise<number|null> }; // periodic campaign checks
 export const biometric: { available(): Promise<boolean>, enable(dekRawBytes), unlock(): Promise<Uint8Array|null>, disable() };
-export const share: { onIncoming(fn /* ({url, text}) */): unsubscribe };   // "Share to ApplyPilot" from LinkedIn/Naukri apps
+export const share: { onIncoming(fn /* ({url, text}) */): unsubscribe };   // "Share to Offerglide" from LinkedIn/Naukri apps
 export const haptics: { tap(), success(), warning() };
 export async function openExternal(url): Promise<void>;
 export async function saveFile({ name, bytes, mime }): Promise<void>;       // share sheet / downloads
@@ -96,10 +96,10 @@ Nothing below can be done from this repo; none of it exists yet.
 
 - [ ] **Google Play developer account** ($25 one-time). New personal accounts need a closed test (12 testers, 14 days) before production.
 - [ ] **Android upload keystore**, then the four GitHub secrets `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD` (`docs/ANDROID.md` section 4). Keep a backup of the keystore.
-- [ ] **Apple Developer Program** ($99/yr), an App ID `com.applypilot.app`, then the secrets `APPLE_TEAM_ID`, `BUILD_CERTIFICATE_BASE64`, `P12_PASSWORD`, `BUILD_PROVISION_PROFILE_BASE64` and the App Store Connect API key secrets (`docs/IOS.md`). A Mac is only needed for the Share Extension and for debugging.
+- [ ] **Apple Developer Program** ($99/yr), an App ID `com.offerglide.com`, then the secrets `APPLE_TEAM_ID`, `BUILD_CERTIFICATE_BASE64`, `P12_PASSWORD`, `BUILD_PROVISION_PROFILE_BASE64` and the App Store Connect API key secrets (`docs/IOS.md`). A Mac is only needed for the Share Extension and for debugging.
 - [ ] **Google sign-in client IDs**: a Web client, an Android client per signing certificate SHA-1 (debug, upload, Play App Signing) and an iOS client (its reversed ID goes in the `GOOGLE_IOS_REVERSED_CLIENT_ID` build setting).
-- [ ] **A public host for the cloud server** (`https://app.applypilot.app` is the default base URL), with `/.well-known/assetlinks.json` (Android App Links) and `apple-app-site-association` (iOS universal links) served from it.
-- [ ] **Privacy policy URL**: `docs/PRIVACY.md` still describes only the desktop app ("we collect nothing"). Update it for the mobile app and ApplyPilot Cloud, then host it. Both stores require the URL.
+- [ ] **A public host for the cloud server** (`https://app.offerglide.com` is the default base URL), with `/.well-known/assetlinks.json` (Android App Links) and `apple-app-site-association` (iOS universal links) served from it.
+- [ ] **Privacy policy URL**: `docs/PRIVACY.md` still describes only the desktop app ("we collect nothing"). Update it for the mobile app and Offerglide Cloud, then host it. Both stores require the URL.
 - [ ] **Account deletion web URL** (Play requires one; the in-app delete already works).
 - [ ] **Store listing**: icon, feature graphic, screenshots (`docs/screenshots/`), descriptions, support email, content-rating and data-safety / App Privacy answers (drafts are in `docs/ANDROID.md` section 6 and `docs/IOS.md`).
 - [ ] **A test account** for the store reviewers.

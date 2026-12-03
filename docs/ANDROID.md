@@ -1,11 +1,11 @@
-# ApplyPilot for Android
+# Offerglide for Android
 
 The Android app is the React PWA in `web/client`, wrapped with **Capacitor 8**. The Gradle project lives in `web/client/android/`. See `docs/MOBILE.md` for the overall mobile architecture.
 
 | | |
 |---|---|
-| Application ID | `com.applypilot.app` |
-| App name | ApplyPilot |
+| Application ID | `com.offerglide.com` |
+| App name | Offerglide |
 | minSdk / targetSdk / compileSdk | 24 (Android 7.0) / 36 (Android 16) / 36, the Capacitor 8 defaults in `android/variables.gradle` |
 | Toolchain | JDK 21, Android Gradle Plugin 8.13.0, Gradle 8.14.3, build-tools 35/36 |
 | versionName | `version` in `web/client/package.json` |
@@ -15,10 +15,10 @@ The Android app is the React PWA in `web/client`, wrapped with **Capacitor 8**. 
 
 The scripted build (`build-local.ps1`, and therefore `npm run build:android`) is PowerShell and Windows-only. On macOS or Linux, install JDK 21 and the Android SDK yourself and use the step-by-step commands in section 2 (`./gradlew` instead of `.\gradlew.bat`).
 
-Everything goes into `%LOCALAPPDATA%\ApplyPilotBuild\`. Nothing is added to the system or user PATH, and no permanent environment variables are set.
+Everything goes into `%LOCALAPPDATA%\OfferglideBuild\`. Nothing is added to the system or user PATH, and no permanent environment variables are set.
 
 ```
-%LOCALAPPDATA%\ApplyPilotBuild\
+%LOCALAPPDATA%\OfferglideBuild\
   jdk-21\          Microsoft Build of OpenJDK 21 (zip from aka.ms/download-jdk)
   android-sdk\     cmdline-tools\latest, platform-tools, platforms\android-36, build-tools\35.0.0 + 36.0.0
                    (optional) emulator, system-images\android-36\google_apis\x86_64
@@ -32,7 +32,7 @@ One command installs it. It is safe to re-run.
 ```powershell
 cd web\client\android
 .\build-local.ps1 -Bootstrap      # JDK 21 + cmdline-tools (SHA-1 verified) + SDK packages, licenses accepted
-.\build-local.ps1 -Emulator       # optional: emulator + Android 16 Google APIs x86_64 image + AVD "ApplyPilot_API36"
+.\build-local.ps1 -Emulator       # optional: emulator + Android 16 Google APIs x86_64 image + AVD "Offerglide_API36"
 ```
 
 Here is what `-Bootstrap` does, if you need to do it by hand:
@@ -75,10 +75,9 @@ cd web\client
 npm run icons:android        # node android/scripts/icons.mjs
 ```
 
-This regenerates every launcher icon (legacy, round and adaptive foreground/background) and every splash screen (light, night, portrait and landscape) from **`build/icon.png`**, using `@capacitor/assets` easy mode on `#0a0a0a`. Re-run it whenever the logo changes, then commit the changed files under `android/app/src/main/res/mipmap-*` and `drawable-*`.
+This regenerates every launcher icon (legacy, round and adaptive foreground/background) and every splash screen (light, night, portrait and landscape) from the brand renders in **`assets/brand/png/`**. `node assets/brand/build-icons.js` (repo root) builds those renders and runs this script for you. The legacy icon comes from `icon-1024.png`, the adaptive 108dp layers (no inset) from `foreground-1024.png` and `background-1024.png`, and the round icon from both. Splash screens are the app icon on `#0a0a0a`. Re-run it whenever the logo changes, then commit the changed files under `android/app/src/main/res/mipmap-*` and `drawable-*`.
 
 Options (environment variables):
-- `ICON_SRC=path\to\logo-1024.png` uses a different source (1024 px or larger is best)
 - `ICON_BG=#0a0a0a`
 - `SPLASH_SCALE=0.3`
 
@@ -90,8 +89,8 @@ On Android 12+, the system splash uses `windowSplashScreenBackground=#0a0a0a`, w
 |---|---|---|
 | Theme | `res/values/styles.xml`, `colors.xml` | Always dark (`Theme.AppCompat.NoActionBar`, force-dark off). Status bar, navigation bar and window background are `#0a0a0a`, accent `#818cf8`. Launch theme is `Theme.SplashScreen`, then `AppTheme.NoActionBar`. |
 | Permissions | `AndroidManifest.xml` | Kept: `INTERNET`, `ACCESS_NETWORK_STATE`, `POST_NOTIFICATIONS`, `USE_BIOMETRIC`, `RECEIVE_BOOT_COMPLETED`, `WAKE_LOCK` (background checks through WorkManager and notification rescheduling). Removed with `tools:node="remove"` although plugins declare them: all **location** permissions (background-runner), `SCHEDULE_EXACT_ALARM`/`USE_EXACT_ALARM`, `CAMERA` (inappbrowser), `USE_CREDENTIALS`, storage, `AD_ID`. |
-| Share target | `MainActivity.java` + `ACTION_SEND text/plain` filter | "Share to ApplyPilot" from LinkedIn, Naukri or a browser. See the share contract below. |
-| Deep links | manifest | `applypilot://…` (custom scheme). Verified `https://app.applypilot.app/{open,job,share}…` App Links (`autoVerify`). Change the host with `-Papplypilot.appLinkHost=…`. |
+| Share target | `MainActivity.java` + `ACTION_SEND text/plain` filter | "Share to Offerglide" from LinkedIn, Naukri or a browser. See the share contract below. |
+| Deep links | manifest | `offerglide://…` (custom scheme). Verified `https://app.offerglide.com/{open,job,share}…` App Links (`autoVerify`). Change the host with `-Pofferglide.comLinkHost=…`. |
 | Network security | `res/xml/network_security_config.xml` | HTTPS only, system CAs only, `usesCleartextTraffic=false`. |
 | Debug-only cleartext | `app/src/debug/res/xml/network_security_config.xml` | Debug builds also allow cleartext to `localhost`, `127.0.0.1` and `10.0.2.2` (the host PC seen from the emulator), and trust user CAs. Release builds never include this file. |
 | Backups | `data_extraction_rules.xml`, `allowBackup=false` | No cloud backup and no device-to-device transfer. Session tokens must not migrate. Vault data re-syncs (E2E encrypted) after sign-in. |
@@ -105,14 +104,14 @@ On Android 12+, the system splash uses `windowSplashScreenBackground=#0a0a0a`, w
 Android delivers a share as `ACTION_SEND` + `EXTRA_TEXT`. Capacitor's App plugin forwards only `ACTION_VIEW` to JS. So `MainActivity` rewrites the share into a deep link, with no extra plugin:
 
 ```
-applypilot://share?url=<first http(s) URL in the text>&text=<shared text, max 4000 chars>&subject=<EXTRA_SUBJECT>
+offerglide://share?url=<first http(s) URL in the text>&text=<shared text, max 4000 chars>&subject=<EXTRA_SUBJECT>
 ```
 
 The JS side reads it with the standard App APIs:
 
 ```js
 import { App } from '@capacitor/app';
-const handle = (u) => { const x = new URL(u); if (x.protocol === 'applypilot:' && x.host === 'share')
+const handle = (u) => { const x = new URL(u); if (x.protocol === 'offerglide:' && x.host === 'share')
   fn({ url: x.searchParams.get('url') || '', text: x.searchParams.get('text') || '' }); };
 const launch = await App.getLaunchUrl(); if (launch?.url) handle(launch.url);         // cold start
 const sub = await App.addListener('appUrlOpen', (e) => handle(e.url));               // app already running
@@ -121,20 +120,20 @@ const sub = await App.addListener('appUrlOpen', (e) => handle(e.url));          
 Test it with:
 
 ```
-adb shell am start -a android.intent.action.SEND -t text/plain --es android.intent.extra.TEXT "Check this https://www.linkedin.com/jobs/view/123" com.applypilot.app
+adb shell am start -a android.intent.action.SEND -t text/plain --es android.intent.extra.TEXT "Check this https://www.linkedin.com/jobs/view/123" com.offerglide.com
 ```
 
-### App Links (`https://app.applypilot.app/...`)
+### App Links (`https://app.offerglide.com/...`)
 
-Serve `https://app.applypilot.app/.well-known/assetlinks.json` (from `web/server`). It must list the **Play App Signing** SHA-256 and the upload or debug SHA-256 values:
+Serve `https://app.offerglide.com/.well-known/assetlinks.json` (from `web/server`). It must list the **Play App Signing** SHA-256 and the upload or debug SHA-256 values:
 
 ```json
 [{ "relation": ["delegate_permission/common.handle_all_urls"],
-   "target": { "namespace": "android_app", "package_name": "com.applypilot.app",
+   "target": { "namespace": "android_app", "package_name": "com.offerglide.com",
                "sha256_cert_fingerprints": ["<PLAY_APP_SIGNING_SHA256>", "<UPLOAD_SHA256>"] } }]
 ```
 
-Until that file is served, `https://` links open in the browser and `applypilot://` links still work.
+Until that file is served, `https://` links open in the browser and `offerglide://` links still work.
 
 ### Push notifications
 
@@ -147,31 +146,31 @@ Until that file is served, `https://` links open in the browser and `applypilot:
 Create the upload key once and store it **outside the repo**, for example in a password manager plus an offline backup:
 
 ```powershell
-& "$env:LOCALAPPDATA\ApplyPilotBuild\jdk-21\bin\keytool.exe" -genkeypair -v -keystore "$HOME\keys\applypilot-upload.jks" `
-  -alias applypilot-upload -keyalg RSA -keysize 4096 -validity 10000
+& "$env:LOCALAPPDATA\OfferglideBuild\jdk-21\bin\keytool.exe" -genkeypair -v -keystore "$HOME\keys\offerglide-upload.jks" `
+  -alias offerglide-upload -keyalg RSA -keysize 4096 -validity 10000
 ```
 
 Provide the values to Gradle in **one** of these ways:
 
 | Env var (CI, one-off shells) | Gradle property (`%USERPROFILE%\.gradle\gradle.properties`, never the repo) |
 |---|---|
-| `ANDROID_KEYSTORE_PATH` | `applypilot.keystore.path` |
-| `ANDROID_KEYSTORE_PASSWORD` | `applypilot.keystore.password` |
-| `ANDROID_KEY_ALIAS` | `applypilot.key.alias` |
-| `ANDROID_KEY_PASSWORD` | `applypilot.key.password` |
+| `ANDROID_KEYSTORE_PATH` | `offerglide.keystore.path` |
+| `ANDROID_KEYSTORE_PASSWORD` | `offerglide.keystore.password` |
+| `ANDROID_KEY_ALIAS` | `offerglide.key.alias` |
+| `ANDROID_KEY_PASSWORD` | `offerglide.key.password` |
 
 Then run `.\build-local.ps1 -Task bundleRelease` and verify the signature with `jarsigner -verify app\build\outputs\bundle\release\app-release.aab`.
 
 **CI** (`.github/workflows/android.yml`):
-- Every push to `main` that touches `web/**` (and PRs touching `web/client`) builds the web client, runs `cap sync`, then `assembleDebug`. The APK is uploaded as artifact `applypilot-debug-apk`.
-- When all four secrets exist, the workflow also builds a **signed release AAB** plus `mapping.txt` (artifact `applypilot-release-aab`). The secrets are `ANDROID_KEYSTORE_BASE64` (`[Convert]::ToBase64String([IO.File]::ReadAllBytes("applypilot-upload.jks"))`), `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS` and `ANDROID_KEY_PASSWORD`. versionCode is the CI run number.
+- Every push to `main` that touches `web/**` (and PRs touching `web/client`) builds the web client, runs `cap sync`, then `assembleDebug`. The APK is uploaded as artifact `offerglide-debug-apk`.
+- When all four secrets exist, the workflow also builds a **signed release AAB** plus `mapping.txt` (artifact `offerglide-release-aab`). The secrets are `ANDROID_KEYSTORE_BASE64` (`[Convert]::ToBase64String([IO.File]::ReadAllBytes("offerglide-upload.jks"))`), `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS` and `ANDROID_KEY_PASSWORD`. versionCode is the CI run number.
 
 ## 5. Testing
 
 - **Emulator** (optional, needs about 3 GB of free RAM): run `.\build-local.ps1 -Emulator`. Then:
   ```powershell
-  $env:ANDROID_AVD_HOME="$env:LOCALAPPDATA\ApplyPilotBuild\avd"
-  & "$env:LOCALAPPDATA\ApplyPilotBuild\android-sdk\emulator\emulator.exe" -avd ApplyPilot_API36 -memory 2048 -no-snapshot
+  $env:ANDROID_AVD_HOME="$env:LOCALAPPDATA\OfferglideBuild\avd"
+  & "$env:LOCALAPPDATA\OfferglideBuild\android-sdk\emulator\emulator.exe" -avd Offerglide_API36 -memory 2048 -no-snapshot
   ```
   WHPX (Windows Hypervisor Platform) acceleration is available on the dev PC.
 - **Local server from the emulator:** start the server with `AP_DEV_LOGIN=1` (see `docs/CLOUD.md`). In the app's server URL setting, use `http://10.0.2.2:<port>`. Only debug builds allow that cleartext.
@@ -182,26 +181,26 @@ Then run `.\build-local.ps1 -Task bundleRelease` and verify the signature with `
   - Dev login works against 10.0.2.2.
   - Bottom navigation works.
   - Back button behaviour is correct.
-  - The share intent from the `adb` command above opens ApplyPilot with the job URL.
-  - `applypilot://open` opens the app.
+  - The share intent from the `adb` command above opens Offerglide with the job URL.
+  - `offerglide://open` opens the app.
   - Notification permission is requested on Android 13+.
 
 ## 6. Google Play publishing checklist
 
 1. **Developer account:** Google Play Console, $25 one-time. New personal accounts must run a closed test with at least 12 testers for 14 days before production access.
 2. **Create the app:**
-   - Name: ApplyPilot
+   - Name: Offerglide
    - Default language: en-US
    - App, Free (or paid if licensing is sold in-app; Play billing rules apply to digital goods sold *inside* the app)
 3. **Play App Signing:** enroll (the default). Upload the first AAB signed with the upload key. Copy the **App signing key certificate** SHA-1 and SHA-256 from *Setup → App integrity*.
 4. **Google Sign-In** (`@capgo/capacitor-social-login`, Credential Manager):
    - In Google Cloud Console → Credentials, use the **same project** as the server's Web client ID.
-   - Create **Android** OAuth clients for package `com.applypilot.app`, one per certificate:
+   - Create **Android** OAuth clients for package `com.offerglide.com`, one per certificate:
      - debug keystore SHA-1, from `cd web\client\android; .\gradlew.bat signingReport --no-daemon` (debug variant), or `keytool -list -v -keystore %USERPROFILE%\.android\debug.keystore -storepass android`
-     - upload key SHA-1, from `keytool -list -v -keystore applypilot-upload.jks`
+     - upload key SHA-1, from `keytool -list -v -keystore offerglide-upload.jks`
      - **Play App Signing** SHA-1 (step 3). Builds installed from Play are signed with this key.
    - Pass the **Web** client ID (not the Android one) as `webClientId` to `SocialLogin.initialize()`.
-5. **Privacy policy URL:** host `docs/PRIVACY.md` publicly (for example `https://app.applypilot.app/privacy`). It must cover the mobile app and ApplyPilot Cloud: Google account email, name and picture; encrypted vault; job search queries; direct calls to Anthropic with the user's own key; employer forms; account deletion. The current `docs/PRIVACY.md` describes only the desktop app ("we collect nothing"), so **update it before submitting**.
+5. **Privacy policy URL:** host `docs/PRIVACY.md` publicly (for example `https://app.offerglide.com/privacy`). It must cover the mobile app and Offerglide Cloud: Google account email, name and picture; encrypted vault; job search queries; direct calls to Anthropic with the user's own key; employer forms; account deletion. The current `docs/PRIVACY.md` describes only the desktop app ("we collect nothing"), so **update it before submitting**.
 6. **Data safety form** (based on `docs/PRIVACY.md` and `docs/CLOUD.md`):
    - Data collected or shared: **Yes, collected.**
      - *Personal info → Name, Email address:* collected (Google Sign-In identity). Purpose: Account management. Not shared. Required for cloud sync.
@@ -214,7 +213,7 @@ Then run `.\build-local.ps1 -Task bundleRelease` and verify the signature with `
      - *Location, Financial info, Health, Contacts, Messages, Photos/Videos, Audio, Calendar:* **No.**
    - Data shared with third parties: **No.** Data the user sends to Anthropic with their own API key, or types into employer forms, is user-initiated transfer to a service the user chose. Google classes this as not "sharing", but say so in the explanation.
    - Data encrypted in transit: **Yes** (HTTPS only; cleartext is disabled in release builds).
-   - Users can request deletion: **Yes.** In-app *Delete account* hard-deletes immediately. Also provide a **web deletion URL** (Play requires one), for example `https://app.applypilot.app/delete-account` or a support email flow.
+   - Users can request deletion: **Yes.** In-app *Delete account* hard-deletes immediately. Also provide a **web deletion URL** (Play requires one), for example `https://app.offerglide.com/delete-account` or a support email flow.
    - Independent security review: No (optional).
 7. **Content rating (IARC questionnaire):** category Utility / Productivity. No violence, sexual content, profanity, drugs, gambling or user-to-user communication. No sharing of location. Expected rating: **Everyone / PEGI 3**. Target audience: 18+ (job seekers). Not designed for children; the privacy policy says 16+.
 8. **App access:** reviewers need to sign in. Provide a test Google account, or a demo mode, with instructions for creating a vault passphrase.
@@ -234,12 +233,12 @@ Then run `.\build-local.ps1 -Task bundleRelease` and verify the signature with `
     - 1024×500 feature graphic
     - at least 2 phone screenshots (`docs/screenshots/android-*.png`)
     - short description (80 chars) and full description
-    - contact email `support@applypilot.app`
+    - contact email `support@offerglide.com`
 11. **Release:** upload `app-release.aab` and `mapping.txt` to *Internal testing*, then Closed, then Production. Bump `version` in `web/client/package.json` for every release; CI bumps versionCode automatically.
 
 ## 7. Troubleshooting
 
-- *`SDK location not found`:* `ANDROID_HOME` isn't set in this shell. Use `build-local.ps1`, or create `android/local.properties` with `sdk.dir=C:\\Users\\<you>\\AppData\\Local\\ApplyPilotBuild\\android-sdk` (gitignored).
+- *`SDK location not found`:* `ANDROID_HOME` isn't set in this shell. Use `build-local.ps1`, or create `android/local.properties` with `sdk.dir=C:\\Users\\<you>\\AppData\\Local\\OfferglideBuild\\android-sdk` (gitignored).
 - *Out-of-memory or very slow builds:* close other apps. Keep `--no-daemon`. Use `.\gradlew.bat --stop` to kill stray daemons.
 - *`Package build-tools not found` from sdkmanager:* use `/` instead of `;` in package paths (cmdline-tools 23+ on cmd.exe).
 - *Google Sign-In `[28444] Developer console is not set up correctly`:* the SHA-1 or package isn't registered for the certificate that signed the installed build (see §6.4).

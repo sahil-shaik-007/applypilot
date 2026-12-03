@@ -1,4 +1,4 @@
-// Desktop side of ApplyPilot Cloud: zero-knowledge sync with the web/phone app (see docs/CLOUD.md).
+// Desktop side of Offerglide Cloud: zero-knowledge sync with the web/phone app (see docs/CLOUD.md).
 //
 // Linking: the user creates a one-time code on the website, enters it here with their vault
 // passphrase. We redeem the code for a device token, download the (wrapped) vault, unwrap the
@@ -42,7 +42,7 @@ class CloudSync {
     });
     if (raw) return res;
     const data = await res.json().catch(() => ({}));
-    if (res.status === 401) { const e = new Error('This device was unlinked from your ApplyPilot account. Link it again in Settings → Phone & web.'); e.status = 401; throw e; }
+    if (res.status === 401) { const e = new Error('This device was unlinked from your Offerglide account. Link it again in Settings → Phone & web.'); e.status = 401; throw e; }
     if (!res.ok && res.status !== 409) throw Object.assign(new Error(data.error || `Server error ${res.status}`), { status: res.status, data });
     return { status: res.status, data };
   }

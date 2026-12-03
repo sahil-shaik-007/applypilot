@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- Android adaptive-icon foreground / maskable: light mark inside the 66% safe zone, transparent. -->
+  <defs>
+    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dfe5ff"/>
+    </linearGradient>
+    <linearGradient id="trail" gradientUnits="userSpaceOnUse" x1="150" y1="0" x2="596" y2="0">
+      <stop offset="0" stop-color="#e0e7ff" stop-opacity=".05"/><stop offset=".45" stop-color="#e0e7ff" stop-opacity=".7"/><stop offset="1" stop-color="#e8ecff"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(512 512) scale(0.66) translate(-498 -500)">
+    <path d="M149.8 759C226.6 744.3 298.1 711.3 371.5 685.7C444.4 660.4 519.8 645.1 595.9 633.1L596.1 750C525.2 738.7 453.9 731.6 382.1 736.4C304.8 741.8 227 751.9 150.2 761Z" fill="url(#trail)"/>
+    <path d="M346 500a250 250 0 1 0 500 0a250 250 0 1 0 -500 0ZM466 488a146 146 0 1 1 292 0a146 146 0 1 1 -292 0Z" fill-rule="evenodd" fill="url(#ring)"/>
+  </g>
+</svg>

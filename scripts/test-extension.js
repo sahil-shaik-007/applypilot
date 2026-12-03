@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// End-to-end tests for the ApplyPilot browser extension + desktop bridge (electron/bridge.js).
+// End-to-end tests for the Offerglide browser extension + desktop bridge (electron/bridge.js).
 //
 //   node scripts/test-extension.js [--headed] [--no-real] [--screenshots]
 //
@@ -20,9 +20,9 @@ const fs = require('fs');
 
 // Edge when installed, else Playwright's own Chromium (`npx playwright-core install chromium`):
 // branded Chrome 137+ ignores --load-extension. The 'chromium' channel is the full build, not the
-// headless shell, which cannot run extensions. Override with APPLYPILOT_BROWSER.
+// headless shell, which cannot run extensions. Override with OFFERGLIDE_BROWSER.
 const EDGE_PATHS = ['C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe', 'C:\\Program Files\\Microsoft\\Edge\\Application\\msedge.exe', '/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge', '/usr/bin/microsoft-edge'];
-const BROWSER = process.env.APPLYPILOT_BROWSER || (EDGE_PATHS.some((p) => fs.existsSync(p)) ? 'msedge' : 'chromium');
+const BROWSER = process.env.OFFERGLIDE_BROWSER || (EDGE_PATHS.some((p) => fs.existsSync(p)) ? 'msedge' : 'chromium');
 const BROWSER_OPTS = { channel: BROWSER };
 const os = require('os');
 const path = require('path');
@@ -51,7 +51,7 @@ function collection(data) {
 }
 function fakeStore(tmp) {
   const resumePath = path.join(tmp, 'resume.pdf');
-  fs.writeFileSync(resumePath, Buffer.from('%PDF-1.4\n% ApplyPilot test resume\n1 0 obj<<>>endobj\ntrailer<<>>\n%%EOF\n'));
+  fs.writeFileSync(resumePath, Buffer.from('%PDF-1.4\n% Offerglide test resume\n1 0 obj<<>>endobj\ntrailer<<>>\n%%EOF\n'));
   const store = {
     settings: collection({ notifications: true }),
     profile: collection({ values: {
@@ -199,7 +199,7 @@ function copyExtensionForTest(dest) {
 // ------------------------------------------------------------------ live job URLs (read-only)
 async function liveUrls() {
   const out = [];
-  const get = async (u, json = true) => { const r = await fetch(u, { signal: AbortSignal.timeout(12000), headers: { 'User-Agent': 'Mozilla/5.0 ApplyPilot-test' } }); if (!r.ok) throw new Error(`HTTP ${r.status}`); return json ? r.json() : r.text(); };
+  const get = async (u, json = true) => { const r = await fetch(u, { signal: AbortSignal.timeout(12000), headers: { 'User-Agent': 'Mozilla/5.0 Offerglide-test' } }); if (!r.ok) throw new Error(`HTTP ${r.status}`); return json ? r.json() : r.text(); };
   let companies = {};
   try { companies = require('../electron/data/companies.json'); } catch { /* */ }
   for (const c of (companies.greenhouse || []).slice(0, 8)) {
@@ -243,7 +243,7 @@ async function liveUrls() {
     r = await raw(port, { path: '/status', headers: { Host: `evil.example:${port}`, Origin: EXT_A } });
     check('rejects foreign Host header (DNS rebinding)', r.status === 403);
     r = await raw(port, { path: '/status', headers: H({ Origin: EXT_A }) });
-    check('unpaired /status is 401 but identifies the app', r.status === 401 && r.json && r.json.app === 'ApplyPilot' && !r.headers['access-control-allow-origin']);
+    check('unpaired /status is 401 but identifies the app', r.status === 401 && r.json && r.json.app === 'Offerglide' && !r.headers['access-control-allow-origin']);
     r = await raw(port, { method: 'OPTIONS', path: '/jobs', headers: H({ Origin: EXT_A, 'Access-Control-Request-Method': 'POST' }) });
     check('preflight from unknown extension refused', r.status === 403);
     const c1 = bridge.getPairingCode().code;
@@ -262,7 +262,7 @@ async function liveUrls() {
     check('only the token hash is stored', !JSON.stringify(store.settings.get()).includes(token) && bridge.listPairings().length === 1 && !('tokenHash' in bridge.listPairings()[0]));
     const AUTH = (o = EXT_A) => H({ Origin: o, Authorization: `Bearer ${token}` });
     r = await raw(port, { path: '/status', headers: AUTH() });
-    check('authorised /status works, CORS echoes exact origin', r.status === 200 && r.json.app === 'ApplyPilot' && r.headers['access-control-allow-origin'] === EXT_A);
+    check('authorised /status works, CORS echoes exact origin', r.status === 200 && r.json.app === 'Offerglide' && r.headers['access-control-allow-origin'] === EXT_A);
     r = await raw(port, { method: 'OPTIONS', path: '/jobs', headers: H({ Origin: EXT_A, 'Access-Control-Request-Method': 'POST' }) });
     check('preflight for paired extension: exact origin, never *', r.status === 204 && r.headers['access-control-allow-origin'] === EXT_A);
     r = await raw(port, { path: '/status', headers: AUTH(EXT_B) });
@@ -373,7 +373,7 @@ async function liveUrls() {
     check('re-opening shows "already in your tracker"', /Already in your tracker · saved/.test(await pop.textContent('#existing')));
     await pop.click('#saveBtn');
     await pop.waitForSelector('#saveMsg.ok');
-    check('second save is de-duplicated', store.applications.get().items.length === 1 && /Already in ApplyPilot/.test(await pop.textContent('#saveMsg')));
+    check('second save is de-duplicated', store.applications.get().items.length === 1 && /Already in Offerglide/.test(await pop.textContent('#saveMsg')));
     await pop.close();
 
     // ---- LinkedIn-like (site selectors, no JSON-LD)
@@ -426,7 +426,7 @@ async function liveUrls() {
         secret: $('q_secret').value, team: $('q_team').value, hear: $('hear').value, gender: $('gender').selectedOptions[0].textContent,
         pw: $('pw').value, otp: $('otp').value, consent: $('consent').checked, file: $('resume').files[0] ? `${$('resume').files[0].name}:${$('resume').files[0].size}` : '',
         submitted: window.__submitted || 0, url: location.href, marked: document.querySelectorAll('[data-ap-mark=filled]').length, needs: document.querySelectorAll('[data-ap-mark=needs]').length,
-        toast: !!document.getElementById('__applypilot_toast'),
+        toast: !!document.getElementById('__offerglide_toast'),
       };
     });
     check('autofill: names, email, phone', v.first === 'Asha' && v.last === 'Rao' && v.email === 'asha.rao@example.com' && v.phone === '9876543210', `${v.first} ${v.last} ${v.email} ${v.phone}`);

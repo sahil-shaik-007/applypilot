@@ -1,4 +1,4 @@
-// ApplyPilot Cloud server entry point.
+// Offerglide Cloud server entry point.
 //   node server/index.js               (development defaults)
 //   node server/index.js --production  (same as NODE_ENV=production; used by `npm start`)
 if (process.argv.includes('--production')) process.env.NODE_ENV = 'production';
@@ -10,30 +10,30 @@ let config;
 try {
   config = loadConfig(process.env);
 } catch (e) {
-  console.error(`[applypilot-cloud] ${e.message}`);
+  console.error(`[offerglide-cloud] ${e.message}`);
   process.exit(1);
 }
 
 if (config.production && !config.googleClientId) {
-  console.warn('[applypilot-cloud] GOOGLE_CLIENT_ID is not set: nobody will be able to sign in.');
+  console.warn('[offerglide-cloud] GOOGLE_CLIENT_ID is not set: nobody will be able to sign in.');
 }
 if (config.production && !config.push.subject) {
-  console.warn('[applypilot-cloud] VAPID_SUBJECT is not set: using APP_ORIGIN as the Web Push contact.');
+  console.warn('[offerglide-cloud] VAPID_SUBJECT is not set: using APP_ORIGIN as the Web Push contact.');
 }
-if (!config.push.fcm) console.log('[applypilot-cloud] FCM not configured (FCM_SERVICE_ACCOUNT): Android push is skipped.');
-if (!config.push.apns) console.log('[applypilot-cloud] APNs not configured (APNS_*): iOS push is skipped.');
+if (!config.push.fcm) console.log('[offerglide-cloud] FCM not configured (FCM_SERVICE_ACCOUNT): Android push is skipped.');
+if (!config.push.apns) console.log('[offerglide-cloud] APNs not configured (APNS_*): iOS push is skipped.');
 if (config.devLogin) {
-  console.warn('[applypilot-cloud] DEV LOGIN ENABLED (AP_DEV_LOGIN=1). Anyone can sign in as any email. Never use outside local development.');
+  console.warn('[offerglide-cloud] DEV LOGIN ENABLED (AP_DEV_LOGIN=1). Anyone can sign in as any email. Never use outside local development.');
 }
 
 const running = await startServer(config);
-console.log(`[applypilot-cloud] v${config.version} listening on :${running.port} (${config.production ? 'production' : 'development'}), app origin ${config.appOrigin}`);
+console.log(`[offerglide-cloud] v${config.version} listening on :${running.port} (${config.production ? 'production' : 'development'}), app origin ${config.appOrigin}`);
 
 let stopping = false;
 const shutdown = async (sig) => {
   if (stopping) return;
   stopping = true;
-  console.log(`[applypilot-cloud] ${sig} received, shutting down`);
+  console.log(`[offerglide-cloud] ${sig} received, shutting down`);
   const t = setTimeout(() => process.exit(0), 5000);
   t.unref();
   await running.close();

@@ -160,7 +160,7 @@ export default function Jobs({ params }) {
               <input type="range" className="range" min={0} max={95} step={5} value={f.minScore} onChange={(e) => setF({ ...f, minScore: +e.target.value })} />
             </div>
             <PeriodPicker label="Posted within" value={f.postedHours} onChange={(v) => setF({ ...f, postedHours: v })} />
-            <PeriodPicker label="Found within (first seen by ApplyPilot)" value={f.foundHours} onChange={(v) => setF({ ...f, foundHours: v })} />
+            <PeriodPicker label="Found within (first seen by Offerglide)" value={f.foundHours} onChange={(v) => setF({ ...f, foundHours: v })} />
             <div>
               <span className="field-label">Country</span>
               <select className="select" value={f.country} onChange={(e) => setF({ ...f, country: e.target.value })}>

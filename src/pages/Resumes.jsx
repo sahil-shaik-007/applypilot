@@ -61,7 +61,7 @@ export function ResumeChips() {
   const app = useApp();
   if (!app.resumes.length) return null;
   const remove = async (r) => {
-    if (!(await app.confirm({ title: 'Remove resume?', message: `"${r.fileName}" will be removed from ApplyPilot. Campaigns using it switch to automatic resume selection.`, confirmLabel: 'Remove' }))) return;
+    if (!(await app.confirm({ title: 'Remove resume?', message: `"${r.fileName}" will be removed from Offerglide. Campaigns using it switch to automatic resume selection.`, confirmLabel: 'Remove' }))) return;
     try { app.set({ resumes: await app.run('resumes:delete', [r.id]) }); app.toast(`Removed ${r.fileName}`, 'success'); } catch {}
   };
   return (
@@ -97,7 +97,7 @@ export function FillProfileModal({ open, onClose, resumeId }) {
       <Button onClick={() => fill(true)} loading={busy}>Overwrite everything</Button>
       <Button variant="primary" icon={Wand2} onClick={() => fill(false)} loading={busy}>Fill empty fields</Button>
     </>}>
-      <p className="muted" style={{ marginTop: 0 }}>ApplyPilot reads your resume and fills in your name, contact details, links, skills, experience{app.settings.keys.anthropic ? ', work history, education and more (using AI)' : ''}. You can review and edit everything in the Profile tab.</p>
+      <p className="muted" style={{ marginTop: 0 }}>Offerglide reads your resume and fills in your name, contact details, links, skills, experience{app.settings.keys.anthropic ? ', work history, education and more (using AI)' : ''}. You can review and edit everything in the Profile tab.</p>
       {!app.settings.keys.anthropic && <p className="small dim">Tip: add an Anthropic API key in Settings for a much more complete import (work history, education, projects).</p>}
     </Modal>
   );
@@ -170,7 +170,7 @@ export default function Resumes() {
   return (
     <div className="page">
       <div className="page-head">
-        <div><h1>Resumes</h1><p>Keep a tailored resume per role. Tag each with roles — ApplyPilot sends the best one to every job, then shows which converts best.</p></div>
+        <div><h1>Resumes</h1><p>Keep a tailored resume per role. Tag each with roles — Offerglide sends the best one to every job, then shows which converts best.</p></div>
         <span className="badge">{app.resumes.length}/{app.plan.resumes} on {app.plan.label}</span>
       </div>
       <Dropzone onDone={(r) => { if (profileEmpty && r[0]) setFillFor(r[0].resume.id); }} />

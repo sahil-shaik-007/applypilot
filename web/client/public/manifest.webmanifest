@@ -1,7 +1,7 @@
 {
-  "name": "ApplyPilot",
-  "short_name": "ApplyPilot",
-  "description": "Search every job board, ranked to your resume. Apply from your phone or send jobs to your laptop. End-to-end encrypted.",
+  "name": "Offerglide",
+  "short_name": "Offerglide",
+  "description": "Glide to your next offer. Search every job board, ranked to your resume. Apply from your phone or send jobs to your laptop. End-to-end encrypted.",
   "id": "/",
   "start_url": "/?source=pwa",
   "scope": "/",

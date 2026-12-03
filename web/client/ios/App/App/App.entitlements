@@ -5,7 +5,7 @@
 	<!-- Push notifications. development for Debug, production for Release (APS_ENVIRONMENT build setting). -->
 	<key>aps-environment</key>
 	<string>$(APS_ENVIRONMENT)</string>
-	<!-- Universal links. PLACEHOLDER domain: replace with the real ApplyPilot Cloud host (APP_ORIGIN)
+	<!-- Universal links. PLACEHOLDER domain: replace with the real Offerglide Cloud host (APP_ORIGIN)
 	     and serve /.well-known/apple-app-site-association from it (see docs/IOS.md). -->
 	<key>com.apple.developer.associated-domains</key>
 	<array>

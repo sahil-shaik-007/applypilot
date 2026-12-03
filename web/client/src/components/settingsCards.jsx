@@ -28,7 +28,7 @@ export function ApplyingCard() {
       </div>
       <div><span className="field-label">Default apply mode</span><Seg full value={s.defaultApplyMode === 'auto' ? 'auto' : 'review'} onChange={(v) => save({ defaultApplyMode: v })} options={[{ value: 'review', label: 'Fill, I submit' }, { value: 'auto', label: 'Autopilot' }]} /></div>
       {[
-        ['campaignsOnPhone', 'Run campaigns on this phone', 'Searches due campaigns while ApplyPilot is open', true],
+        ['campaignsOnPhone', 'Run campaigns on this phone', 'Searches due campaigns while Offerglide is open', true],
         ['aiAnswerQuestions', 'Let AI answer new form questions', 'Only when it is confident; otherwise the question goes to your Answer bank', false],
         ['notifyMatches', 'Notify me about new matches', 'Phone app only', true],
       ].map(([k, label, help, def]) => (
@@ -87,7 +87,7 @@ export function BrowserHelperCard() {
       <div className="tiny dim">{target === 'browser' ? 'Apply in browser opens the job in a new tab and fills it from your profile, answers and resume. You review and press Submit.' : 'Lets this web app fill job application forms in Chrome or Edge on this computer. Your details go from this page to the extension and then only to the job site you are applying on.'}</div>
       {target !== 'browser' && (
         <ol className="small muted" style={{ margin: 0, paddingLeft: 20, lineHeight: 1.8 }}>
-          <li><a href="/applypilot-extension.zip" download>Download the extension</a> and unzip it.</li>
+          <li><a href="/offerglide-extension.zip" download>Download the extension</a> and unzip it.</li>
           <li>Open <span className="kbd">chrome://extensions</span> (Edge: <span className="kbd">edge://extensions</span>), turn on <b style={{ color: 'var(--fg)' }}>Developer mode</b>, choose <b style={{ color: 'var(--fg)' }}>Load unpacked</b> and pick the unzipped folder.</li>
           <li>In its options, add this address: <button type="button" className="kbd" onClick={async () => { await copyText(window.location.origin); app.toast('Address copied', 'success'); }} title="Copy">{window.location.origin}</button></li>
           <li>Come back and press <b style={{ color: 'var(--fg)' }}>Check again</b>.</li>
@@ -95,7 +95,7 @@ export function BrowserHelperCard() {
       )}
       <div className="row" style={{ gap: 8, flexWrap: 'wrap' }}>
         <Button icon={RefreshCw} loading={busy} onClick={check} data-testid="helper-check">Check again</Button>
-        {target !== 'browser' && <Button icon={Download} onClick={() => openUrl(new URL('/applypilot-extension.zip', window.location.href).href)}>Download</Button>}
+        {target !== 'browser' && <Button icon={Download} onClick={() => openUrl(new URL('/offerglide-extension.zip', window.location.href).href)}>Download</Button>}
       </div>
     </div>
   );

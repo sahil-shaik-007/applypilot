@@ -129,8 +129,8 @@ describe('push: VAPID and Web Push', () => {
     assert.equal(call.headers.Urgency, 'normal');
     assert.equal(call.headers.Topic, 'new-matches');
     const payload = b.decrypt(call.body);
-    assert.deepEqual(payload, { title: 'ApplyPilot', body: '3 new matches — open ApplyPilot', tag: 'ap-new-matches', url: '/', count: 3 });
-    assert.equal(notificationBody(1), '1 new match — open ApplyPilot');
+    assert.deepEqual(payload, { title: 'Offerglide', body: '3 new matches — open Offerglide', tag: 'ap-new-matches', url: '/', count: 3 });
+    assert.equal(notificationBody(1), '1 new match — open Offerglide');
     // The test endpoint: same content-free shape.
     calls.length = 0;
     const test2 = await c.post('/api/push/test', {});
@@ -221,7 +221,7 @@ describe('push: FCM HTTP v1 and APNs', () => {
     t = await startTestServer({
       env: {
         FCM_SERVICE_ACCOUNT: JSON.stringify({ client_email: 'push@proj-1.iam.gserviceaccount.com', private_key: '-----BEGIN PRIVATE KEY-----\nAA\n-----END PRIVATE KEY-----\n', project_id: 'proj-1' }),
-        APNS_KEY_ID: 'KEYID12345', APNS_TEAM_ID: 'TEAMID1234', APNS_BUNDLE_ID: 'app.applypilot.test',
+        APNS_KEY_ID: 'KEYID12345', APNS_TEAM_ID: 'TEAMID1234', APNS_BUNDLE_ID: 'app.offerglide.test',
         APNS_PRIVATE_KEY: privateKey.export({ type: 'pkcs8', format: 'pem' }).replace(/\n/g, '\\n'),
       },
       deps: {
@@ -253,7 +253,7 @@ describe('push: FCM HTTP v1 and APNs', () => {
     assert.equal(ok.url, 'https://fcm.test/v1/projects/proj-1/messages:send');
     assert.equal(ok.headers.authorization, 'Bearer fake-access-token');
     const msg = JSON.parse(ok.body).message;
-    assert.deepEqual(msg.notification, { title: 'ApplyPilot', body: '4 new matches — open ApplyPilot' });
+    assert.deepEqual(msg.notification, { title: 'Offerglide', body: '4 new matches — open Offerglide' });
     assert.deepEqual(msg.data, { type: 'new-matches', count: '4' });
     assert.equal(t.ctx.repo.q.pushCount.get(u.id).n, 1);
   });
@@ -267,14 +267,14 @@ describe('push: FCM HTTP v1 and APNs', () => {
     assert.deepEqual(out, { sent: 1, failed: 0, removed: 1, skipped: 0 });
     const req = apnsReqs.find((r) => r.headers[':path'] === `/3/device/${APNS_OK}`);
     assert.equal(req.headers[':method'], 'POST');
-    assert.equal(req.headers['apns-topic'], 'app.applypilot.test');
+    assert.equal(req.headers['apns-topic'], 'app.offerglide.test');
     assert.equal(req.headers['apns-push-type'], 'alert');
     const [h, p, s] = req.headers.authorization.replace(/^bearer /, '').split('.');
     assert.deepEqual(JSON.parse(Buffer.from(h, 'base64url')), { alg: 'ES256', kid: 'KEYID12345' });
     assert.equal(JSON.parse(Buffer.from(p, 'base64url')).iss, 'TEAMID1234');
     assert.ok(crypto.verify('sha256', Buffer.from(`${h}.${p}`), { key: publicKey, dsaEncoding: 'ieee-p1363' }, Buffer.from(s, 'base64url')), 'valid ES256 signature');
     const body = JSON.parse(req.body);
-    assert.deepEqual(body.aps.alert, { title: 'ApplyPilot', body: '2 new matches — open ApplyPilot' });
+    assert.deepEqual(body.aps.alert, { title: 'Offerglide', body: '2 new matches — open Offerglide' });
     assert.equal(t.ctx.repo.q.pushCount.get(u.id).n, 1);
   });
 

@@ -1,6 +1,6 @@
 // "Is this job still open?" — checked right before applying, using each ATS's public API.
 // Returns true (open), false (closed), or null (couldn't tell — treated as open).
-const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) ApplyPilot/1.1';
+const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Offerglide/1.1';
 
 async function status(url, opts = {}) {
   try {

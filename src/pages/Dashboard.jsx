@@ -82,7 +82,7 @@ export default function Dashboard() {
       <div className="page-head" style={{ position: 'relative' }}>
         <div>
           <h1>{greet}{p.firstName ? `, ${p.firstName}` : ''} 👋</h1>
-          <p>{running.length ? `${running.length} campaign${running.length > 1 ? 's are' : ' is'} hunting for you right now.` : 'Start a campaign and let ApplyPilot hunt while you prepare for interviews.'}</p>
+          <p>{running.length ? `${running.length} campaign${running.length > 1 ? 's are' : ' is'} hunting for you right now.` : 'Start a campaign and let Offerglide hunt while you prepare for interviews.'}</p>
         </div>
         <div className="row">
           <Button icon={Search} onClick={() => app.go('jobs')}>Find jobs</Button>

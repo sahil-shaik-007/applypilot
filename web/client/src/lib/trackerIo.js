@@ -32,6 +32,6 @@ export async function exportWorkLog(app, from) {
 }
 
 export async function exportTrackerCsv(app) {
-  await saveBytes(`applypilot-applications-${stamp()}.csv`, csvBytes(trackerRows(app.applications)), 'text/csv');
+  await saveBytes(`offerglide-applications-${stamp()}.csv`, csvBytes(trackerRows(app.applications)), 'text/csv');
   return { count: app.applications.length };
 }

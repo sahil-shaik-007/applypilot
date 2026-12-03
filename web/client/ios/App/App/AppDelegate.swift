@@ -10,7 +10,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         // Background campaign checks (@capacitor/background-runner). The BGTask identifier comes
         // from plugins.BackgroundRunner.label and must be listed in Info.plist
-        // BGTaskSchedulerPermittedIdentifiers (com.applypilot.app.check). Registration has to
+        // BGTaskSchedulerPermittedIdentifiers (com.offerglide.app.check). Registration has to
         // happen before this method returns.
         BackgroundRunnerPlugin.registerBackgroundTask()
         BackgroundRunnerPlugin.handleApplicationDidFinishLaunching(launchOptions: launchOptions)
@@ -27,7 +27,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         NotificationCenter.default.post(name: .capacitorDidFailToRegisterForRemoteNotifications, object: error)
     }
 
-    // A silent push ("content-available": 1) from ApplyPilot Cloud wakes the background runner,
+    // A silent push ("content-available": 1) from Offerglide Cloud wakes the background runner,
     // which runs the same checkJobs handler as the periodic task.
     func application(_ application: UIApplication,
                      didReceiveRemoteNotification userInfo: [AnyHashable: Any],
@@ -43,7 +43,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     }
 
     // MARK: - Deep links
-    // The app uses a scene (SceneDelegate) so applypilot:// URLs and universal links arrive there.
+    // The app uses a scene (SceneDelegate) so offerglide:// URLs and universal links arrive there.
     // These AppDelegate variants are kept for completeness (e.g. if scenes are ever disabled).
 
     func application(_ app: UIApplication, open url: URL, options: [UIApplication.OpenURLOptionsKey: Any] = [:]) -> Bool {

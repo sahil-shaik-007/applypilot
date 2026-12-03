@@ -1,7 +1,7 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 
 export const api = {
-  call: (channel, ...args) => (window.api ? window.api.call(channel, ...args) : Promise.reject(new Error('ApplyPilot must run inside the desktop app'))),
+  call: (channel, ...args) => (window.api ? window.api.call(channel, ...args) : Promise.reject(new Error('Offerglide must run inside the desktop app'))),
   on: (fn) => (window.api ? window.api.on(fn) : () => {}),
   pathForFile: (f) => (window.api ? window.api.pathForFile(f) : null),
 };

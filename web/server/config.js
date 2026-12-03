@@ -127,7 +127,7 @@ function pushConfig(env) {
     const bundleId = env.APNS_BUNDLE_ID || '';
     const privateKey = inlineOrFile(env.APNS_PRIVATE_KEY);
     if (!/^[A-Z0-9]{10}$/.test(keyId) || !/^[A-Z0-9]{10}$/.test(teamId)) throw new Error('APNS_KEY_ID and APNS_TEAM_ID must be 10-character Apple ids');
-    if (!/^[A-Za-z0-9.-]{3,155}$/.test(bundleId)) throw new Error('APNS_BUNDLE_ID is required (e.g. app.applypilot.mobile)');
+    if (!/^[A-Za-z0-9.-]{3,155}$/.test(bundleId)) throw new Error('APNS_BUNDLE_ID is required (e.g. app.offerglide.mobile)');
     if (!privateKey.includes('PRIVATE KEY')) throw new Error('APNS_PRIVATE_KEY must be the .p8 key (PEM content or file path)');
     apns = { keyId, teamId, bundleId, privateKey, production: bool(env.APNS_PRODUCTION) };
   }
@@ -173,7 +173,7 @@ export function loadConfig(env = process.env, overrides = {}) {
     nativeOrigins,
     push: pushConfig(env),
     watchEnabled: env.AP_WATCH_SCHEDULER !== '0',
-    databasePath: path.resolve(env.DATABASE_PATH || path.join(SERVER_DIR, 'data', 'applypilot.db')),
+    databasePath: path.resolve(env.DATABASE_PATH || path.join(SERVER_DIR, 'data', 'offerglide.db')),
     clientDist: path.resolve(env.CLIENT_DIST || path.join(WEB_DIR, 'client', 'dist')),
     trustProxy: Number.isFinite(trustProxy) ? trustProxy : 0,
     version: VERSION,

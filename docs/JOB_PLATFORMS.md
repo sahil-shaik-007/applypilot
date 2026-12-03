@@ -1,6 +1,6 @@
 # Job Search Platforms Directory
 
-The full list of job sites ApplyPilot can open for you. Type a role (for example *data analyst*) and a location once, and ApplyPilot opens the same search on every site you pick and keeps track of which ones you've used.
+The full list of job sites Offerglide can open for you. Type a role (for example *data analyst*) and a location once, and Offerglide opens the same search on every site you pick and keeps track of which ones you've used.
 
 **838 platforms** in 11 regions. **144** support one-click deep-link search, and **65** also have a remote-only search. The India section includes central and state government boards, PSUs (many recruit Graduate Engineer Trainees through GATE), state public service commissions, campus and fresher sites, and the careers sites of large employers.
 
@@ -8,7 +8,7 @@ The full list of job sites ApplyPilot can open for you. Type a role (for example
 
 ## How to read this table
 
-- **Search**: a sample search for *data analyst* in a typical city for that region. A dash means the site has no public search link (login required, or the URL can't be built from plain text), so ApplyPilot opens the site's job page instead.
+- **Search**: a sample search for *data analyst* in a typical city for that region. A dash means the site has no public search link (login required, or the URL can't be built from plain text), so Offerglide opens the site's job page instead.
 - **Apply**: *Easy apply* means you apply on the platform with a saved profile. *External* means you're sent to the employer's site. *Mixed* means both happen.
 - **Free**: whether job seekers can use it without paying. Some free sites also sell optional premium plans.
 - **Popularity**: 1 to 5 stars, a rough guide to how many listings and users the site has in its region or niche.
@@ -1379,6 +1379,6 @@ The full list of job sites ApplyPilot can open for you. Type a role (for example
 - Real employers never charge you for applications, interviews, training or visa processing. If a listing asks for money, leave.
 - Don't share bank details or ID documents until you have a written offer you've checked yourself.
 - Government and PSU recruitment is announced only on the official site and in the Employment News; ignore "agents" who promise a government job for a fee.
-- Sites that look like scams, or links that stop working, can be reported from the ApplyPilot feedback menu.
+- Sites that look like scams, or links that stop working, can be reported from the Offerglide feedback menu.
 
-*Last checked: December 2026. Job sites change their URLs from time to time; ApplyPilot updates this list with each release.*
+*Last checked: December 2026. Job sites change their URLs from time to time; Offerglide updates this list with each release.*

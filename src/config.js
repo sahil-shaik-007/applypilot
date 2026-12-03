@@ -2,9 +2,9 @@
 // Create the products in Dodo Payments (or Polar), paste the hosted checkout links here.
 // Dodo license keys are activated in-app automatically; offline keys come from `npm run license:issue`.
 export const CONFIG = {
-  brand: 'ApplyPilot',
-  website: 'https://applypilot.app',
-  supportEmail: 'support@applypilot.app',
+  brand: 'Offerglide',
+  website: 'https://offerglide.com',
+  supportEmail: 'support@offerglide.com',
   checkout: {
     proMonthly: '', // e.g. https://checkout.dodopayments.com/buy/pdt_xxx
     proYearly: '',
@@ -12,7 +12,7 @@ export const CONFIG = {
     lifetime: '',
   },
   customerPortal: '', // Dodo customer portal link for one-click cancel
-  cloudUrl: 'https://app.applypilot.app', // where you deploy web/ (see web/README.md); localhost works for testing
+  cloudUrl: 'https://app.offerglide.com', // where you deploy web/ (see web/README.md); localhost works for testing
 };
 
 export const PRICING = [

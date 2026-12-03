@@ -1,4 +1,4 @@
-// ApplyPilot in-page auto-fill runtime (runs INSIDE the job's application page, in the in-app WebView).
+// Offerglide in-page auto-fill runtime (runs INSIDE the job's application page, in the in-app WebView).
 //
 // This file is not a module. web/mobile-autofill/build.mjs concatenates, inside one IIFE:
 //   1. electron/apply/answers.js           -> `__answers` (answerFromProfile, bestOption, norm, ...)
@@ -7,23 +7,23 @@
 //   4. this file
 // so the field scanner and answer logic are byte-for-byte the desktop engine's.
 //
-// API (window.__ApplyPilotAutofill):
+// API (window.__OfferglideAutofill):
 //   run(cfg) -> Promise<summary>     cfg = { nonce, profile, answers:[{question,answer}], resume:{name,mime,base64},
 //                                            coverLetter, mode:'review'|'auto', allowSubmit, job, ats?, canAsk,
 //                                            cancelWindowSec, ui, resumeAfterCaptcha }
 //   cancelSubmit()                   stops a running cancel-window countdown
 //   detectCaptcha(), isConfirmation(ats), scan(), version
-// Events are posted to the app with window.mobileApp.postMessage({ detail: { ap:'applypilot', nonce, type, message, data } })
+// Events are posted to the app with window.mobileApp.postMessage({ detail: { ap:'offerglide', nonce, type, message, data } })
 //   types: step | filled | question | captcha | needs-user | fill-done | countdown | submit-cancelled |
 //          submit-clicked | submitted | error | ui | navigating | ask
-// Messages from the app arrive as window 'messageFromNative' events: { ap:'applypilot', nonce, type:'answer'|'cancel-submit'|'fill-again'|'start', ... }
+// Messages from the app arrive as window 'messageFromNative' events: { ap:'offerglide', nonce, type:'answer'|'cancel-submit'|'fill-again'|'start', ... }
 //
 // Safety: password fields are never touched; clicks on anything that could submit a form are refused
 // unless the submit step itself runs (allowSubmit === true, mode 'auto', allow-listed ATS, every required
 // question answered, no CAPTCHA, after the cancel window).
 
 const VERSION = '__AP_AUTOFILL_VERSION__';
-if (window.__ApplyPilotAutofill && window.__ApplyPilotAutofill.version === VERSION) return;
+if (window.__OfferglideAutofill && window.__OfferglideAutofill.version === VERSION) return;
 
 const answerFromProfile = __answers.answerFromProfile;
 const bestOption = __answers.bestOption;
@@ -49,7 +49,7 @@ const cleanText = (t) => String(t || '').replace(/\s+/g, ' ').trim();
 
 // ------------------------------------------------------------------ transport
 function post(type, message, data) {
-  const msg = { ap: 'applypilot', v: VERSION, nonce: S.cfg ? S.cfg.nonce : null, type, message: String(message || ''), data: data == null ? null : data, url: location.href, at: Date.now() };
+  const msg = { ap: 'offerglide', v: VERSION, nonce: S.cfg ? S.cfg.nonce : null, type, message: String(message || ''), data: data == null ? null : data, url: location.href, at: Date.now() };
   try {
     if (window.mobileApp && typeof window.mobileApp.postMessage === 'function') window.mobileApp.postMessage({ detail: msg });
   } catch { /* bridge gone */ }
@@ -59,7 +59,7 @@ function post(type, message, data) {
 
 window.addEventListener('messageFromNative', (e) => {
   const d = e && e.detail;
-  if (!d || d.ap !== 'applypilot') return;
+  if (!d || d.ap !== 'offerglide') return;
   if (S.cfg && d.nonce !== S.cfg.nonce) return;
   if (d.type === 'answer' && S.pendingAsks.has(d.id)) { const r = S.pendingAsks.get(d.id); S.pendingAsks.delete(d.id); r(d.answer); }
   else if (d.type === 'cancel-submit') cancelSubmit('app');
@@ -764,7 +764,7 @@ function bar(state) {
   if (!S.cfg || S.cfg.ui === false || !document.body) return;
   if (!S.bar) {
     const host = document.createElement('div');
-    host.id = '__applypilot_bar';
+    host.id = '__offerglide_bar';
     host.style.cssText = 'position:fixed;left:0;right:0;top:0;z-index:2147483647;pointer-events:none;';
     const root = host.attachShadow({ mode: 'closed' });
     root.innerHTML = `<style>
@@ -778,7 +778,7 @@ function bar(state) {
       .min .t,.min button:not(.m){display:none} [hidden]{display:none!important}
       .countdown .d{background:#f59e0b} .done .d{background:#10b981} .busy .d{animation:p 1s infinite}
       @keyframes p{50%{opacity:.3}}</style>
-      <div class="b" part="bar"><span class="d"></span><span class="t">ApplyPilot</span>
+      <div class="b" part="bar"><span class="d"></span><span class="t">Offerglide</span>
       <button class="w" data-a="cancel" hidden>Cancel</button><button data-a="next" hidden>Next</button>
       <button data-a="again">Fill again</button><button data-a="close">Close</button><button class="m" data-a="min">–</button></div>`;
     const el = root.querySelector('.b');
@@ -797,7 +797,7 @@ function bar(state) {
   }
   const b = S.bar;
   b.el.className = `b ${state.mode || 'idle'}${b.el.classList.contains('min') ? ' min' : ''}`;
-  b.t.textContent = state.text || 'ApplyPilot';
+  b.t.textContent = state.text || 'Offerglide';
   b.btn('cancel').hidden = state.mode !== 'countdown';
   b.btn('again').hidden = state.mode === 'countdown' || state.mode === 'busy' || state.mode === 'done';
   b.btn('next').hidden = !(S.unansweredEls.length && state.mode !== 'countdown' && state.mode !== 'done');
@@ -851,7 +851,7 @@ async function runInner(cfgIn, opts) {
   post('step', opts.manual ? 'Filling the form again' : `Filling ${ats === 'generic' ? 'the application form' : `the ${ats} form`}`, { ats });
 
   if (looksLikeLoginWall()) {
-    post('needs-user', 'This site wants you to sign in. Sign in yourself (ApplyPilot never enters passwords), then tap Fill again.');
+    post('needs-user', 'This site wants you to sign in. Sign in yourself (Offerglide never enters passwords), then tap Fill again.');
     bar({ text: 'Sign in, then tap Fill again', mode: 'idle' });
     return finish({ status: 'needs-user', loginWall: true, message: 'Sign-in required' });
   }
@@ -908,7 +908,7 @@ async function runInner(cfgIn, opts) {
   return finish({ ...summary, message: label });
 }
 
-Object.defineProperty(window, '__ApplyPilotAutofill', {
+Object.defineProperty(window, '__OfferglideAutofill', {
   configurable: true,
   enumerable: false,
   value: Object.freeze({

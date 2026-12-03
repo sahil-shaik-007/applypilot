@@ -1,4 +1,4 @@
-// Thin fetch wrapper for the ApplyPilot API (docs/CLOUD.md).
+// Thin fetch wrapper for the Offerglide API (docs/CLOUD.md).
 // - Session auth is the HttpOnly `__Host-ap_session` cookie (sent automatically, same origin).
 // - CSRF: double-submit token. The readable `ap_csrf` cookie is echoed as `X-CSRF-Token` on every
 //   non-GET request.

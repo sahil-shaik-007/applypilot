@@ -1,4 +1,4 @@
-// Push notifications that carry no content: "N new matches — open ApplyPilot". Never a job title,
+// Push notifications that carry no content: "N new matches — open Offerglide". Never a job title,
 // company, query or any user data.
 //   - Web Push (PWA): VAPID via the `web-push` package (payload is also end-to-end encrypted to the browser).
 //     Keys come from VAPID_PUBLIC_KEY / VAPID_PRIVATE_KEY, or are generated once into <data dir>/vapid.json.
@@ -13,8 +13,8 @@ import webpush from 'web-push';
 import { JWT } from 'google-auth-library';
 import { b64u } from './util.js';
 
-export const NOTIFICATION_TITLE = 'ApplyPilot';
-export const notificationBody = (n) => `${n} new ${n === 1 ? 'match' : 'matches'} — open ApplyPilot`;
+export const NOTIFICATION_TITLE = 'Offerglide';
+export const notificationBody = (n) => `${n} new ${n === 1 ? 'match' : 'matches'} — open Offerglide`;
 
 /** Host allow-list match: exact host, or "*.suffix" for any subdomain of suffix. */
 export function hostAllowed(host, patterns) {
@@ -187,7 +187,7 @@ export function createPush(ctx, deps = {}) {
   /** Sends a content-free notification to every push target of a user. Returns counts. */
   async function notifyUser(userId, count, { test = false } = {}) {
     const message = test
-      ? { title: NOTIFICATION_TITLE, body: 'Notifications are working — open ApplyPilot', count: 0 }
+      ? { title: NOTIFICATION_TITLE, body: 'Notifications are working — open Offerglide', count: 0 }
       : { title: NOTIFICATION_TITLE, body: notificationBody(count), count };
     const out = { sent: 0, failed: 0, removed: 0, skipped: 0 };
     const targets = repo.q.pushForUser.all(userId);

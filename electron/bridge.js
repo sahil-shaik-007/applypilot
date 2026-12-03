@@ -1,4 +1,4 @@
-// Local HTTP bridge between the ApplyPilot desktop app and the ApplyPilot browser extension
+// Local HTTP bridge between the Offerglide desktop app and the Offerglide browser extension
 // (Chrome / Edge, Manifest V3). See docs/EXTENSION.md.
 //
 //   const bridge = await startBridge({ store, manager, scoreJob, eligibility, getProfile, getAnswers, notify, log });
@@ -61,7 +61,7 @@ function canonicalUrl(u) {
 
 const SOURCES = new Set(['linkedin', 'indeed', 'naukri', 'glassdoor', 'wellfound', 'foundit', 'instahyre', 'greenhouse', 'lever', 'ashby', 'workable', 'smartrecruiters', 'recruitee', 'workday', 'web']);
 
-/** Validates and normalises a job posted by the extension into ApplyPilot's Job shape (see connectors/_util.js). */
+/** Validates and normalises a job posted by the extension into Offerglide's Job shape (see connectors/_util.js). */
 function normalizeJob(raw) {
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) throw new HttpError(400, 'Body must contain a "job" object');
   const title = str(raw.title, 300);
@@ -239,7 +239,7 @@ async function startBridge(opts = {}) {
       const p = getProfile() || {};
       const resumes = store.resumes.get().items || [];
       return {
-        ok: true, app: 'ApplyPilot', bridge: 1, version: appVersion, paired: true, pairedAt: ctx.pairing.createdAt,
+        ok: true, app: 'Offerglide', bridge: 1, version: appVersion, paired: true, pairedAt: ctx.pairing.createdAt,
         profile: { name: [p.firstName, p.lastName].filter(Boolean).join(' '), complete: !!(p.firstName && p.email) },
         resumes: resumes.length,
         answers: (getAnswers() || []).filter((q) => q.answer).length,
@@ -262,7 +262,7 @@ async function startBridge(opts = {}) {
         d.items[job.id] = { ...job, match, firstSeen: prev ? prev.firstSeen : now(), campaignIds: prev ? prev.campaignIds || [] : [] };
       });
       if (existing) return { applicationId: existing.id, duplicate: true, status: existing.status, match: publicMatch(match), eligibility: elig };
-      if (!manager || typeof manager.createApplication !== 'function') throw new HttpError(503, 'ApplyPilot is still starting — try again in a moment');
+      if (!manager || typeof manager.createApplication !== 'function') throw new HttpError(503, 'Offerglide is still starting — try again in a moment');
       const app = manager.createApplication({ job, match, resume, campaign: null, status });
       try {
         if (typeof manager.patchApp === 'function') manager.patchApp(app.id, { campaignName: 'Browser extension' }, { type: 'step', message: `Saved from the browser (${job.source})` });
@@ -300,7 +300,7 @@ async function startBridge(opts = {}) {
         const r = want === 'auto' ? suggested : items.find((x) => x.id === want);
         if (!r) throw new HttpError(404, 'Resume not found');
         let buf;
-        try { buf = fs.readFileSync(r.path); } catch { throw new HttpError(404, 'Resume file is missing on disk — re-upload it in ApplyPilot'); }
+        try { buf = fs.readFileSync(r.path); } catch { throw new HttpError(404, 'Resume file is missing on disk — re-upload it in Offerglide'); }
         if (buf.length > MAX_RESUME_BYTES) throw new HttpError(413, 'Resume file is larger than 10 MB');
         const mime = { '.pdf': 'application/pdf', '.docx': 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', '.txt': 'text/plain', '.md': 'text/markdown', '.rtf': 'application/rtf' }[r.ext] || 'application/octet-stream';
         out.resumeFile = { id: r.id, fileName: r.fileName, mime, size: buf.length, base64: buf.toString('base64') };
@@ -343,18 +343,18 @@ async function startBridge(opts = {}) {
     if (allowIds && !allowIds.has(extId)) throw new HttpError(403, 'This extension is not allowed to pair');
     const body = await readJson(req, LIMITS.default);
     const code = String(body.code || '').replace(/\D/g, '');
-    if (!pairing || Date.now() > pairing.expiresAt) throw new HttpError(401, 'No pairing code is active — open ApplyPilot → Settings → Browser extension to get a new code');
+    if (!pairing || Date.now() > pairing.expiresAt) throw new HttpError(401, 'No pairing code is active — open Offerglide → Settings → Browser extension to get a new code');
     const ok = code.length === 6 && crypto.timingSafeEqual(Buffer.from(code), Buffer.from(pairing.code));
     if (!ok) {
       pairing.attempts++;
-      if (pairing.attempts >= MAX_CODE_ATTEMPTS) { pairing = null; throw new HttpError(401, 'Too many wrong codes — ApplyPilot generated a new code'); }
+      if (pairing.attempts >= MAX_CODE_ATTEMPTS) { pairing = null; throw new HttpError(401, 'Too many wrong codes — Offerglide generated a new code'); }
       throw new HttpError(401, 'Wrong pairing code');
     }
     pairing = null; // single use
     const token = crypto.randomBytes(32).toString('base64url'); // 256-bit
     const rec = {
       id: crypto.randomUUID(), extensionId: extId, tokenHash: sha256(token).toString('hex'),
-      name: str(body.name, 80) || 'ApplyPilot extension', browser: str(body.browser, 80) || '', createdAt: now(), lastSeenAt: now(),
+      name: str(body.name, 80) || 'Offerglide extension', browser: str(body.browser, 80) || '', createdAt: now(), lastSeenAt: now(),
     };
     savePairings((list) => {
       // One token per extension install: re-pairing replaces the old token.
@@ -364,9 +364,9 @@ async function startBridge(opts = {}) {
     });
     store.flushAll && store.flushAll();
     log(`[bridge] paired extension ${extId} (${rec.browser})`);
-    notify('Browser extension connected', `${rec.browser || 'Your browser'} can now save jobs and autofill forms with ApplyPilot.`);
+    notify('Browser extension connected', `${rec.browser || 'Your browser'} can now save jobs and autofill forms with Offerglide.`);
     emit('extension:paired', listPairings());
-    send(res, 200, { token, pairingId: rec.id, app: 'ApplyPilot', version: appVersion }, origin);
+    send(res, 200, { token, pairingId: rec.id, app: 'Offerglide', version: appVersion }, origin);
   };
 
   const server = http.createServer(async (req, res) => {
@@ -376,7 +376,7 @@ async function startBridge(opts = {}) {
       if (host !== `127.0.0.1:${port}` && host !== `localhost:${port}`) throw new HttpError(403, 'Bad Host');
       const o = String(req.headers.origin || '');
       const om = EXT_ORIGIN.exec(o);
-      if (!om) throw new HttpError(403, 'Only the ApplyPilot browser extension may use this bridge');
+      if (!om) throw new HttpError(403, 'Only the Offerglide browser extension may use this bridge');
       const extId = om[1];
       const url = new URL(req.url, `http://127.0.0.1:${port}`);
       const isKnown = cfg().pairings.some((p) => p.extensionId === extId);
@@ -400,7 +400,7 @@ async function startBridge(opts = {}) {
       const route = direct || alias;
       if (!route) throw new HttpError(404, 'Not found');
       const p = authenticate(req, extId);
-      if (!p) throw new HttpError(401, 'Not paired', { app: 'ApplyPilot', paired: false });
+      if (!p) throw new HttpError(401, 'Not paired', { app: 'Offerglide', paired: false });
       if (!rateOk(`tok|${p.id}`)) throw new HttpError(429, 'Too many requests');
       touch(p);
       const body = alias ? await readJson(req, LIMITS.default) : {};
@@ -429,7 +429,7 @@ async function startBridge(opts = {}) {
   for (const p of ports) {
     try { await listen(p); port = server.address().port; break; } catch (e) { lastErr = e; if (e.code !== 'EADDRINUSE' && e.code !== 'EACCES') throw e; }
   }
-  if (port == null) throw new Error(`ApplyPilot bridge: no free port in ${ports[0]}-${ports[ports.length - 1]} (${lastErr && lastErr.code})`);
+  if (port == null) throw new Error(`Offerglide bridge: no free port in ${ports[0]}-${ports[ports.length - 1]} (${lastErr && lastErr.code})`);
   log(`[bridge] listening on http://127.0.0.1:${port}`);
 
   return {

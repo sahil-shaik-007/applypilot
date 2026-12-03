@@ -37,11 +37,11 @@ export default function More() {
         ))}
       </div>
       <div className="card list">
-        {installable && !isStandalone() && <button type="button" className="list-row" onClick={promptInstall}><span className="ico"><Download size={16} /></span><span className="grow">Install ApplyPilot</span></button>}
+        {installable && !isStandalone() && <button type="button" className="list-row" onClick={promptInstall}><span className="ico"><Download size={16} /></span><span className="grow">Install Offerglide</span></button>}
         <button type="button" className="list-row" onClick={() => app.lock('Vault locked.')}><span className="ico"><Lock size={16} /></span><span className="grow">Lock vault</span></button>
         <button type="button" className="list-row" onClick={() => app.logout()}><span className="ico"><LogOut size={16} /></span><span className="grow">Sign out</span></button>
       </div>
-      <div className="tiny dim" style={{ textAlign: 'center' }}>ApplyPilot · zero-knowledge sync · auto-locks after 15 min idle</div>
+      <div className="tiny dim" style={{ textAlign: 'center' }}>Offerglide · zero-knowledge sync · auto-locks after 15 min idle</div>
     </div>
   );
 }

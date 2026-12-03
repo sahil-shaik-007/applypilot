@@ -1,4 +1,4 @@
-// ApplyPilot background runner (@capacitor/background-runner). Not a browser: no DOM, no modules, no
+// Offerglide background runner (@capacitor/background-runner). Not a browser: no DOM, no modules, no
 // URLSearchParams/AbortController. Available: fetch, setTimeout, console, CapacitorKV,
 // CapacitorNotifications, CapacitorDevice. Each event runs in a fresh context; state lives in CapacitorKV.
 //
@@ -98,7 +98,7 @@ async function checkJobs() {
     return {
       id: hashInt('notify:' + n.campaignId),
       title: c + ' new match' + (c === 1 ? '' : 'es') + ' for ' + n.label,
-      body: top + (c > 3 ? ' and ' + (c - 3) + ' more' : '') + '. Open ApplyPilot to score and review them.',
+      body: top + (c > 3 ? ' and ' + (c - 3) + ' more' : '') + '. Open Offerglide to score and review them.',
       autoCancel: true,
       extra: { type: 'campaign-matches', campaignId: n.campaignId },
     };
@@ -111,7 +111,7 @@ async function checkJobs() {
 }
 
 addEventListener('checkJobs', async function (resolve, reject) {
-  try { resolve(await checkJobs()); } catch (e) { console.error('[applypilot] checkJobs failed: ' + (e && e.message)); reject(e); }
+  try { resolve(await checkJobs()); } catch (e) { console.error('[offerglide] checkJobs failed: ' + (e && e.message)); reject(e); }
 });
 
 addEventListener('configure', function (resolve, reject, args) {

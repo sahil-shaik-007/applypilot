@@ -527,7 +527,7 @@ async function uploadFile(frame, selector, filePath, ctx, displayName) {
 // Detection helpers
 // ---------------------------------------------------------------------------
 // A page where the site itself refuses automated visitors ("Access is temporarily restricted", "automated (bot)
-// activity"). Returns the sentence the site shows, or null. ApplyPilot never tries to get around these walls.
+// activity"). Returns the sentence the site shows, or null. Offerglide never tries to get around these walls.
 const BOT_WALL = /(access (is )?(temporarily )?(restricted|denied|blocked)[^.\n]{0,60}|we detected unusual activity from your (device|network)[^.\n]{0,40}|automated \(bot\) activity[^.\n]{0,40}|you have been blocked[^.\n]{0,40}|unusual traffic from your computer network)/i;
 async function detectBotBlock(page) {
   try {

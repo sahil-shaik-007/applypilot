@@ -26,20 +26,20 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
 
-            <!-- "Share to ApplyPilot": job links shared from LinkedIn / Naukri / browsers.
-                 MainActivity rewrites this into applypilot://share?... (see docs/ANDROID.md). -->
+            <!-- "Share to Offerglide": job links shared from LinkedIn / Naukri / browsers.
+                 MainActivity rewrites this into offerglide://share?... (see docs/ANDROID.md). -->
             <intent-filter>
                 <action android:name="android.intent.action.SEND" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <data android:mimeType="text/plain" />
             </intent-filter>
 
-            <!-- Custom scheme deep links: applypilot://job/..., applypilot://open, applypilot://auth/... -->
+            <!-- Custom scheme deep links: offerglide://job/..., offerglide://open, offerglide://auth/... -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="applypilot" />
+                <data android:scheme="offerglide" />
             </intent-filter>
 
             <!-- Verified https App Links (requires https://HOST/.well-known/assetlinks.json). -->
@@ -64,7 +64,7 @@
         </provider>
     </application>
 
-    <!-- Permissions: only what ApplyPilot actually uses. -->
+    <!-- Permissions: only what Offerglide actually uses. -->
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <!-- Match / campaign notifications (Android 13+ runtime permission). -->
@@ -75,7 +75,7 @@
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
 
-    <!-- Strip permissions that plugins declare but ApplyPilot never uses
+    <!-- Strip permissions that plugins declare but Offerglide never uses
          (keeps the Play data-safety form and permission prompts honest). -->
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" tools:node="remove" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" tools:node="remove" />

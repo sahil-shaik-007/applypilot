@@ -11,14 +11,14 @@ import { Preferences } from '@capacitor/preferences';
 import { NativeBiometric, AccessControl } from '@capgo/capacitor-native-biometric';
 
 export const isNative = Capacitor.isNativePlatform();
-const APP_ID = 'com.applypilot.app';
+const APP_ID = 'com.offerglide.app';
 const TOKEN_SERVER = `${APP_ID}.session`;
 const DEK_SERVER = `${APP_ID}.dek`;
 const PREF_API = 'ap.apiBase';
 const PREF_BIO = 'ap.biometric';
 
 /** Production cloud URL used by the apps unless changed in Settings (or VITE_AP_API_BASE at build time). */
-export const DEFAULT_API_BASE = (import.meta.env && import.meta.env.VITE_AP_API_BASE) || 'https://app.applypilot.app';
+export const DEFAULT_API_BASE = (import.meta.env && import.meta.env.VITE_AP_API_BASE) || 'https://app.offerglide.com';
 
 let apiBaseCache = isNative ? DEFAULT_API_BASE : '';
 let tokenCache; // undefined = not loaded yet, null = none
@@ -117,7 +117,7 @@ export const biometric = {
   async unlock({ userId } = {}) {
     if (!isNative) return null;
     try {
-      const c = await NativeBiometric.getSecureCredentials({ server: DEK_SERVER, reason: 'Unlock your ApplyPilot vault', title: 'Unlock ApplyPilot', negativeButtonText: 'Use passphrase' });
+      const c = await NativeBiometric.getSecureCredentials({ server: DEK_SERVER, reason: 'Unlock your Offerglide vault', title: 'Unlock Offerglide', negativeButtonText: 'Use passphrase' });
       if (!c || !c.password) return null;
       if (userId && c.username && c.username !== String(userId)) return null;
       const bytes = unb64(c.password);

@@ -1,4 +1,4 @@
-// "Apply in browser" for the ApplyPilot web app (docs/WEB-BRIDGE.md). The web app hands one application to the extension
+// "Apply in browser" for the Offerglide web app (docs/WEB-BRIDGE.md). The web app hands one application to the extension
 // through content/webapp-bridge.js; this opens the job in a NEW tab, injects the phone app's auto-fill engine into it
 // (content/apply-engine.js, isolated world) and relays progress back. A port of web/client/src/native/inapp.js, with the
 // WebView calls replaced by chrome.tabs / chrome.scripting.
@@ -252,7 +252,7 @@ const ApWebApply = (() => {
     return chrome.scripting.executeScript({
       target: { tabId: st.tabId },
       func: (d) => { window.dispatchEvent(new CustomEvent('messageFromNative', { detail: d })); },
-      args: [{ ap: 'applypilot', nonce: st.nonce, ...detail }],
+      args: [{ ap: 'offerglide', nonce: st.nonce, ...detail }],
     }).catch(() => {});
   }
   const siteOk = (st, host) => !!host && st.cfg.allowedSites.includes(ApAts.siteOf(host));
@@ -269,7 +269,7 @@ const ApWebApply = (() => {
   // Every load of the job tab: engine only (no personal data) on allowed sites, then ping -> 'ready' -> run(cfg).
   async function onLoaded(st, tab) {
     const url = tab && tab.url;
-    if (!url) { emit(st, 'step', "ApplyPilot can't read this page."); return; }
+    if (!url) { emit(st, 'step', "Offerglide can't read this page."); return; }
     if (!isHttp(url)) return; // browser error pages etc.
     st.url = url;
     const host = hostOf(url);
@@ -280,7 +280,7 @@ const ApWebApply = (() => {
     if (st.submitted || st.runs >= MAX_RUNS) return;
     try {
       await chrome.scripting.executeScript({ target: { tabId: st.tabId }, files: ['content/apply-shim.js', 'content/apply-engine.js'] });
-      await chrome.scripting.executeScript({ target: { tabId: st.tabId }, func: () => { if (window.__ApplyPilotAutofill) window.__ApplyPilotAutofill.ping(); } });
+      await chrome.scripting.executeScript({ target: { tabId: st.tabId }, func: () => { if (window.__OfferglideAutofill) window.__OfferglideAutofill.ping(); } });
     } catch (e) { emit(st, 'error', `Script injection failed: ${e && e.message ? e.message : e}`); }
   }
 
@@ -292,7 +292,7 @@ const ApWebApply = (() => {
     if (!st) return;
     if (msg.close) { await closeTab(st); return; }
     const m = msg.msg;
-    if (!m || typeof m !== 'object' || m.ap !== 'applypilot') return;
+    if (!m || typeof m !== 'object' || m.ap !== 'offerglide') return;
     if (typeof m.url === 'string' && isHttp(m.url)) st.url = m.url;
 
     if (m.type === 'ready') {
@@ -307,7 +307,7 @@ const ApWebApply = (() => {
       await save(st);
       const target = sender.documentId ? { tabId: st.tabId, documentIds: [sender.documentId] } : { tabId: st.tabId };
       // The function must not return the run() promise: executeScript would wait for the whole fill.
-      await chrome.scripting.executeScript({ target, func: (cfg) => { if (window.__ApplyPilotAutofill) window.__ApplyPilotAutofill.run(cfg); }, args: [cfgForPage(st, sender.tab.url || sender.url)] })
+      await chrome.scripting.executeScript({ target, func: (cfg) => { if (window.__OfferglideAutofill) window.__OfferglideAutofill.run(cfg); }, args: [cfgForPage(st, sender.tab.url || sender.url)] })
         .catch((e) => emit(st, 'error', `Script injection failed: ${e && e.message ? e.message : e}`));
       return;
     }

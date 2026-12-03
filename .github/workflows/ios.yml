@@ -1,4 +1,4 @@
-# ApplyPilot iOS: simulator build + smoke launch on every relevant change, and an optional
+# Offerglide iOS: simulator build + smoke launch on every relevant change, and an optional
 # signed archive -> IPA -> TestFlight upload that only runs when the Apple signing secrets exist.
 # Docs: docs/IOS.md
 name: iOS
@@ -34,7 +34,7 @@ permissions:
 env:
   NODE_VERSION: '24'
   CLIENT_DIR: web/client
-  BUNDLE_ID: com.applypilot.app
+  BUNDLE_ID: com.offerglide.app
 
 jobs:
   # ---------------------------------------------------------------------------------------
@@ -116,7 +116,7 @@ jobs:
 
       - name: Zip the .app
         working-directory: web/client/ios/App/build/DerivedData/Build/Products/Debug-iphonesimulator
-        run: ditto -c -k --sequesterRsrc --keepParent App.app "$GITHUB_WORKSPACE/ApplyPilot-simulator.app.zip"
+        run: ditto -c -k --sequesterRsrc --keepParent App.app "$GITHUB_WORKSPACE/Offerglide-simulator.app.zip"
 
       - name: Install, launch and screenshot
         working-directory: web/client/ios/App
@@ -142,8 +142,8 @@ jobs:
       - name: Upload simulator app
         uses: actions/upload-artifact@v4
         with:
-          name: ApplyPilot-simulator-app
-          path: ApplyPilot-simulator.app.zip
+          name: Offerglide-simulator-app
+          path: Offerglide-simulator.app.zip
           retention-days: 14
 
       - name: Upload screenshots
@@ -270,12 +270,12 @@ jobs:
             -scheme App \
             -configuration Release \
             -destination 'generic/platform=iOS' \
-            -archivePath build/ApplyPilot.xcarchive \
+            -archivePath build/Offerglide.xcarchive \
             -clonedSourcePackagesDirPath SourcePackages \
             -skipPackagePluginValidation \
             CURRENT_PROJECT_VERSION=${{ github.run_number }} \
             | tee build-archive.log | grep -E "error:|ARCHIVE (SUCCEEDED|FAILED)|\*\*" || true
-          test -d build/ApplyPilot.xcarchive
+          test -d build/Offerglide.xcarchive
 
       - name: Export IPA
         working-directory: web/client/ios/App
@@ -297,7 +297,7 @@ jobs:
           </dict></plist>
           EOF
           xcodebuild -exportArchive \
-            -archivePath build/ApplyPilot.xcarchive \
+            -archivePath build/Offerglide.xcarchive \
             -exportOptionsPlist build/ExportOptions.plist \
             -exportPath build/ipa
           ls -la build/ipa
@@ -305,7 +305,7 @@ jobs:
       - name: Upload IPA artifact
         uses: actions/upload-artifact@v4
         with:
-          name: ApplyPilot-ipa
+          name: Offerglide-ipa
           path: web/client/ios/App/build/ipa/*.ipa
           retention-days: 30
 

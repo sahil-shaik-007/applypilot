@@ -1,4 +1,4 @@
-# ApplyPilot Android: debug APK on every relevant push, plus a signed release AAB when the
+# Offerglide Android: debug APK on every relevant push, plus a signed release AAB when the
 # Play upload-key secrets exist. Docs: docs/ANDROID.md
 #
 # Secrets (Settings -> Secrets and variables -> Actions), all optional:
@@ -89,7 +89,7 @@ jobs:
       - name: Upload debug APK
         uses: actions/upload-artifact@v4
         with:
-          name: applypilot-debug-apk
+          name: offerglide-debug-apk
           path: ${{ env.CLIENT_DIR }}/android/app/build/outputs/apk/debug/*.apk
           retention-days: 14
 
@@ -119,7 +119,7 @@ jobs:
         if: env.HAS_SIGNING == 'true'
         uses: actions/upload-artifact@v4
         with:
-          name: applypilot-release-aab
+          name: offerglide-release-aab
           path: |
             ${{ env.CLIENT_DIR }}/android/app/build/outputs/bundle/release/*.aab
             ${{ env.CLIENT_DIR }}/android/app/build/outputs/mapping/release/mapping.txt
@@ -133,7 +133,7 @@ jobs:
         if: always()
         run: |
           {
-            echo "### ApplyPilot Android"
-            echo "- Debug APK: \`applypilot-debug-apk\` artifact"
-            if [ "$HAS_SIGNING" = "true" ]; then echo "- Signed release AAB: \`applypilot-release-aab\` artifact (versionCode $ANDROID_VERSION_CODE)"; else echo "- Release AAB skipped: signing secrets not configured"; fi
+            echo "### Offerglide Android"
+            echo "- Debug APK: \`offerglide-debug-apk\` artifact"
+            if [ "$HAS_SIGNING" = "true" ]; then echo "- Signed release AAB: \`offerglide-release-aab\` artifact (versionCode $ANDROID_VERSION_CODE)"; else echo "- Release AAB skipped: signing secrets not configured"; fi
           } >> "$GITHUB_STEP_SUMMARY"

@@ -1,4 +1,4 @@
-# ApplyPilot R8 / ProGuard rules (release builds: minifyEnabled + shrinkResources).
+# Offerglide R8 / ProGuard rules (release builds: minifyEnabled + shrinkResources).
 # Capacitor core and @capgo/capacitor-social-login ship consumer rules; the rules below cover
 # the plugins that do not, and anything reached only via reflection / JNI / JS bridges.
 
@@ -55,4 +55,4 @@
 -dontwarn kotlin.**
 
 # --- App ---
--keep class com.applypilot.app.MainActivity { *; }
+-keep class com.offerglide.app.MainActivity { *; }

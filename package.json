@@ -1,11 +1,11 @@
 {
-  "name": "applypilot",
-  "productName": "ApplyPilot",
-  "version": "1.10.2",
-  "description": "ApplyPilot — search every job board at once and run parallel auto-apply campaigns with the right resume for every role.",
+  "name": "offerglide",
+  "productName": "Offerglide",
+  "version": "1.11.0",
+  "description": "Offerglide — search every job board at once and run parallel auto-apply campaigns with the right resume for every role.",
   "author": {
-    "name": "ApplyPilot",
-    "email": "support@applypilot.app"
+    "name": "Offerglide",
+    "email": "support@offerglide.com"
   },
   "license": "UNLICENSED",
   "private": true,
@@ -24,9 +24,9 @@
     "license:issue": "node scripts/license-tool.js issue"
   },
   "build": {
-    "appId": "com.applypilot.desktop",
-    "productName": "ApplyPilot",
-    "copyright": "Copyright © 2026 ApplyPilot",
+    "appId": "com.offerglide.desktop",
+    "productName": "Offerglide",
+    "copyright": "Copyright © 2026 Offerglide",
     "directories": {
       "output": "release",
       "buildResources": "build"
@@ -70,10 +70,10 @@
         }
       ],
       "icon": "build/icon.ico",
-      "artifactName": "ApplyPilot-Setup-${version}.${ext}"
+      "artifactName": "Offerglide-Setup-${version}.${ext}"
     },
     "portable": {
-      "artifactName": "ApplyPilot-Portable-${version}.${ext}"
+      "artifactName": "Offerglide-Portable-${version}.${ext}"
     },
     "nsis": {
       "oneClick": false,
@@ -81,7 +81,7 @@
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
-      "shortcutName": "ApplyPilot",
+      "shortcutName": "Offerglide",
       "installerIcon": "build/icon.ico",
       "uninstallerIcon": "build/icon.ico"
     },
@@ -126,5 +126,5 @@
     "vite": "^8.3.2",
     "wait-on": "^9.5.1"
   },
-  "homepage": "https://applypilot.app"
+  "homepage": "https://offerglide.com"
 }

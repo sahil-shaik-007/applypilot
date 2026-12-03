@@ -1,9 +1,9 @@
 <#
 .SYNOPSIS
-  Builds the ApplyPilot Android app on Windows with a self-contained, user-level toolchain.
+  Builds the Offerglide Android app on Windows with a self-contained, user-level toolchain.
 
 .DESCRIPTION
-  Toolchain lives in %LOCALAPPDATA%\ApplyPilotBuild (no admin rights, no system/user env changes):
+  Toolchain lives in %LOCALAPPDATA%\OfferglideBuild (no admin rights, no system/user env changes):
     jdk-21\          Microsoft Build of OpenJDK 21
     android-sdk\     Android SDK (cmdline-tools, platform-tools, platforms;android-36, build-tools 35/36)
     gradle-home\     Gradle user home (wrapper distribution + dependency cache)
@@ -15,7 +15,7 @@
   .\build-local.ps1 -SkipWeb               # just re-run Gradle
   .\build-local.ps1 -Task bundleRelease    # release AAB (signed if ANDROID_KEYSTORE_PATH etc. are set)
   .\build-local.ps1 -Task "assembleDebug bundleRelease"
-  .\build-local.ps1 -Emulator              # also install the emulator + an Android 16 (API 36) image and create AVD "ApplyPilot_API36"
+  .\build-local.ps1 -Emulator              # also install the emulator + an Android 16 (API 36) image and create AVD "Offerglide_API36"
   .\build-local.ps1 -Shell                 # just print the env setup to paste into another shell
 #>
 [CmdletBinding()]
@@ -25,7 +25,7 @@ param(
   [switch]$Bootstrap,
   [switch]$Emulator,
   [switch]$Shell,
-  [string]$ToolRoot = (Join-Path $env:LOCALAPPDATA 'ApplyPilotBuild')
+  [string]$ToolRoot = (Join-Path $env:LOCALAPPDATA 'OfferglideBuild')
 )
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'   # Invoke-WebRequest is ~10x faster without the progress bar
@@ -94,10 +94,10 @@ function Install-Emulator {
   $avd = Join-Path $SdkDir 'cmdline-tools\latest\bin\avdmanager.bat'
   $env:ANDROID_AVD_HOME = Join-Path $ToolRoot 'avd'
   New-Item -ItemType Directory -Force $env:ANDROID_AVD_HOME | Out-Null
-  if (-not (Test-Path (Join-Path $env:ANDROID_AVD_HOME 'ApplyPilot_API36.avd'))) {
-    'no' | & $avd create avd -n ApplyPilot_API36 -k 'system-images;android-36;google_apis;x86_64' -d pixel_7 | Out-Host
+  if (-not (Test-Path (Join-Path $env:ANDROID_AVD_HOME 'Offerglide_API36.avd'))) {
+    'no' | & $avd create avd -n Offerglide_API36 -k 'system-images;android-36;google_apis;x86_64' -d pixel_7 | Out-Host
   }
-  Write-Host "Start it with:  `$env:ANDROID_AVD_HOME='$($env:ANDROID_AVD_HOME)'; & '$SdkDir\emulator\emulator.exe' -avd ApplyPilot_API36"
+  Write-Host "Start it with:  `$env:ANDROID_AVD_HOME='$($env:ANDROID_AVD_HOME)'; & '$SdkDir\emulator\emulator.exe' -avd Offerglide_API36"
 }
 
 if ($Bootstrap) { Install-Toolchain }

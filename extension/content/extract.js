@@ -1,4 +1,4 @@
-// ApplyPilot job extractor (content script, injected on demand with activeTab).
+// Offerglide job extractor (content script, injected on demand with activeTab).
 // Order: schema.org JobPosting JSON-LD -> site-specific selectors (LinkedIn, Indeed, Naukri, Glassdoor,
 // Wellfound, foundit, Instahyre) -> generic heuristics. Each field takes the first non-empty value.
 // Read-only: never clicks, never modifies the page.

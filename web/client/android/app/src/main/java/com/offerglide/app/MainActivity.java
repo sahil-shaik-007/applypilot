@@ -1,4 +1,4 @@
-package com.applypilot.app;
+package com.offerglide.app;
 
 import android.content.Intent;
 import android.net.Uri;
@@ -10,22 +10,22 @@ import com.getcapacitor.BridgeActivity;
 import java.util.regex.Matcher;
 
 /**
- * ApplyPilot main activity.
+ * Offerglide main activity.
  *
- * "Share to ApplyPilot" bridge: Android delivers shared links (e.g. a job from the LinkedIn or
+ * "Share to Offerglide" bridge: Android delivers shared links (e.g. a job from the LinkedIn or
  * Naukri app) as ACTION_SEND with EXTRA_TEXT. Capacitor's App plugin only forwards ACTION_VIEW
  * intents to JS, so we rewrite ACTION_SEND into an ACTION_VIEW deep link:
  *
- *   applypilot://share?url=<first http(s) URL in the text>&text=<full shared text>&subject=<subject>
+ *   offerglide://share?url=<first http(s) URL in the text>&text=<full shared text>&subject=<subject>
  *
  * The web layer receives it through the standard Capacitor App APIs:
- *   - cold start:  App.getLaunchUrl()          -> { url: 'applypilot://share?...' }
+ *   - cold start:  App.getLaunchUrl()          -> { url: 'offerglide://share?...' }
  *   - warm start:  App.addListener('appUrlOpen', e => e.url)
  * so src/native share.onIncoming() only needs to parse that URL. No extra native plugin.
  */
 public class MainActivity extends BridgeActivity {
 
-    static final String SHARE_DEEP_LINK = "applypilot://share";
+    static final String SHARE_DEEP_LINK = "offerglide://share";
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
@@ -40,7 +40,7 @@ public class MainActivity extends BridgeActivity {
         super.onNewIntent(rewritten != null ? rewritten : intent);
     }
 
-    /** Returns an ACTION_VIEW applypilot://share intent for a text/plain ACTION_SEND, else null. */
+    /** Returns an ACTION_VIEW offerglide://share intent for a text/plain ACTION_SEND, else null. */
     static Intent rewriteShareIntent(Intent intent) {
         if (intent == null || !Intent.ACTION_SEND.equals(intent.getAction())) return null;
         String type = intent.getType();

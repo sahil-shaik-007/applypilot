@@ -1,4 +1,4 @@
-// ApplyPilot web app <-> extension bridge (docs/WEB-BRIDGE.md). Runs ONLY on the web app's own origin: the localhost
+// Offerglide web app <-> extension bridge (docs/WEB-BRIDGE.md). Runs ONLY on the web app's own origin: the localhost
 // dev ports in the manifest plus the address the user added in the extension options (registered by background.js).
 //
 // Page -> here: window.postMessage({ apWeb: 1, dir: 'to-ext', id, type, ... }) on the same window.

@@ -1,9 +1,9 @@
 {
-  "name": "@applypilot/web-client",
+  "name": "@offerglide/web-client",
   "private": true,
   "version": "1.10.0",
   "type": "module",
-  "description": "ApplyPilot mobile-first PWA (zero-knowledge encrypted client).",
+  "description": "Offerglide mobile-first PWA (zero-knowledge encrypted client).",
   "scripts": {
     "dev": "vite",
     "build": "node scripts/gen-icons.mjs && vite build",

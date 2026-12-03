@@ -1,4 +1,4 @@
-// ApplyPilot extension service worker: owns the bridge connection and runs the two flows
+// Offerglide extension service worker: owns the bridge connection and runs the two flows
 // (save job / autofill) on the tab the user invoked the extension on (activeTab).
 /* global chrome, importScripts, ApBridge, ApWebApply */
 'use strict';
@@ -121,14 +121,14 @@ const flows = {
           const withFile = await bridgeData(job, { resume: chosen.id });
           if (withFile.resumeFile) {
             result.resume = await run(tabId, (f) => globalThis.__apAttachResume(f), [withFile.resumeFile]);
-          } else result.resume = { attached: 0, fileName: chosen.fileName, reason: 'ApplyPilot sent no file' };
+          } else result.resume = { attached: 0, fileName: chosen.fileName, reason: 'Offerglide sent no file' };
         } catch (e) {
           result.resume = { attached: 0, fileName: chosen.fileName, reason: friendly(e) };
         }
         if (!result.resume.attached && !result.resume.reason) result.resume.reason = 'the upload field did not accept the file';
       }
     } else if (needsResume) {
-      result.resume = { attached: 0, fileName: null, reason: 'No resume in ApplyPilot yet' };
+      result.resume = { attached: 0, fileName: null, reason: 'No resume in Offerglide yet' };
     }
     if (result.resume && result.resume.attached) result.filled += result.resume.attached;
     result.embeddedForms = ex ? ex.embeddedForms : [];
@@ -172,7 +172,7 @@ const flows = {
 // https://… or http://localhost / 127.0.0.1 (any port): the web app's own address, nothing else.
 function normalizeWebOrigin(input) {
   let u;
-  try { u = new URL(String(input || '').trim()); } catch { throw new Error('Enter the address of your ApplyPilot web app, for example https://applypilot.example.com'); }
+  try { u = new URL(String(input || '').trim()); } catch { throw new Error('Enter the address of your Offerglide web app, for example https://offerglide.example.com'); }
   const local = u.protocol === 'http:' && /^(localhost|127\.0\.0\.1)$/.test(u.hostname);
   if (u.protocol !== 'https:' && !local) throw new Error('The address must start with https:// (or be http://localhost).');
   if (u.username || u.password) throw new Error('Remove the user name and password from the address.');
@@ -223,7 +223,7 @@ function chosenResume(data) {
 function resumeSummary(data, s, plan) {
   const r = chosenResume(data);
   const target = (plan.fileFields || []).find((f) => f.kind === 'resume') || null;
-  const reason = !r ? 'No resume in ApplyPilot yet'
+  const reason = !r ? 'No resume in Offerglide yet'
     : !target ? 'This page has no resume upload'
       : target.hasFile ? 'The resume upload already has a file'
         : !s.attachResume ? 'Attaching is off in options'
@@ -269,12 +269,12 @@ chrome.commands.onCommand.addListener(async (command, tab) => {
   try {
     if (command === 'save-job') {
       const r = await flows.save({ tabId });
-      say(r.duplicate ? `ApplyPilot: already in your tracker (${r.status}).` : `ApplyPilot: saved · ${r.match ? r.match.score : '?'}% match${r.eligibility && !r.eligibility.ok ? ` · ${r.eligibility.blockers[0]}` : ''}`, r.eligibility && !r.eligibility.ok);
+      say(r.duplicate ? `Offerglide: already in your tracker (${r.status}).` : `Offerglide: saved · ${r.match ? r.match.score : '?'}% match${r.eligibility && !r.eligibility.ok ? ` · ${r.eligibility.blockers[0]}` : ''}`, r.eligibility && !r.eligibility.ok);
     } else if (command === 'autofill') {
       // A shortcut never fills on its own: it opens the toolbar popup, which shows what will be filled and waits.
-      try { await chrome.action.openPopup(); } catch { say('ApplyPilot: click the toolbar icon to review and fill this form. Nothing is filled until you confirm.'); }
+      try { await chrome.action.openPopup(); } catch { say('Offerglide: click the toolbar icon to review and fill this form. Nothing is filled until you confirm.'); }
     }
-  } catch (e) { say(`ApplyPilot: ${friendly(e)}`, true); }
+  } catch (e) { say(`Offerglide: ${friendly(e)}`, true); }
 });
 
 chrome.runtime.onInstalled.addListener(async (d) => {

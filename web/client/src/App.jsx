@@ -49,7 +49,7 @@ const PAGES = {
 };
 
 /**
- * "Share to ApplyPilot": a job link shared from LinkedIn, Naukri or a browser becomes a saved job in Applications.
+ * "Share to Offerglide": a job link shared from LinkedIn, Naukri or a browser becomes a saved job in Applications.
  * Queued shares from a cold start are delivered once the vault is unlocked (this component only mounts then).
  * Nothing is sent or applied; the user opens it and chooses what to do.
  */
@@ -78,7 +78,7 @@ function ShareReceiver() {
   return null;
 }
 
-/** Looks for the ApplyPilot browser extension when the app opens and whenever you come back to this tab. */
+/** Looks for the Offerglide browser extension when the app opens and whenever you come back to this tab. */
 function ExtensionWatcher() {
   useEffect(() => {
     if (nat().isNative) return undefined;
@@ -97,7 +97,7 @@ function Shell() {
   const active = def.parent || (PAGES[page] ? page : 'home');
   const needsYou = app.applications.filter((a) => a.status === 'awaiting-you' || a.status === 'queued').length;
   const waiting = app.applications.filter((a) => a.status === 'awaiting-you' && openQuestions(app.qa, a.unanswered, profileIdOfApplication(app, a)).some((i) => !i.answerRec)).length;
-  useEffect(() => { document.title = `${def.title} · ApplyPilot`; }, [def.title]);
+  useEffect(() => { document.title = `${def.title} · Offerglide`; }, [def.title]);
   useEffect(() => { recoverInterrupted(app); }, []); // eslint-disable-line
   const Page = def.C;
   return (

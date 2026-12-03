@@ -27,7 +27,7 @@ export function CampaignEditor({ initial, onClose }) {
       const rec = await saveCampaign(app, c);
       if (start) {
         await setRunning(app, rec, true);
-        app.toast('Campaign started. It searches now and then on its schedule while ApplyPilot is open.', 'success');
+        app.toast('Campaign started. It searches now and then on its schedule while Offerglide is open.', 'success');
         runCampaign(app, { ...rec, status: 'running' }).then((r) => r && r.queued && app.toast(`${r.queued} new match${r.queued > 1 ? 'es' : ''} in your Review queue`, 'success')).catch((e) => app.toast(e.message, 'error'));
       } else app.toast(c.id ? 'Campaign saved' : 'Campaign created', 'success');
       onClose();

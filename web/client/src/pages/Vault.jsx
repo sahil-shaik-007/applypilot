@@ -74,8 +74,8 @@ export function RecoveryKeyPanel({ recoveryKey, email, onDone, doneLabel = 'Cont
   const [copied, setCopied] = useState(false);
   const last4 = normalizeRecoveryKey(recoveryKey).slice(-4);
   const ok = normalizeRecoveryKey(typed) === last4;
-  const download = () => downloadFile('ApplyPilot-recovery-key.txt', [
-    'ApplyPilot vault recovery key',
+  const download = () => downloadFile('Offerglide-recovery-key.txt', [
+    'Offerglide vault recovery key',
     '==============================',
     '',
     recoveryKey,
@@ -85,7 +85,7 @@ export function RecoveryKeyPanel({ recoveryKey, email, onDone, doneLabel = 'Cont
     '',
     'Keep this somewhere safe and offline (password manager, printed copy).',
     'It unlocks your encrypted vault if you forget your passphrase.',
-    'ApplyPilot does not have a copy and cannot recover your data without it.',
+    'Offerglide does not have a copy and cannot recover your data without it.',
   ].join('\r\n'), 'text/plain;charset=utf-8');
   return (
     <div className="col" style={{ gap: 14 }}>
@@ -159,7 +159,7 @@ export function CreateVault() {
   if (recoveryKey) {
     return (
       <VaultFrame title="Save your recovery key" icon={KeyRound} sub="If you ever forget your passphrase, this key is the only way back into your vault.">
-        <RecoveryKeyPanel recoveryKey={recoveryKey} email={app.user && app.user.email} doneLabel="Open ApplyPilot" onDone={async () => {
+        <RecoveryKeyPanel recoveryKey={recoveryKey} email={app.user && app.user.email} doneLabel="Open Offerglide" onDone={async () => {
           const dek = dekRef.current; dekRef.current = null;
           setRecoveryKey(null);
           try { await app.startSession(dek); } catch (e) { app.toast(e.message, 'error'); }

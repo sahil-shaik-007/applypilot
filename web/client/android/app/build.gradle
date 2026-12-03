@@ -19,28 +19,30 @@ def appVersionCode = overrideVersionCode?.isInteger() ? overrideVersionCode.toIn
 // ---------------------------------------------------------------------------
 // Release signing: values come ONLY from env vars or Gradle properties
 // (~/.gradle/gradle.properties or -P...). Nothing secret is committed.
-//   ANDROID_KEYSTORE_PATH / applypilot.keystore.path
-//   ANDROID_KEYSTORE_PASSWORD / applypilot.keystore.password
-//   ANDROID_KEY_ALIAS / applypilot.key.alias
-//   ANDROID_KEY_PASSWORD / applypilot.key.password
+//   ANDROID_KEYSTORE_PATH / offerglide.keystore.path
+//   ANDROID_KEYSTORE_PASSWORD / offerglide.keystore.password
+//   ANDROID_KEY_ALIAS / offerglide.key.alias
+//   ANDROID_KEY_PASSWORD / offerglide.key.password
 // If no keystore is configured, release builds are produced UNSIGNED.
 // ---------------------------------------------------------------------------
 def signingValue = { String envName, String propName ->
     def v = System.getenv(envName)
     if (v == null || v.isEmpty()) v = project.findProperty(propName)?.toString()
+    // Pre-rename property names (applypilot.*) are still read as a fallback.
+    if (v == null || v.isEmpty()) v = project.findProperty(propName.replaceFirst('^offerglide\\.', 'applypilot.'))?.toString()
     return (v == null || v.isEmpty()) ? null : v
 }
-def releaseKeystorePath = signingValue('ANDROID_KEYSTORE_PATH', 'applypilot.keystore.path')
+def releaseKeystorePath = signingValue('ANDROID_KEYSTORE_PATH', 'offerglide.keystore.path')
 def hasReleaseSigning = releaseKeystorePath != null && file(releaseKeystorePath).exists()
 
 // Host used for verified https App Links (needs /.well-known/assetlinks.json there).
-def appLinkHost = (project.findProperty('applypilot.appLinkHost') ?: 'app.applypilot.app').toString()
+def appLinkHost = (project.findProperty('offerglide.appLinkHost') ?: project.findProperty('applypilot.appLinkHost') ?: 'app.offerglide.com').toString()
 
 android {
-    namespace = "com.applypilot.app"
+    namespace = "com.offerglide.app"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "com.applypilot.app"
+        applicationId "com.offerglide.app"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode appVersionCode
@@ -58,9 +60,9 @@ android {
         if (hasReleaseSigning) {
             release {
                 storeFile file(releaseKeystorePath)
-                storePassword signingValue('ANDROID_KEYSTORE_PASSWORD', 'applypilot.keystore.password')
-                keyAlias signingValue('ANDROID_KEY_ALIAS', 'applypilot.key.alias')
-                keyPassword signingValue('ANDROID_KEY_PASSWORD', 'applypilot.key.password')
+                storePassword signingValue('ANDROID_KEYSTORE_PASSWORD', 'offerglide.keystore.password')
+                keyAlias signingValue('ANDROID_KEY_ALIAS', 'offerglide.key.alias')
+                keyPassword signingValue('ANDROID_KEY_PASSWORD', 'offerglide.key.password')
             }
         }
     }
@@ -125,6 +127,6 @@ try {
 
 gradle.taskGraph.whenReady { graph ->
     if (graph.allTasks.any { it.name.toLowerCase().contains('release') } && !hasReleaseSigning) {
-        logger.warn("ApplyPilot: no release keystore configured (ANDROID_KEYSTORE_PATH). Release output will be UNSIGNED.")
+        logger.warn("Offerglide: no release keystore configured (ANDROID_KEYSTORE_PATH). Release output will be UNSIGNED.")
     }
 }

@@ -1,4 +1,4 @@
-// Mobile end-to-end test for the ApplyPilot PWA against the REAL server (no mocks).
+// Mobile end-to-end test for the Offerglide PWA against the REAL server (no mocks).
 //
 //   1) build the client:   cd web/client && npm run build
 //   2) start the server:   cd web && AP_DEV_LOGIN=1 node server/index.js
@@ -61,7 +61,7 @@ async function main() {
   fs.mkdirSync(SHOTS, { recursive: true });
   const health = await fetch(`${BASE}/api/health`).then((r) => r.json()).catch(() => null);
   if (!health || !health.ok) { console.error(`Server not reachable at ${BASE}/api/health. Start it first (see header).`); process.exit(2); }
-  console.log(`ApplyPilot web e2e → ${BASE} (server v${health.version})\n`);
+  console.log(`Offerglide web e2e → ${BASE} (server v${health.version})\n`);
 
   const browser = await chromium.launch({ channel: CHANNEL, headless: !HEADED });
   const context = await browser.newContext({
@@ -136,7 +136,7 @@ async function main() {
   });
   await check('manifest + service worker (static shell only)', async () => {
     const m = await page.request.get(`${BASE}/manifest.webmanifest`).then((r) => r.json());
-    assert(m.name === 'ApplyPilot' && m.icons.some((i) => i.sizes === '512x512'), 'manifest');
+    assert(m.name === 'Offerglide' && m.icons.some((i) => i.sizes === '512x512'), 'manifest');
     const sw = await page.request.get(`${BASE}/sw.js`).then((r) => r.text());
     assert(sw.includes("startsWith('/api/')") && !/caches\.open[^\n]*api/.test(sw), 'sw must skip /api');
     const reg = await page.evaluate(async () => { const r = await navigator.serviceWorker.ready; return !!r.active; });

@@ -47,7 +47,7 @@ export default function Platforms() {
     <div className="page">
       <div className="hero" style={{ paddingTop: 8 }}>
         <h1 style={{ fontSize: 38 }}>{list.length || 800} job platforms.<br />One click each.</h1>
-        <p>Big boards, niche boards, government and PSU recruitment, campus and fresher sites, company careers pages, remote, freelance and hidden-job tricks, opened straight on your search. ApplyPilot remembers which you've covered today.</p>
+        <p>Big boards, niche boards, government and PSU recruitment, campus and fresher sites, company careers pages, remote, freelance and hidden-job tricks, opened straight on your search. Offerglide remembers which you've covered today.</p>
       </div>
       <div className="card pad" style={{ marginBottom: 20 }}>
         <div className="row wrap" style={{ gap: 10 }}>

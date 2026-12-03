@@ -48,7 +48,7 @@ function LinkCodeSheet({ code, onClose, onExpire }) {
             </div>
           </div>
           <ol className="small muted" style={{ margin: 0, paddingLeft: 20, lineHeight: 1.8 }}>
-            <li>Open <b style={{ color: 'var(--fg)' }}>ApplyPilot</b> on your laptop.</li>
+            <li>Open <b style={{ color: 'var(--fg)' }}>Offerglide</b> on your laptop.</li>
             <li>Go to <b style={{ color: 'var(--fg)' }}>Settings → Phone & web</b>.</li>
             <li>Enter this server address: <span className="kbd">{window.location.origin}</span></li>
             <li>Type the code above and your <b style={{ color: 'var(--fg)' }}>vault passphrase</b>.</li>
@@ -125,7 +125,7 @@ export default function Settings() {
     setBusy('export');
     try {
       const data = await api('/account/export');
-      downloadFile(`applypilot-export-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify({ exportedAt: new Date().toISOString(), note: 'All records are end-to-end encrypted. Decrypt them with your vault passphrase in ApplyPilot.', ...data }, null, 2), 'application/json');
+      downloadFile(`offerglide-export-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify({ exportedAt: new Date().toISOString(), note: 'All records are end-to-end encrypted. Decrypt them with your vault passphrase in Offerglide.', ...data }, null, 2), 'application/json');
       app.toast('Encrypted export downloaded', 'success');
     } catch (e) { app.toast(e.message, 'error'); } finally { setBusy(null); }
   };

@@ -1,6 +1,6 @@
-# ApplyPilot: Competitive Analysis (October 2026)
+# Offerglide: Competitive Analysis (October 2026)
 
-> **Scope.** This doc compares ApplyPilot v1.1.0 (Windows desktop app, Electron, local-first, Claude BYOK) and its planned companion mobile PWA with the job-application products a job seeker finds in October 2026. The PWA design runs job search server-side on public data and keeps user data end-to-end encrypted. The doc covers what competitors do, where ApplyPilot is ahead, what it lacks, and what to build next.
+> **Scope.** This doc compares Offerglide v1.1.0 (Windows desktop app, Electron, local-first, Claude BYOK) and its planned companion mobile PWA with the job-application products a job seeker finds in October 2026. The PWA design runs job search server-side on public data and keeps user data end-to-end encrypted. The doc covers what competitors do, where Offerglide is ahead, what it lacks, and what to build next.
 >
 > **Method.** We ran the searches a job seeker would type ("websites which will apply for jobs automatically", "best AI job application bot 2026", "auto apply jobs India", "AI job search copilot") and read vendor feature pages, help centers, app-store listings, GitHub repos and third-party reviews. Research date: **4 Oct 2026**. **All prices are as of Oct 2026 and change often.** Many "reviews" in this market are published by competing vendors (Resumly, FastApply, LoopCV, JobCopilot, JobHire, Jobright and Scale.jobs all run review blogs about each other). We used vendor primary sources where we could and treat vendor-blog claims about rivals as indicative only. Earlier market context is in [MARKET_RESEARCH.md](MARKET_RESEARCH.md).
 >
@@ -10,7 +10,7 @@
 
 ## 0. TL;DR
 
-- **ApplyPilot is not unique on any single feature.** Local-first plus BYOK exists (RONIN, career-ops with ~73k GitHub stars, Apply Aide, ApplyEase). Parallel resume "loops" with A/B testing exist (LoopCV). Per-company caps exist (Adzuna ApplyIQ). "Never guess" exists (Simplify Autopilot, myjobb). Proof screenshots exist (Scale.jobs).
+- **Offerglide is not unique on any single feature.** Local-first plus BYOK exists (RONIN, career-ops with ~73k GitHub stars, Apply Aide, ApplyEase). Parallel resume "loops" with A/B testing exist (LoopCV). Per-company caps exist (Adzuna ApplyIQ). "Never guess" exists (Simplify Autopilot, myjobb). Proof screenshots exist (Scale.jobs).
 - **The combination is unique.** No other product we found pairs these:
   1. A packaged, no-account desktop GUI.
   2. Multi-source discovery from free public ATS APIs.
@@ -26,7 +26,7 @@
   5. Nothing runs **while the PC is off**.
   6. No **networking or referral** layer.
   7. No **voice mock interviews**.
-- **The planned PWA is the best lever.** Our main moat is that applications come from the user's own browser and identity and never from our servers. If the phone becomes an end-to-end-encrypted remote control for the desktop agent (approve, answer, pause), ApplyPilot gets a cloud tool's convenience and keeps that moat. No competitor offers E2E-encrypted sync.
+- **The planned PWA is the best lever.** Our main moat is that applications come from the user's own browser and identity and never from our servers. If the phone becomes an end-to-end-encrypted remote control for the desktop agent (approve, answer, pause), Offerglide gets a cloud tool's convenience and keeps that moat. No competitor offers E2E-encrypted sync.
 
 ---
 
@@ -39,7 +39,7 @@
 | Cloud autopilots (apply from vendor servers) | JobCopilot, LoopCV, AIApply, Massive, Sonara (BOLD), JobHire.ai, Resumly, ApplyPass, BulkApply, ApplyCove, myjobb, Scout by AgentCo, Adzuna ApplyIQ, Tsenta, Careerswift |
 | Browser-extension autofill / copilots (apply from the user's browser) | Simplify Copilot (+ Autopilot beta), Jobright extension, LazyApply, FastApply, JobWizard, Oaki extension, AutoApplier, Huntr/Teal/Careerflow autofill, Apply Aide (BYOK) |
 | Mobile swipe-to-apply | Sorce (iOS), Wobo, FastApply Swipe mode, Oaki (iOS) |
-| Local / desktop / open source | **ApplyPilot**, RONIN (desktop, on-device AI), career-ops (OSS, runs in Claude Code/Codex), JobPilot (OSS), ai-job-search (OSS), Applyocalypse (OSS Electron), ApplyEase (OSS desktop), AIHawk (OSS) |
+| Local / desktop / open source | **Offerglide**, RONIN (desktop, on-device AI), career-ops (OSS, runs in Claude Code/Codex), JobPilot (OSS), ai-job-search (OSS), Applyocalypse (OSS Electron), ApplyEase (OSS desktop), AIHawk (OSS) |
 | Review-first "quality" auto-apply | Jobscan Auto Apply (launched 10 Jun 2026), Oaki, FastApply Copilot mode |
 | Human-powered services | Scale.jobs |
 | Trackers, resume and interview suites (no auto-submit) | Teal, Huntr, Careerflow, Jobscan, Rezi, Kickresume, Enhancv, Hiration, Resume Worded, WonsultingAI, Swooped, EarnBetter (EarnIn), Final Round AI, HiringCafe (search only) |
@@ -93,11 +93,11 @@
 
 ---
 
-## 2. Feature matrix: ApplyPilot vs. the 10 most relevant competitors
+## 2. Feature matrix: Offerglide vs. the 10 most relevant competitors
 
 **Why these 10:** the most-recommended US auto-appliers (Simplify, Jobright, JobCopilot, LazyApply, LoopCV, AIApply, FastApply), the leading India auto-applier (myjobb), and the two closest architectural rivals: RONIN (local desktop) and career-ops (local, open source, Claude-based).
 
-Abbreviations: **AP** ApplyPilot v1.1 · **Simp** Simplify · **JR** Jobright · **JC** JobCopilot · **Lazy** LazyApply · **Loop** LoopCV · **AIA** AIApply · **Fast** FastApply · **myj** myjobb · **RON** RONIN · **c-ops** career-ops
+Abbreviations: **AP** Offerglide v1.1 · **Simp** Simplify · **JR** Jobright · **JC** JobCopilot · **Lazy** LazyApply · **Loop** LoopCV · **AIA** AIApply · **Fast** FastApply · **myj** myjobb · **RON** RONIN · **c-ops** career-ops
 
 | # | Feature | AP | Simp | JR | JC | Lazy | Loop | AIA | Fast | myj | RON | c-ops |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -156,31 +156,31 @@ Abbreviations: **AP** ApplyPilot v1.1 · **Simp** Simplify · **JR** Jobright ·
 | 47 | E2E-encrypted cloud sync | ❌ (planned) | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ (server-held keys) | ❌ | ❌ |
 | 48 | Explicit ToS-safe automation policy | ✅ allow-list in code | ⚠️ | ⚠️ | ⚠️ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ solves CAPTCHAs | ✅ never submits |
 
-Sources for the matrix: §1.2 rows 1–10 plus the ApplyPilot [README](../README.md), [ARCHITECTURE.md](ARCHITECTURE.md) and `src/config.js`. A "?" means the vendor does not document the feature. It does not prove the feature is missing.
+Sources for the matrix: §1.2 rows 1–10 plus the Offerglide [README](../README.md), [ARCHITECTURE.md](ARCHITECTURE.md) and `src/config.js`. A "?" means the vendor does not document the feature. It does not prove the feature is missing.
 
 ---
 
-## 3. Where ApplyPilot is already unique (honest version)
+## 3. Where Offerglide is already unique (honest version)
 
-Each claim names the closest competitor and explains why ApplyPilot still differs. Claims are ordered by how defensible they are.
+Each claim names the closest competitor and explains why Offerglide still differs. Claims are ordered by how defensible they are.
 
-1. **The only tool that combines unattended auto-submit with a hard ToS boundary enforced in code.** ApplyPilot auto-submits only on six allow-listed ATSs (Greenhouse, Lever, Ashby, Workable, SmartRecruiters, Recruitee). LinkedIn, Indeed, Naukri, Glassdoor and Workday are assisted-only (`AUTO_SUBMIT_ATS` / `ASSISTED_ATS` in `engine.js`).
+1. **The only tool that combines unattended auto-submit with a hard ToS boundary enforced in code.** Offerglide auto-submits only on six allow-listed ATSs (Greenhouse, Lever, Ashby, Workable, SmartRecruiters, Recruitee). LinkedIn, Indeed, Naukri, Glassdoor and Workday are assisted-only (`AUTO_SUBMIT_ATS` / `ASSISTED_ATS` in `engine.js`).
    - **Who goes further:** LazyApply, LoopCV, FastApply, AutoApplier, ApplyCove, myjobb and RONIN all automate LinkedIn, Indeed or Naukri, whose terms forbid bots ([LinkedIn](https://www.linkedin.com/help/linkedin/answer/a1341387), [Indeed ToS](https://www.indeed.com/legal), [Naukri T&C](https://www.naukri.com/termsconditions)). RONIN also auto-solves CAPTCHAs ([roninapply.com](https://roninapply.com/)).
    - **Who stays further back:** career-ops never submits anywhere ([GitHub](https://github.com/santifer/career-ops)), and Jobscan submits only after you review each application ([Jobscan](https://www.jobscan.co/auto-apply)).
-   - ApplyPilot sits in the safe-but-useful middle, and no other product positions itself there.
+   - Offerglide sits in the safe-but-useful middle, and no other product positions itself there.
 
 2. **Applications leave from the user's own browser, residential IP and identity, never from a vendor server.**
    - Greenhouse Real Talent (GA Feb 2026) has run 10.2M+ fraud checks and flags ~1 in 4 candidates. It uses phone, email, **IP and location** signals plus CLEAR identity verification ([HR Tech Edge, 24 Sep 2026](https://www.hrtechedge.com/hr/greenhouses-real-talent-targets-ai-era-hiring-fraud/), [Greenhouse](https://www.greenhouse.com/product-features/greenhouse-real-talent)).
    - Cloud autopilots apply from their own servers: JobCopilot, LoopCV, AIApply, FastApply Stealth, Sonara, ApplyCove, and myjobb, which submits server-side with a copy of your session cookie ([myjobb](https://myjobb.ai/features/auto-apply)).
-   - Extensions (Simplify Copilot, LazyApply) and RONIN also use the user's machine. ApplyPilot is the only one of those that pairs local submission with multi-source discovery and campaigns.
+   - Extensions (Simplify Copilot, LazyApply) and RONIN also use the user's machine. Offerglide is the only one of those that pairs local submission with multi-source discovery and campaigns.
 
 3. **Zero vendor-held career data, with no account required for any feature, plus BYOK Claude at cost.**
    - RONIN (on-device model) and the OSS CLI projects (career-ops, JobPilot) share this.
    - Every commercial auto-applier with a tracker and campaigns stores resumes server-side: Simplify, Jobright, JobCopilot, LoopCV, AIApply, FastApply, myjobb.
-   - ApplyPilot is the only **packaged GUI** product that combines local data, BYOK frontier-model tailoring (~$0.03–0.06 per tailored application on Sonnet 5.5; see MARKET_RESEARCH §3.3) and auto-submit. RONIN has no BYOK frontier model. career-ops has no installer, no GUI and no submit.
+   - Offerglide is the only **packaged GUI** product that combines local data, BYOK frontier-model tailoring (~$0.03–0.06 per tailored application on Sonnet 5.5; see MARKET_RESEARCH §3.3) and auto-submit. RONIN has no BYOK frontier model. career-ops has no installer, no GUI and no submit.
    - Sonara's 2024 shutdown, which "stranded users mid-search" ([Dreamwork](https://www.dreamworkhq.com/blog/sonara-ai-review)), is the cautionary tale this design avoids.
 
-4. **One safety stack that rivals only offer in pieces.** ApplyPilot combines:
+4. **One safety stack that rivals only offer in pieces.** Offerglide combines:
    - Per-company cap (≤ 2 per 30 days) across all campaigns.
    - Cross-source dedupe.
    - Never-guess with answer memory.
@@ -191,7 +191,7 @@ Each claim names the closest competitor and explains why ApplyPilot still differ
 
    Each piece exists somewhere else: ApplyIQ caps at 2 per company per 60 days ([FastApply comparison](https://blog.fastapply.co/auto-apply-jobs-tools-compared-2026)), Simplify Autopilot fails rather than guess ([help](https://help.simplify.jobs/articles/1784339-getting-started-with-autopilot)), and Scale.jobs gives screenshot proof ([Scale.jobs](https://scale.jobs/blog/best-job-application-services-comparison)). No product we found ships all of them together. This matters because the top complaints are about this exact gap: wrong answers (LazyApply), no submission log (JobHire), scams that can't be withdrawn (JobCopilot) and unreviewed applications (LoopCV).
 
-5. **Free, key-less ATS discovery: 729 verified company boards on six public ATS APIs, plus 12+ free feeds.** HiringCafe (116k companies) and JobCopilot ("500k career pages") index more, but on their own servers. ApplyPilot runs the calls from the user's PC at zero marginal cost. A dedupe step prefers the copy whose apply link goes to an auto-apply-capable ATS. That auto-apply-aware routing is something we did not see elsewhere.
+5. **Free, key-less ATS discovery: 729 verified company boards on six public ATS APIs, plus 12+ free feeds.** HiringCafe (116k companies) and JobCopilot ("500k career pages") index more, but on their own servers. Offerglide runs the calls from the user's PC at zero marginal cost. A dedupe step prefers the copy whose apply link goes to an auto-apply-capable ATS. That auto-apply-aware routing is something we did not see elsewhere.
 
 6. **Fair, non-renewing pricing at the low end of the market.** Free, then $12/mo, a **$29 Sprint Pass that never auto-renews**, or a $149 lifetime licence.
    - Comparable: RONIN ($49 one-time), Oaki ($50 one-time) and myjobb (UPI, no auto-renew).
@@ -209,7 +209,7 @@ Each claim names the closest competitor and explains why ApplyPilot still differ
 
 ---
 
-## 4. Features competitors have that ApplyPilot lacks (ranked by user value × feasibility)
+## 4. Features competitors have that Offerglide lacks (ranked by user value × feasibility)
 
 **Scoring:** Value 1–5 (how often users cite it, how much it drives paying) × Feasibility 1–5 (fit with local Electron + Claude BYOK + zero-knowledge sync + PWA). **Where:** Desktop / Web (PWA + server) / Both. **Effort:** S ≤ 1 week · M 2–4 weeks · L > 1 month.
 
@@ -254,7 +254,7 @@ Each claim names the closest competitor and explains why ApplyPilot still differ
 ### 4.2 Mobile "Needs you" and approve queue (Both, M)
 - **What:** on the phone, see matches waiting for review, approve or reject, answer a pending screening question, and pause campaigns. The desktop picks up the decisions and submits.
 - **Who has it:** apps from Jobright (iOS/Android, alerts), Simplify (iOS + Safari Copilot), Sorce, Oaki, Massive (iOS). JobPilot sends "push notifications for items needing human input" ([GitHub](https://github.com/suxrobgm/jobpilot)).
-- **How users talk about it:** Swipe apps grew on mobile convenience; Sorce reports 850K+ users and 1M+ applications ([Sorce](https://www.sorce.jobs/articles/sorce-pricing)). ApplyPilot's "awaiting-you" state stalls whenever the user is away from the PC.
+- **How users talk about it:** Swipe apps grew on mobile convenience; Sorce reports 850K+ users and 1M+ applications ([Sorce](https://www.sorce.jobs/articles/sorce-pricing)). Offerglide's "awaiting-you" state stalls whenever the user is away from the PC.
 - **Implementation:**
   - The desktop writes an E2E-encrypted "inbox" of `queued` and `awaiting-you` items (job summary, the question, options) to the sync store, encrypted with XChaCha20-Poly1305 under a key from the user's passphrase (Argon2id). The server stores only opaque blobs plus a per-device push token.
   - The PWA decrypts on the phone and writes back encrypted `decision` records: approve, reject, or answer with a value.
@@ -293,7 +293,7 @@ Each claim names the closest competitor and explains why ApplyPilot still differ
   - **Never submit from the server.** That would break uniqueness claims #2 and #3.
 
 ### 4.6 Companion browser extension (Desktop, M)
-- **What:** (a) "Save to ApplyPilot" on any job page (LinkedIn, Naukri, company sites); (b) autofill from the ApplyPilot profile and answer bank in the user's *everyday* browser.
+- **What:** (a) "Save to Offerglide" on any job page (LinkedIn, Naukri, company sites); (b) autofill from the Offerglide profile and answer bank in the user's *everyday* browser.
 - **Who has it:** Simplify, Teal (saves from 50+ boards), Huntr, JobWizard, Careerflow, Jobright, LazyApply.
 - **How users talk about it:** Teal's extension is rated 4.9★ and is "category-leading" ([Resumly on Teal](https://www.resumly.ai/answers/teal-review)). JobWizard is popular "particularly for Workday".
 - **Implementation:**
@@ -383,7 +383,7 @@ Each claim names the closest competitor and explains why ApplyPilot still differ
 
 ---
 
-## 5. Features nobody has that would make ApplyPilot clearly best
+## 5. Features nobody has that would make Offerglide clearly best
 
 Each idea is grounded in a documented complaint and fits the local + E2E + PWA architecture.
 

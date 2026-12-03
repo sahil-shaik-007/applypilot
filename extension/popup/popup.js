@@ -63,7 +63,7 @@ function renderScore(score) {
   sk.replaceChildren();
   if ((m.matchedSkills || []).length) { const b = document.createElement('b'); b.textContent = 'Matched: '; sk.append(b, document.createTextNode(m.matchedSkills.slice(0, 6).join(', '))); }
   if ((m.missingSkills || []).length) { sk.appendChild(document.createElement('br')); const b = document.createElement('b'); b.textContent = 'Missing: '; sk.append(b, document.createTextNode(m.missingSkills.slice(0, 5).join(', '))); }
-  if (score.existing) { $('existing').textContent = `Already in your tracker · ${score.existing.status}`; show('existing'); $('saveBtn').textContent = 'Update in ApplyPilot'; }
+  if (score.existing) { $('existing').textContent = `Already in your tracker · ${score.existing.status}`; show('existing'); $('saveBtn').textContent = 'Update in Offerglide'; }
 }
 
 function renderExtraction(ex) {
@@ -100,7 +100,7 @@ async function save(status) {
   if (!r.ok) { setMsg('saveMsg', r.error, 'err'); return; }
   const d = r.data;
   renderScore({ match: d.match, eligibility: d.eligibility });
-  setMsg('saveMsg', d.duplicate ? `Already in ApplyPilot (${d.status}). Score refreshed.` : `Saved to ApplyPilot${d.status === 'queued' ? ' · in your Review queue' : ' · in Applications'} · ${d.match ? d.match.score : '?'}% match`, 'ok');
+  setMsg('saveMsg', d.duplicate ? `Already in Offerglide (${d.status}). Score refreshed.` : `Saved to Offerglide${d.status === 'queued' ? ' · in your Review queue' : ' · in Applications'} · ${d.match ? d.match.score : '?'}% match`, 'ok');
   $('saveBtn').textContent = 'Saved ✓';
 }
 
@@ -142,8 +142,8 @@ function renderCheck(d) {
   check = d;
   const p = d.plan;
   const counts = p.counts || {};
-  const who = `Filling ${d.job.title ? `“${clip(d.job.title, 80)}”` : 'this form'} as ${d.profile.name || 'your ApplyPilot profile'}.`;
-  const tracked = d.application ? ` Tracked in ApplyPilot (${d.application.status || 'saved'}).` : ' Not in your ApplyPilot tracker: the current profile is used.';
+  const who = `Filling ${d.job.title ? `“${clip(d.job.title, 80)}”` : 'this form'} as ${d.profile.name || 'your Offerglide profile'}.`;
+  const tracked = d.application ? ` Tracked in Offerglide (${d.application.status || 'saved'}).` : ' Not in your Offerglide tracker: the current profile is used.';
   $('checkWho').textContent = who + tracked;
   setMsg('checkMsg', '', '');
   show('checkCaptcha', false);
@@ -161,7 +161,7 @@ function renderCheck(d) {
     cb.checked = !!d.overwriteDefault;
     cb.addEventListener('change', refreshConfirm);
     diffBoxes.push({ key: i.key, cb });
-    return checkRow(clip(i.label, 80), cb, `page has “${clip(i.page, 50)}” · ApplyPilot “${clip(i.value, 50)}”`);
+    return checkRow(clip(i.label, 80), cb, `page has “${clip(i.page, 50)}” · Offerglide “${clip(i.value, 50)}”`);
   }));
   show('checkDiffSec', diffs.length > 0);
 
@@ -273,7 +273,7 @@ function showFillResult(d) {
     text += d.resume.fileName ? ` Resume: attach ${d.resume.fileName} by hand (${d.resume.reason}).` : ` Resume: ${d.resume.reason}.`;
   }
   if (d.savedAnswers) {
-    if (d.savedAnswers.error) text += ` Typed answers were not saved to ApplyPilot (${d.savedAnswers.error}); they were used for this fill only.`;
+    if (d.savedAnswers.error) text += ` Typed answers were not saved to Offerglide (${d.savedAnswers.error}); they were used for this fill only.`;
     else if (d.savedAnswers.added || d.savedAnswers.updated) text += ` Saved ${d.savedAnswers.added + d.savedAnswers.updated} answer(s) to your Answer bank.`;
   }
   if (d.captcha) text += ` ${d.captcha} detected: complete it yourself.`;
@@ -294,7 +294,7 @@ async function learn() {
   const r = await send({ type: 'saveTypedAnswers', tabId });
   if (!r.ok) { setMsg('learnMsg', r.error, 'err'); return; }
   if (r.data.none) setMsg('learnMsg', 'Type your answers into the highlighted fields first.', 'warn');
-  else setMsg('learnMsg', `Saved to your Answer bank: ${r.data.added} new${r.data.updated ? `, ${r.data.updated} updated` : ''}. ApplyPilot will reuse them.`, 'ok');
+  else setMsg('learnMsg', `Saved to your Answer bank: ${r.data.added} new${r.data.updated ? `, ${r.data.updated} updated` : ''}. Offerglide will reuse them.`, 'ok');
 }
 
 async function init() {
@@ -315,7 +315,7 @@ async function init() {
   else if (s.paired && s.code === 'offline') conn('off', 'App not running');
   else conn('off', s.appRunning ? 'Not paired' : 'App not running');
   if (!paired) {
-    $('unpairedText').textContent = s.code === 'offline' ? 'Start the ApplyPilot desktop app to save jobs and autofill forms.' : s.appRunning ? 'Pair this browser with the ApplyPilot desktop app to save jobs and autofill forms.' : 'Install and open the ApplyPilot desktop app, then pair this browser.';
+    $('unpairedText').textContent = s.code === 'offline' ? 'Start the Offerglide desktop app to save jobs and autofill forms.' : s.appRunning ? 'Pair this browser with the Offerglide desktop app to save jobs and autofill forms.' : 'Install and open the Offerglide desktop app, then pair this browser.';
     show('unpaired');
   }
   const r = await send({ type: 'inspect', tabId });

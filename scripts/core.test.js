@@ -138,10 +138,10 @@ const job = (i, company = 'Acme') => ({ id: `j${i}`, title: `Engineer ${i}`, com
   });
 
   await check('only files inside the data folder may be opened', () => {
-    assert.ok(isInside('/data/ApplyPilot', '/data/ApplyPilot/resumes/cv.pdf'));
-    assert.ok(!isInside('/data/ApplyPilot', '/data/ApplyPilot/../secret.txt'));
-    assert.ok(!isInside('/data/ApplyPilot', '/etc/hosts'));
-    assert.ok(!isInside('/data/ApplyPilot', '/data/ApplyPilot'));
+    assert.ok(isInside('/data/Offerglide', '/data/Offerglide/resumes/cv.pdf'));
+    assert.ok(!isInside('/data/Offerglide', '/data/Offerglide/../secret.txt'));
+    assert.ok(!isInside('/data/Offerglide', '/etc/hosts'));
+    assert.ok(!isInside('/data/Offerglide', '/data/Offerglide'));
   });
 
   console.log(`\n${passed} passed, ${failed} failed`);

@@ -1,6 +1,6 @@
-# ApplyPilot: Market Research (October 2026)
+# Offerglide: Market Research (October 2026)
 
-> Scope: competitors, user pain points, feature priorities, monetization, distribution and legal risk for **ApplyPilot**, a Windows desktop app (Electron) that pulls jobs from many sources, runs parallel per-role "campaigns" with different resumes, autofills applications in a real browser, tracks applications, and uses the user's own Claude API key (BYOK) for tailoring and cover letters.
+> Scope: competitors, user pain points, feature priorities, monetization, distribution and legal risk for **Offerglide**, a Windows desktop app (Electron) that pulls jobs from many sources, runs parallel per-role "campaigns" with different resumes, autofills applications in a real browser, tracks applications, and uses the user's own Claude API key (BYOK) for tailoring and cover letters.
 >
 > Research date: 3 Oct 2026. Prices come from vendor pages and third-party reviews and change often, so check them again before quoting. Nothing here is legal or tax advice.
 
@@ -59,18 +59,18 @@
 ### 1.2 Takeaways for positioning
 
 - **Gap: no one is local-first, desktop-native and BYOK.** Every major player is a cloud SaaS or Chrome extension that marks up AI cost into a $24–$99/mo subscription. A local app with the user's own Claude key can price at a fraction and say "your data never leaves your PC".
-- **The quality backlash has arrived.** LinkedIn applications reached 11k–14k per minute in 2026, and 67% of US HR leaders say AI-generated applications slow hiring (Robert Half, Mar 2026) [39][40]. Greenhouse "Real Talent" (generally available Feb 2026) runs fraud and spam checks and has flagged about 1 in 4 candidates for review [41]. Spray-and-pray is getting detected, so **position ApplyPilot as precision applying ("fewer, better applications, faster") rather than mass applying.**
+- **The quality backlash has arrived.** LinkedIn applications reached 11k–14k per minute in 2026, and 67% of US HR leaders say AI-generated applications slow hiring (Robert Half, Mar 2026) [39][40]. Greenhouse "Real Talent" (generally available Feb 2026) runs fraud and spam checks and has flagged about 1 in 4 candidates for review [41]. Spray-and-pray is getting detected, so **position Offerglide as precision applying ("fewer, better applications, faster") rather than mass applying.**
 - **Billing behaviour is a competitive weapon.** Hidden pricing, auto-renewing trials, voided guarantees and denied refunds recur across LazyApply, AIApply, Jobright, JobHire, Massive, Teal and RemoteJobsFinder.
 - **Autofill reliability is the technical moat.** Extensions break on JS-heavy ATS forms (Careerflow, Simplify on iCIMS and Taleo). A real browser driven by Playwright with per-ATS adapters and a "pause on unknown" fallback can do better on the four target ATSs.
 
 ---
 
-## 2. What users hate about auto-apply tools, and how ApplyPilot avoids it
+## 2. What users hate about auto-apply tools, and how Offerglide avoids it
 
-| Pain point | Evidence | ApplyPilot design response |
+| Pain point | Evidence | Offerglide design response |
 |---|---|---|
 | **Spammy, low-quality, irrelevant applications** | JobHire audit found about 20–30% irrelevant applications [26]. BulkApply applies to misaligned roles [28]. Generic applications convert at 2.68% vs 5.75% tailored [40]. Reddit reports "almost all calls I got was for the roles I manually applied to" [42]. | Match-score gate (minimum per campaign), explanation of fit, keyword gap, ghost-job filter, per-campaign title, location and seniority rules, default daily cap of 10–25 per campaign. |
-| **Account bans and restrictions (LinkedIn, Indeed)** | LinkedIn prohibits bots and extensions that automate activity, and restricts accounts [43]. Indeed prohibits automating Indeed Apply [44]. LazyApply users report bans [3]. | No automated submit on LinkedIn, Indeed or Naukri. Assisted mode only: ApplyPilot opens the page in the user's own browser profile, pre-fills from memory, and the human clicks submit. No scraping of logged-in pages; use public APIs and feeds for discovery. |
+| **Account bans and restrictions (LinkedIn, Indeed)** | LinkedIn prohibits bots and extensions that automate activity, and restricts accounts [43]. Indeed prohibits automating Indeed Apply [44]. LazyApply users report bans [3]. | No automated submit on LinkedIn, Indeed or Naukri. Assisted mode only: Offerglide opens the page in the user's own browser profile, pre-fills from memory, and the human clicks submit. No scraping of logged-in pages; use public APIs and feeds for discovery. |
 | **Wrong answers to screening questions** | LazyApply defaulted answers to 0 or the minimum [3]. Indeed lets employers auto-reject mismatched answers [44]. | Q&A memory with typed answers (number, range, yes/no, text) and a confidence score. Unknown means pause, never guess. Show a pre-submit "answers summary". Sensitive fields (salary, sponsorship, disability or veteran EEO) always need explicit user-set values. |
 | **Hallucinated resume content** | Jobright's AI "invents skills" [14]; Reddit cites "hallucinated experience" with LazyApply [42]. | Facts vault, a constrained prompt ("only use facts provided"), a post-generation verifier pass that lists any claim not in the vault, and a diff UI. |
 | **No control or visibility** | JobHire had no submission log or screenshots [26]. RemoteJobsFinder has no approval step [30]. | Review queue, trust levels, proof vault, pause and resume per campaign, kill switch, full activity log. |
@@ -92,7 +92,7 @@ Legend: **P0** = must-have for v1, **P1** = should-have (v1.x), **P2** = delight
 |---|---|---|---|
 | Multi-source job aggregation (public ATS endpoints + free job APIs) | P0 | ✅ | Greenhouse `boards-api.greenhouse.io`, Lever postings API, Ashby posting API: unauthenticated public GETs [45]. Remotive, RemoteOK, Arbeitnow are no-auth; Adzuna (1k calls/mo free), USAJOBS, JSearch (200 req/mo free) need user keys [46]. Seed a curated list of company board slugs; let users add more. |
 | Campaigns (role, keywords, location, seniority, resume, cover-letter style, daily cap, min score, trust level) running in parallel | P0 | ✅ | Run campaigns in a local job queue; each browser worker uses its own context. |
-| Real-browser autofill adapters: Greenhouse, Lever, Ashby, Workable | P0 | ✅ | Playwright with a dedicated persistent profile. **Chrome 136+ ignores `--remote-debugging-port` on the default profile**, so use a separate `--user-data-dir` "ApplyPilot profile" the user signs into once [47]. |
+| Real-browser autofill adapters: Greenhouse, Lever, Ashby, Workable | P0 | ✅ | Playwright with a dedicated persistent profile. **Chrome 136+ ignores `--remote-debugging-port` on the default profile**, so use a separate `--user-data-dir` "Offerglide profile" the user signs into once [47]. |
 | Assisted mode for LinkedIn, Indeed, Naukri (pre-fill + human submit, no bot navigation) | P0 | ✅ | Keep actions human-initiated. No crawling of logged-in pages. |
 | Human-in-the-loop review queue and trust levels | P0 | ✅ | Default: review everything. "Auto" only for ATS adapters with all fields at high confidence. |
 | Match score with plain-English explanation | P0 | ✅ (BYOK) | Hybrid of a local keyword/embedding prefilter and a Claude Haiku 4.5 rationale. |
@@ -199,7 +199,7 @@ Concrete steps:
 1. **Paperwork.** PAN, an Indian bank account in your name, and optionally GST (consult a CA about export-of-services treatment and LUT once revenue grows). No company is needed to start.
 2. **Create a Dodo account** and complete individual KYC. Set the payout to your Indian bank.
 3. **Create products:**
-   - `ApplyPilot Pro Monthly` and `Pro Annual`: subscriptions, license key enabled, activation limit 2, duration blank (valid while subscribed).
+   - `Offerglide Pro Monthly` and `Pro Annual`: subscriptions, license key enabled, activation limit 2, duration blank (valid while subscribed).
    - `Sprint Pass 90`: one-time, license key with a 90-day duration, activation limit 2.
    - `Lifetime`: one-time, no expiry, activation limit 3.
    - Add INR-priced variants or PPP discount codes for India.
@@ -223,7 +223,7 @@ Concrete steps:
 |---|---|---|---|---|
 | **Microsoft Store (MSIX)** | **Free.** Individual developer registration has been free since 2025, and company fees were dropped in 2026 [65] | ✅ | **No warning.** Microsoft re-signs MSIX packages [66] | electron-builder supports `appx`/MSIX targets. You can keep your own payments (0% fee for non-game apps) [64]. Certification may ask questions about automating third-party sites, so describe the app as a "job application assistant with user review". |
 | **Azure Artifact Signing** (formerly Trusted Signing) | $9.99/mo Basic | ❌ Individuals must be in the **US/Canada**; organizations only in the US, CA, EU, UK, AU, NZ, JP, KR, SG, CH, NO, IL [67] | Builds reputation | Revisit if you incorporate in an eligible country. |
-| **Certum Open Source Code Signing** (SimplySign cloud) | From €49 [68] | ✅ | Builds reputation | Intended for **open-source** projects (subject shows "Open Source Developer"); 5,000 signatures/mo. Only fits if ApplyPilot (or the signed binary) is open source. |
+| **Certum Open Source Code Signing** (SimplySign cloud) | From €49 [68] | ✅ | Builds reputation | Intended for **open-source** projects (subject shows "Open Source Developer"); 5,000 signatures/mo. Only fits if Offerglide (or the signed binary) is open source. |
 | **SignPath Foundation** | Free for OSS | ✅ (OSS only) | Builds reputation | Same OSS constraint. |
 | **Individual OV certificate** (SSL.com, Sectigo, Certum) | about $129–$220/yr [69] | ✅ (individual validation) | Builds reputation over downloads | Keys must sit on a hardware token or HSM or in cloud signing (CA/B Forum rule). |
 | EV certificate | $300+/yr | ✅ (needs an organization) | **No longer instant reputation since 2024**; same as OV [70] | Not worth it. |
@@ -245,7 +245,7 @@ Concrete steps:
 | **YouTube / Shorts** | "Applying to 20 Greenhouse jobs in 15 minutes, with review" screen recordings; tutorials for Indian freshers (Naukri + LinkedIn assisted). | Show the human-review step so it doesn't look like spam. |
 | **College placement cells (India)** | Free Pro for final-year students via an .edu/.ac.in domain or a coupon per college; workshop deck on "ATS-friendly resumes". | Placement officers dislike spam tools. Emphasize the tracker, tailoring and interview prep. |
 | **Affiliate program** | 30% first-year commission for career coaches, resume writers and YouTubers. Provide a lifetime-deal coupon code. | Disclose affiliate links (FTC/ASCI). |
-| **SEO / comparison pages** | "ApplyPilot vs LazyApply / Simplify / Jobright" honest comparisons (competitors do this heavily, as most sources here show). | Keep claims verifiable. |
+| **SEO / comparison pages** | "Offerglide vs LazyApply / Simplify / Jobright" honest comparisons (competitors do this heavily, as most sources here show). | Keep claims verifiable. |
 | **Discord / communities** | Small job-hunt accountability server with a weekly "applications sprint". | Moderation load. |
 | **Open-source core (optional)** | Open-source the tracker and ATS adapters; keep campaigns, A/B and analytics paid. That unlocks the Certum OSS or SignPath free signing and GitHub stars as distribution. | Forks can strip licensing, so price low enough that paying is easier. |
 
@@ -255,7 +255,7 @@ Concrete steps:
 
 ### 6.1 Platform terms
 
-| Platform | What the terms say | Risk to the user | ApplyPilot stance |
+| Platform | What the terms say | Risk to the user | Offerglide stance |
 |---|---|---|---|
 | **LinkedIn** | Prohibits software "including crawlers, browser plugins and add-ons" used to scrape, and "bots or other unauthorized automated methods" to access the Services; violators risk accounts "restricted or shut down" [43] | High (restriction, then ban) | **Assisted only.** No scraping, no automated navigation or submission. The user opens the job and the app pre-fills or copies answers. Discovery comes from public sources, not LinkedIn. |
 | **Indeed** | "Use of any automation, scripting, or bots to automate the Indeed Apply process outside of Indeed's official vendors and tooling is prohibited." Indeed may cap daily applications and disable accounts [44] | High | **Assisted only.** Prefer applying on the employer's ATS page when the posting links there. |
@@ -289,7 +289,7 @@ Concrete steps:
 ### 6.5 India DPDP Act 2023 and DPDP Rules 2025 basics
 
 - Rules notified on **14 Nov 2025**, phased: Data Protection Board provisions immediately, Consent Manager rules at 12 months, most **Data Fiduciary obligations at 18 months (by 13 May 2027)**. Penalties go up to ₹250 crore [74].
-- Users processing their own data for personal or domestic purposes fall outside the Act. ApplyPilot (the developer) is a **Data Fiduciary only for data it actually collects**: license email, payment data via the MoR, telemetry and support.
+- Users processing their own data for personal or domestic purposes fall outside the Act. Offerglide (the developer) is a **Data Fiduciary only for data it actually collects**: license email, payment data via the MoR, telemetry and support.
 - To do before May 2027: an itemized consent notice in plain language (English plus Hindi optional), purpose limitation, security safeguards, breach notification to the Board and affected users, a grievance and contact person, and erasure on withdrawal. Local-only design keeps the scope small.
 
 ---

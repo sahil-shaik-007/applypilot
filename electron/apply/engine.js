@@ -1,4 +1,4 @@
-// ApplyPilot browser auto-apply engine.
+// Offerglide browser auto-apply engine.
 //
 //   const engine = new ApplyEngine({ userDataDir, getSettings, log });
 //   await engine.applyToJob({ job, profile, resume: { path, fileName, text }, coverLetterText,
@@ -127,8 +127,8 @@ function identityGapWarning(profile, effective, resume) {
   const names = saved.map((k) => need[k]);
   const list = names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}` : names[0];
   const fromResume = saved.every((k) => effective && effective[k]);
-  if (fromResume) return `Your profile has no ${list} yet, so ApplyPilot is using the details from "${(resume && resume.fileName) || 'your resume'}". Add them in Profile to be sure they are yours.`;
-  return `Your profile needs your ${list} before this application. Add it in Profile; ApplyPilot will not fill it from a saved browser draft.`;
+  if (fromResume) return `Your profile has no ${list} yet, so Offerglide is using the details from "${(resume && resume.fileName) || 'your resume'}". Add them in Profile to be sure they are yours.`;
+  return `Your profile needs your ${list} before this application. Add it in Profile; Offerglide will not fill it from a saved browser draft.`;
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -185,7 +185,7 @@ class ApplyEngine {
   // isAtsPage exists only so the engine self-test can treat its local fixture pages as the ATS.
   constructor({ userDataDir, getSettings, log, isAtsPage } = {}) {
     this.isAtsPage = typeof isAtsPage === 'function' ? isAtsPage : hostOnAts;
-    this.userDataDir = userDataDir || path.join(process.cwd(), '.applypilot');
+    this.userDataDir = userDataDir || path.join(process.cwd(), '.offerglide');
     this.getSettings = typeof getSettings === 'function' ? getSettings : () => ({});
     this.log = typeof log === 'function' ? log : () => {};
     this._originMapCache = null;
@@ -275,7 +275,7 @@ class ApplyEngine {
       }
       const msg = String(lastErr && lastErr.message || 'unknown error');
       if (/ProcessSingleton|user data directory is already in use|lock/i.test(msg)) {
-        throw new Error('The ApplyPilot browser profile is already in use by another browser window. Close it and retry.');
+        throw new Error('The Offerglide browser profile is already in use by another browser window. Close it and retry.');
       }
       throw new Error(`Could not launch the browser: ${msg.split('\n')[0]}`);
     })();
@@ -553,7 +553,7 @@ class ApplyEngine {
 
       // Sign-in walls: never log in on the user's behalf.
       if (await looksLikeLoginWall(page)) {
-        emit('needs-user', 'This site needs you to sign in. Please log in in the browser window; ApplyPilot will not enter credentials.');
+        emit('needs-user', 'This site needs you to sign in. Please log in in the browser window; Offerglide will not enter credentials.');
       }
 
       let captcha = await dom.detectCaptcha(page);
@@ -644,7 +644,7 @@ class ApplyEngine {
       } else if (assisted) {
         emit('needs-user', 'This site is assisted-only: review the pre-filled form and submit it yourself.', { unanswered: result.unanswered });
       } else {
-        emit('needs-user', result.filledCount ? 'Form filled — review it and click submit in the browser.' : (result.botBlocked ? `This site is blocking automated access from your network ("${result.botBlocked}"). ApplyPilot does not try to get around that: apply in the browser tab that opened, or try again later.` : 'Could not find an application form to fill on this page — please apply in the browser tab that opened.'), { unanswered: result.unanswered });
+        emit('needs-user', result.filledCount ? 'Form filled — review it and click submit in the browser.' : (result.botBlocked ? `This site is blocking automated access from your network ("${result.botBlocked}"). Offerglide does not try to get around that: apply in the browser tab that opened, or try again later.` : 'Could not find an application form to fill on this page — please apply in the browser tab that opened.'), { unanswered: result.unanswered });
       }
 
       // ---------------- review / assisted: hand over to the user and watch -------------
@@ -746,10 +746,10 @@ async function looksLikeLoginWall(page) {
 //  * abort non-GET requests except file uploads (and abort anything mentioning submit/apply).
 async function installDryRunGuards(page, log) {
   await page.addInitScript(() => {
-    const block = (e) => { e.preventDefault(); e.stopImmediatePropagation(); console.warn('[ApplyPilot dry-run] blocked form submit'); };
+    const block = (e) => { e.preventDefault(); e.stopImmediatePropagation(); console.warn('[Offerglide dry-run] blocked form submit'); };
     window.addEventListener('submit', block, true);
-    try { HTMLFormElement.prototype.submit = function () { console.warn('[ApplyPilot dry-run] blocked form.submit()'); }; } catch { /* */ }
-    try { HTMLFormElement.prototype.requestSubmit = function () { console.warn('[ApplyPilot dry-run] blocked form.requestSubmit()'); }; } catch { /* */ }
+    try { HTMLFormElement.prototype.submit = function () { console.warn('[Offerglide dry-run] blocked form.submit()'); }; } catch { /* */ }
+    try { HTMLFormElement.prototype.requestSubmit = function () { console.warn('[Offerglide dry-run] blocked form.requestSubmit()'); }; } catch { /* */ }
   });
   await page.route('**/*', (route) => {
     const req = route.request();

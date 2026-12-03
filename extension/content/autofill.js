@@ -1,4 +1,4 @@
-// ApplyPilot autofill (content script, injected on demand with activeTab, after content/shared.js).
+// Offerglide autofill (content script, injected on demand with activeTab, after content/shared.js).
 //
 // Two entry points, used in this order by the popup:
 //   * __apPlan(data)     read only: what a fill would do (fill / differs / needs you). Changes nothing on the page.
@@ -27,7 +27,7 @@
   const COVER_RE = /cover\s*letter|motivation/i;
   const LOCATIONISH = /location|city|where .* (located|based|live|work from)|address|residence/i;
   const NO_OPTS = /^(no options|no results|no matches|type to search|loading|searching|start typing|no location found)/i;
-  const EXCLUDE = ['header', 'nav', 'footer', '[role=search]', 'form[role=search]', '#__applypilot_toast'];
+  const EXCLUDE = ['header', 'nav', 'footer', '[role=search]', 'form[role=search]', '#__offerglide_toast'];
 
   const state = { fields: [], unanswered: new Map(), learnHooked: false, learnEnabled: true, sent: new Set() };
 
@@ -148,7 +148,7 @@
     return SUBMIT_TEXT.test(t);
   }
 
-  // Blocks every form submission (and clicks on submit controls) while ApplyPilot is filling.
+  // Blocks every form submission (and clicks on submit controls) while Offerglide is filling.
   function withSubmitGuard(fn) {
     let filled = false;
     // Once filling is done, the user's own (trusted) click or submit always goes through: the release
@@ -313,7 +313,7 @@
 
   // ------------------------------------------------------------------ main fill
   async function autofill(data) {
-    if (!A() || !globalThis.__apScan) throw new Error('ApplyPilot helpers are not loaded');
+    if (!A() || !globalThis.__apScan) throw new Error('Offerglide helpers are not loaded');
     const o = { highlight: true, learn: true, ...(data.options || {}) };
     state.highlight = o.highlight;
     state.learnEnabled = o.learn;
@@ -436,7 +436,7 @@
   // What a fill would do, for the popup's check panel. Nothing on the page changes: dropdowns are not opened,
   // so a dropdown's planned value is the closest text and the exact option is matched when the fill runs.
   async function plan(data) {
-    if (!A() || !globalThis.__apScan) throw new Error('ApplyPilot helpers are not loaded');
+    if (!A() || !globalThis.__apScan) throw new Error('Offerglide helpers are not loaded');
     const fields = scanForm();
     const ctx = {
       profile: data.profile || {}, job: data.job || {}, bank: data.answers || [], coverLetterText: data.coverLetterText || null,
@@ -556,10 +556,10 @@
   // ------------------------------------------------------------------ in-page toast (shadow DOM, no page CSS leaks)
   function toast(out) {
     try {
-      let host = document.getElementById('__applypilot_toast');
+      let host = document.getElementById('__offerglide_toast');
       if (host) host.remove();
       host = document.createElement('div');
-      host.id = '__applypilot_toast';
+      host.id = '__offerglide_toast';
       host.style.cssText = 'position:fixed;z-index:2147483647;right:16px;bottom:16px;';
       const root = host.attachShadow({ mode: 'closed' });
       const need = out.unanswered.length;
@@ -568,11 +568,11 @@
       const box = document.createElement('div');
       box.className = 't';
       const h = document.createElement('div');
-      h.innerHTML = '<b>ApplyPilot</b> ';
+      h.innerHTML = '<b>Offerglide</b> ';
       h.appendChild(document.createTextNode(`filled ${out.filled} field${out.filled === 1 ? '' : 's'}${need ? ` · ${need} need${need === 1 ? 's' : ''} you` : ''}.`));
       const m = document.createElement('div');
       m.className = 'm';
-      m.textContent = 'Review everything, then click Submit yourself. ApplyPilot never submits.';
+      m.textContent = 'Review everything, then click Submit yourself. Offerglide never submits.';
       box.append(h, m);
       if (out.captcha) { const c = document.createElement('div'); c.className = 'm w'; c.textContent = `${out.captcha} on this page — complete it yourself.`; box.appendChild(c); }
       root.append(style, box);

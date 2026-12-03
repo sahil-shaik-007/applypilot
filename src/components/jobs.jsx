@@ -15,7 +15,7 @@ export function JobCard({ job, onOpen, index = 0 }) {
   return (
     <motion.div {...stagger(index)} className={`card clickable ${top ? 'premium premium-shimmer' : ''}`} onClick={() => onOpen(job)} style={{ overflow: 'hidden' }}>
       <div style={{ position: 'absolute', top: 0, right: 0, display: 'flex', gap: 6, padding: '6px 8px', zIndex: 2 }}>
-        {AUTO_ATS.includes(job.ats) && <span className="badge green" title="ApplyPilot can fill this form automatically"><Zap size={10} />auto-apply</span>}
+        {AUTO_ATS.includes(job.ats) && <span className="badge green" title="Offerglide can fill this form automatically"><Zap size={10} />auto-apply</span>}
         {job.match && job.match.sponsorship === 'offered' && <span className="badge blue" title="The posting says visa sponsorship is available"><Plane size={10} />visa</span>}
         {job.appStatus && <StatusBadge status={job.appStatus} />}
       </div>
@@ -138,7 +138,7 @@ export function JobDrawer({ job, onClose }) {
               {(m.matchedSkills.length > 0 || m.missingSkills.length > 0) && <hr className="hr" />}
               {m.matchedSkills.length > 0 && <div className="chips" style={{ marginBottom: 8 }}>{m.matchedSkills.map((s) => <span key={s} className="badge green">✓ {s}</span>)}</div>}
               {m.missingSkills.length > 0 && <div className="chips">{m.missingSkills.map((s) => <span key={s} className="badge amber">+ {s}</span>)}</div>}
-              {m.eligibility && !m.eligibility.ok && <div className="row small" style={{ marginTop: 12, color: 'var(--red)', alignItems: 'flex-start' }}><ShieldAlert size={14} style={{ flexShrink: 0, marginTop: 2 }} /><span><b>Not a fit:</b> {m.eligibility.blockers.join(' · ')}{m.eligibility.scam.length ? ' — ApplyPilot will not send your details to this posting.' : ''}</span></div>}
+              {m.eligibility && !m.eligibility.ok && <div className="row small" style={{ marginTop: 12, color: 'var(--red)', alignItems: 'flex-start' }}><ShieldAlert size={14} style={{ flexShrink: 0, marginTop: 2 }} /><span><b>Not a fit:</b> {m.eligibility.blockers.join(' · ')}{m.eligibility.scam.length ? ' — Offerglide will not send your details to this posting.' : ''}</span></div>}
               {m.flags && m.flags.filter((x) => !(m.eligibility && m.eligibility.blockers.includes(x))).length > 0 && <div className="row small" style={{ marginTop: 12, color: 'var(--amber)' }}><CircleAlert size={14} />{m.flags.filter((x) => !(m.eligibility && m.eligibility.blockers.includes(x))).join(' · ')}</div>}
             </div>
           )}
@@ -148,7 +148,7 @@ export function JobDrawer({ job, onClose }) {
               <div className="grow">
                 <div className="label" style={{ margin: 0 }}>Market pay for similar roles</div>
                 <div style={{ fontWeight: 700 }}>{salary({ salaryMin: market.p25, salaryMax: market.p75, salaryCurrency: market.currency })} <span className="small muted">· median {salary({ salaryMin: market.median, salaryCurrency: market.currency })}</span></div>
-                <div className="tiny dim">From {market.count} similar jobs ApplyPilot has seen (25th–75th percentile). Use it to set your expected salary.</div>
+                <div className="tiny dim">From {market.count} similar jobs Offerglide has seen (25th–75th percentile). Use it to set your expected salary.</div>
               </div>
             </div>
           )}
@@ -180,7 +180,7 @@ export function JobDrawer({ job, onClose }) {
             <div className="tiny dim" style={{ marginTop: 8 }}>{people && people.length ? 'Ask one of them for a referral — AI tools → "Ask for a referral" writes the message.' : <>A referral makes you several times more likely to get an interview. <a href="#" onClick={(e) => { e.preventDefault(); onClose(); app.go('settings', { tab: 'network' }); }}>Import your LinkedIn connections</a> to see who you already know here.</>}</div>
           </div>
           <div className="row wrap" style={{ gap: 6 }}>
-            {canAuto ? <span className="badge green"><Zap size={11} />ApplyPilot fills this {job.ats} form automatically</span>
+            {canAuto ? <span className="badge green"><Zap size={11} />Offerglide fills this {job.ats} form automatically</span>
               : <span className="badge amber"><ShieldCheck size={11} />Assisted apply: we fill, you click submit</span>}
             {(job.tags || []).slice(0, 8).map((t) => <span key={t} className="badge">{t}</span>)}
           </div>
@@ -209,10 +209,10 @@ export function JobDrawer({ job, onClose }) {
               {!app.resumes.length && <div className="small" style={{ color: 'var(--amber)', marginTop: 6 }}>Upload a resume first in the Resumes tab.</div>}
             </div>
             <div>
-              <span className="label">How should ApplyPilot apply?</span>
+              <span className="label">How should Offerglide apply?</span>
               <Seg value={mode} onChange={setMode} options={[{ value: 'review', label: 'Fill & let me submit' }, { value: 'auto', label: canAuto ? 'Fully automatic' : 'Fully automatic (n/a)' }]} />
               <div className="small muted" style={{ marginTop: 8 }}>
-                {mode === 'auto' ? (canAuto ? (app.plan.autoSubmit ? 'Fills every field and submits when all required answers are known. Anything uncertain lands in your Review queue.' : 'Auto-submit is a Pro feature — on Free we fill everything and you click submit.') : 'This site does not allow automated submission. ApplyPilot fills the form and you click submit.')
+                {mode === 'auto' ? (canAuto ? (app.plan.autoSubmit ? 'Fills every field and submits when all required answers are known. Anything uncertain lands in your Review queue.' : 'Auto-submit is a Pro feature — on Free we fill everything and you click submit.') : 'This site does not allow automated submission. Offerglide fills the form and you click submit.')
                   : 'A browser tab opens with everything filled in. Review it and press submit — we detect the confirmation and log it.'}
               </div>
             </div>

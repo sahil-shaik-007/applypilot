@@ -2,6 +2,12 @@
 
 All notable changes to Offerglide. Format based on [Keep a Changelog](https://keepachangelog.com/).
 
+## [Unreleased]
+
+### Added
+- **`--restart`** for the launcher: closes every running copy of the app (this folder, other checkouts, the installed Offerglide.app / Offerglide.exe / AppImage, old ApplyPilot builds; never the test suites' copies), waits up to 10 s for each to quit and save, forces any that don't, then opens one fresh window. `--stop` and `--status` now cover all those copies too.
+- **`--install-command`** / `--uninstall-command`: an `offerglide` command that works from any folder (`~/.local/bin` on macOS/Linux, `%LOCALAPPDATA%\Microsoft\WindowsApps` on Windows); it notices when the project folder has moved.
+
 ## [1.11.0] — 2026-12-03
 
 ApplyPilot is now **Offerglide** — "Glide to your next offer."

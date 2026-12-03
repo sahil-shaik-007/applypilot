@@ -93,6 +93,20 @@ The launcher:
 
 Options: `--status` (machine, install state, whether the app is running) · `--stop` · `--foreground` (show the app's output) · `--rebuild` (reinstall and rebuild). Logs are in `.launcher/`.
 
+**Restart from anywhere:** `--restart` closes every running copy of the app (started from this folder, from another copy of the project, the installed Offerglide.app / Offerglide.exe, and old ApplyPilot builds) and opens one fresh window. Each copy is asked to quit first and saves its data; one that doesn't within 10 seconds is forced. To use it from any folder, install the `offerglide` command once:
+
+```bash
+./start.command --install-command
+```
+
+On Windows run `start.cmd --install-command` (it goes into `%LOCALAPPDATA%\Microsoft\WindowsApps`, which is already on PATH). On macOS and Linux it goes into `~/.local/bin`; if that folder isn't on your PATH, the command prints the one line to add. Then, from any folder:
+
+```bash
+offerglide --restart
+```
+
+`offerglide`, `offerglide --stop`, `offerglide --status` and `offerglide --help` work the same way. If you move the project folder, run `--install-command` again from the new place; `--uninstall-command` removes it.
+
 **Manually:**
 
 ```bash

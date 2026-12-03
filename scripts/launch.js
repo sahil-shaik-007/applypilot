@@ -92,31 +92,84 @@ function electronBin() {
   } catch { return null; }
 }
 
-// Main Offerglide processes started from this folder. Electron helpers (--type=…) and the test
-// suites' Playwright-driven copies (--remote-debugging-port) are not the user's app.
-function runningApps() {
-  const electronDir = path.join(ROOT, 'node_modules', 'electron').toLowerCase();
-  let rows = [];
+function processes() {
   if (WIN) {
-    const json = sh('powershell', ['-NoProfile', '-Command', "Get-CimInstance Win32_Process -Filter \"Name='electron.exe'\" | Select-Object ProcessId,CommandLine | ConvertTo-Json -Compress"]);
-    try { rows = [].concat(JSON.parse(json || '[]')).map((r) => ({ pid: r.ProcessId, cmd: r.CommandLine || '' })); } catch {}
-  } else {
-    rows = sh('ps', ['-A', '-o', 'pid=,command=']).split('\n').map((l) => {
-      const m = /^\s*(\d+)\s+(.*)$/.exec(l);
-      return m ? { pid: Number(m[1]), cmd: m[2] } : null;
-    }).filter(Boolean);
+    const json = sh('powershell', ['-NoProfile', '-Command', "Get-CimInstance Win32_Process -Filter \"Name='electron.exe' OR Name='Offerglide.exe' OR Name='ApplyPilot.exe'\" | Select-Object ProcessId,Name,CommandLine | ConvertTo-Json -Compress"]);
+    try { return [].concat(JSON.parse(json || '[]')).map((r) => ({ pid: r.ProcessId, cmd: r.CommandLine || r.Name || '' })); } catch { return []; }
   }
-  return rows.filter((r) => r.pid !== process.pid
-    && r.cmd.toLowerCase().includes(electronDir)
-    && !/--type=/.test(r.cmd)
-    && !/--remote-debugging-port/.test(r.cmd)).map((r) => r.pid);
+  return sh('ps', ['-A', '-o', 'pid=,command=']).split('\n').map((l) => {
+    const m = /^\s*(\d+)\s+(.*)$/.exec(l);
+    return m ? { pid: Number(m[1]), cmd: m[2] } : null;
+  }).filter(Boolean);
 }
 
-function stopApps(pids) {
+// Main app processes. Electron helpers (--type=…) and the test suites' Playwright-driven copies
+// (--remote-debugging-port) are never the user's app. By default only copies started from this
+// folder count; with `all` also the installed app (Offerglide.app / Offerglide.exe / AppImage),
+// copies run from other checkouts, and old ApplyPilot builds, which share the same data folder.
+function runningApps({ all = false } = {}) {
+  const electronDir = path.join(ROOT, 'node_modules', 'electron').toLowerCase();
+  const sep = '[\\\\/]';
+  const installed = new RegExp(`(${sep}(offerglide|applypilot)\\.app${sep}contents${sep}macos${sep}(offerglide|applypilot)\\b)|((^|${sep}|")(offerglide|applypilot)(\\.exe)?("|\\s|$))|(${sep}(offerglide|applypilot)[^\\\\/]*\\.appimage\\b)`, 'i');
+  const otherCheckout = new RegExp(`node_modules${sep}electron${sep}.*${sep}(offerglide|applypilot)[^\\\\/]*${sep}?(\\s|"|$)`, 'i');
+  return processes().filter((r) => {
+    if (r.pid === process.pid || /--type=|--remote-debugging-port/.test(r.cmd)) return false;
+    const cmd = r.cmd.toLowerCase();
+    if (cmd.includes(electronDir)) return true;
+    return all && (installed.test(r.cmd) || otherCheckout.test(r.cmd));
+  }).map((r) => r.pid);
+}
+
+// Ask each app to quit (it saves its data on the way out), then force any that are still there.
+async function stopApps(pids, { graceMs = 10000 } = {}) {
   for (const pid of pids) {
     if (WIN) sh('taskkill', ['/PID', String(pid), '/T']);
     else try { process.kill(pid, 'SIGTERM'); } catch {}
   }
+  for (let t = 0; t < graceMs && pids.some(alive); t += 250) await sleep(250);
+  const stuck = pids.filter(alive);
+  for (const pid of stuck) {
+    if (WIN) sh('taskkill', ['/PID', String(pid), '/T', '/F']);
+    else try { process.kill(pid, 'SIGKILL'); } catch {}
+  }
+  if (stuck.length) await sleep(500);
+  return { forced: stuck.length, left: pids.filter(alive) };
+}
+
+// ------------------------------------------------------------------ `offerglide` command anywhere
+function binDir() {
+  if (WIN) return path.join(process.env.LOCALAPPDATA || path.join(os.homedir(), 'AppData', 'Local'), 'Microsoft', 'WindowsApps');
+  return path.join(os.homedir(), '.local', 'bin');
+}
+
+function installCommand() {
+  const dir = binDir();
+  fs.mkdirSync(dir, { recursive: true });
+  let file;
+  if (WIN) {
+    file = path.join(dir, 'offerglide.cmd');
+    fs.writeFileSync(file, `@echo off\r\nrem Offerglide launcher shortcut (made by start.cmd --install-command)\r\nif not exist "${path.join(ROOT, 'start.cmd')}" (echo Offerglide was moved or deleted: run start.cmd --install-command from its new folder. & exit /b 1)\r\ncall "${path.join(ROOT, 'start.cmd')}" %*\r\n`);
+  } else {
+    file = path.join(dir, 'offerglide');
+    const target = path.join(ROOT, 'start.command').replace(/'/g, "'\\''");
+    fs.writeFileSync(file, `#!/bin/sh\n# Offerglide launcher shortcut (made by start.command --install-command)\nif [ ! -x '${target}' ]; then echo "Offerglide was moved or deleted: run start.command --install-command from its new folder." >&2; exit 1; fi\nexec '${target}' "$@"\n`, { mode: 0o755 });
+    fs.chmodSync(file, 0o755);
+  }
+  const onPath = (process.env.PATH || '').split(path.delimiter).some((p) => path.resolve(p) === path.resolve(dir));
+  say(`Installed the "offerglide" command: ${file}`);
+  say('  Use it from any folder:  offerglide            start (or bring to front)');
+  say('                           offerglide --restart  close every running copy, then open a fresh one');
+  say('                           offerglide --stop | --status | --help');
+  if (!onPath) {
+    const profile = process.env.SHELL && /bash/.test(process.env.SHELL) ? '~/.bash_profile' : '~/.zprofile';
+    say(`  ${dir} is not on your PATH yet. Add it once (then open a new terminal):`);
+    say(WIN ? `    setx PATH "%PATH%;${dir}"` : `    echo 'export PATH="$HOME/.local/bin:$PATH"' >> ${profile}`);
+  }
+}
+
+function uninstallCommand() {
+  const file = path.join(binDir(), WIN ? 'offerglide.cmd' : 'offerglide');
+  if (fs.existsSync(file)) { fs.unlinkSync(file); say(`Removed ${file}`); } else say('The "offerglide" command is not installed.');
 }
 
 // ------------------------------------------------------------------ install + build only when needed
@@ -228,14 +281,19 @@ async function launch() {
 // ------------------------------------------------------------------ main
 async function main() {
   if (flags.has('--help') || flags.has('-h')) {
-    console.log('Usage: start.command | start.cmd [--status | --stop | --foreground | --rebuild]\n'
-      + '  (no flag)     install/build what changed, then start Offerglide (or focus it if it is open)\n'
-      + '  --status      show this machine, the install state and whether Offerglide is running\n'
-      + '  --stop        quit Offerglide instances started from this folder\n'
-      + '  --foreground  run attached to this window and show the app output\n'
-      + '  --rebuild     reinstall dependencies and rebuild the interface');
+    console.log('Usage: start.command | start.cmd | offerglide [option]\n'
+      + '  (no option)        install/build what changed, then start Offerglide (or focus it if it is open)\n'
+      + '  --restart          close every running copy (this folder, the installed app, old ApplyPilot), then open a fresh one\n'
+      + '  --status           show this machine, the install state and every running copy\n'
+      + '  --stop             close every running copy\n'
+      + '  --foreground       run attached to this window and show the app output\n'
+      + '  --rebuild          reinstall dependencies, rebuild the interface, then restart\n'
+      + '  --install-command  add an "offerglide" command that works from any folder\n'
+      + '  --uninstall-command');
     return;
   }
+  if (flags.has('--install-command')) return installCommand();
+  if (flags.has('--uninstall-command')) return uninstallCommand();
   fs.mkdirSync(STATE_DIR, { recursive: true });
   const m = machine();
   say(`Offerglide launcher · ${m.name} · ${m.os} · ${m.model || m.arch} · Node ${process.versions.node}`);
@@ -243,7 +301,8 @@ async function main() {
   if (Number(process.versions.node.split('.')[0]) < MIN_NODE) throw new Error(`Node.js ${MIN_NODE}+ is required (this is ${process.versions.node}). Use start.command / start.cmd, which installs it.`);
   if (m.rosetta) say('  ! Node.js is running under Rosetta (Intel build on Apple silicon). It works, but the app is slower; start.command installs the native build.');
 
-  const pids = runningApps();
+  const restart = flags.has('--restart') || flags.has('--rebuild');
+  const pids = runningApps({ all: restart || flags.has('--stop') || flags.has('--status') });
   if (flags.has('--status')) {
     const mark = readJson(INSTALL_MARK) || readJson(OLD_INSTALL_MARK);
     const deps = mark ? `installed ${mark.at} on ${mark.machine} (${mark.platform}-${mark.arch})`
@@ -255,20 +314,23 @@ async function main() {
   }
   if (flags.has('--stop')) {
     if (!pids.length) return say('Offerglide is not running.');
-    stopApps(pids);
-    for (let i = 0; i < 20 && runningApps().length; i++) await sleep(250);
-    return say(runningApps().length ? 'Offerglide is still closing; run --status in a moment.' : `Stopped Offerglide (pid ${pids.join(', ')}).`);
+    const r = await stopApps(pids);
+    if (r.left.length) throw new Error(`Could not close pid ${r.left.join(', ')}. Close it from the Dock / taskbar and try again.`);
+    return say(`Closed ${pids.length} running ${pids.length === 1 ? 'copy' : 'copies'} of Offerglide (pid ${pids.join(', ')})${r.forced ? `; ${r.forced} had to be forced` : ''}.`);
   }
-  if (pids.length && !flags.has('--rebuild')) return bringToFront(pids);
+  if (pids.length && !restart) return bringToFront(pids);
 
   if (!acquireLock()) return say('Another launch is already in progress (double-click?). It will open Offerglide when it is done.');
   process.on('exit', releaseLock);
   for (const sig of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.on(sig, () => process.exit(130));
 
   if (pids.length) {
-    say('  • Closing the running Offerglide before rebuilding');
-    stopApps(pids);
-    for (let i = 0; i < 40 && runningApps().length; i++) await sleep(250);
+    say(`  • Closing ${pids.length} running ${pids.length === 1 ? 'copy' : 'copies'} of Offerglide (pid ${pids.join(', ')})`);
+    const r = await stopApps(pids);
+    if (r.left.length) throw new Error(`Could not close pid ${r.left.join(', ')}. Close it from the Dock / taskbar and run the command again.`);
+    if (r.forced) say(`  ! ${r.forced} ${r.forced === 1 ? 'copy' : 'copies'} didn't quit within 10 s and ${r.forced === 1 ? 'was' : 'were'} forced to close`);
+  } else if (flags.has('--restart')) {
+    say('  • Offerglide was not running; opening it');
   }
   ensureDependencies(m);
   ensureBuild();

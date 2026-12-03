@@ -22,7 +22,9 @@ if (config.production && !config.push.subject) {
 }
 if (!config.push.fcm) console.log('[offerglide-cloud] FCM not configured (FCM_SERVICE_ACCOUNT): Android push is skipped.');
 if (!config.push.apns) console.log('[offerglide-cloud] APNs not configured (APNS_*): iOS push is skipped.');
-if (config.devLogin) {
+if (config.localMode) {
+  console.log(`[offerglide-cloud] Local mode: only this computer can reach the server (listening on ${config.host}); sign-in is by email.`);
+} else if (config.devLogin) {
   console.warn('[offerglide-cloud] DEV LOGIN ENABLED (AP_DEV_LOGIN=1). Anyone can sign in as any email. Never use outside local development.');
 }
 

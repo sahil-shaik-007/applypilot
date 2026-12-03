@@ -40,6 +40,31 @@ describe('dev login gating', () => {
     assert.ok(loadConfig({ DATABASE_PATH: tempDbPath() }, { log: false }).nativeOrigins.includes('http://localhost'), 'dev keeps the Android http scheme');
   });
 
+  test('local mode (start-web) listens on this computer only, signs in by email, never in production', () => {
+    const local = loadConfig({ OFFERGLIDE_LOCAL: '1', APP_ORIGIN: 'http://localhost:8787', DATABASE_PATH: tempDbPath() }, { log: false });
+    assert.equal(local.localMode, true);
+    assert.equal(local.devLogin, true);
+    assert.equal(local.host, '127.0.0.1');
+    for (const host of ['0.0.0.0', '::', '192.168.1.20']) {
+      assert.throws(() => loadConfig({ OFFERGLIDE_LOCAL: '1', HOST: host, DATABASE_PATH: tempDbPath() }), /only listens on this computer/, host);
+    }
+    assert.equal(loadConfig({ OFFERGLIDE_LOCAL: '1', HOST: '::1', DATABASE_PATH: tempDbPath() }, { log: false }).host, '::1');
+    assert.throws(() => loadConfig({ NODE_ENV: 'production', OFFERGLIDE_LOCAL: '1', APP_ORIGIN: 'https://app.example.com' }), /Refusing to start/);
+    const hosted = loadConfig({ DATABASE_PATH: tempDbPath() }, { log: false });
+    assert.equal(hosted.localMode, false);
+    assert.equal(hosted.host, undefined, 'a hosted server keeps listening on all interfaces');
+  });
+
+  test('a local-mode server reports localMode and binds to 127.0.0.1', async () => {
+    const t = await startTestServer({ env: { OFFERGLIDE_LOCAL: '1' } });
+    try {
+      const r = await t.client().get('/api/config');
+      assert.equal(r.json.localMode, true);
+      assert.equal(r.json.devLogin, true);
+      assert.equal(t.server.address().address, '127.0.0.1');
+    } finally { await t.stop(); }
+  });
+
   test('/api/auth/dev is 404 when AP_DEV_LOGIN is not set', async () => {
     const t = await startTestServer({ env: { AP_DEV_LOGIN: '' } });
     try {
@@ -66,7 +91,7 @@ describe('sessions, cookies, CSRF and Origin', () => {
 
   test('/api/config exposes client id and dev-login flag', async () => {
     const r = await t.client().get('/api/config');
-    assert.deepEqual(r.json, { googleClientId: CLIENT_ID, devLogin: true, version: t.config.version });
+    assert.deepEqual(r.json, { googleClientId: CLIENT_ID, devLogin: true, localMode: false, version: t.config.version });
   });
 
   test('dev login sets hardened cookies', async () => {

@@ -140,7 +140,14 @@ function pushConfig(env) {
  */
 export function loadConfig(env = process.env, overrides = {}) {
   const production = env.NODE_ENV === 'production';
-  const devLoginRequested = bool(env.AP_DEV_LOGIN);
+  // Local mode (OFFERGLIDE_LOCAL=1, set by start-web): one person runs the web app on their own
+  // computer. Sign-in is by email, which is only safe because the server then listens on the
+  // loopback interface alone, so nothing else on the network can reach it.
+  const localMode = bool(env.OFFERGLIDE_LOCAL);
+  if (production && localMode) throw new Error('Refusing to start: OFFERGLIDE_LOCAL must never be enabled when NODE_ENV=production');
+  const host = env.HOST || (localMode ? '127.0.0.1' : undefined);
+  if (localMode && !/^(127\.\d+\.\d+\.\d+|::1|localhost)$/.test(host)) throw new Error('Refusing to start: local mode only listens on this computer (HOST must be 127.0.0.1, ::1 or localhost)');
+  const devLoginRequested = bool(env.AP_DEV_LOGIN) || localMode;
   if (production && devLoginRequested) {
     throw new Error('Refusing to start: AP_DEV_LOGIN must never be enabled when NODE_ENV=production');
   }
@@ -166,6 +173,8 @@ export function loadConfig(env = process.env, overrides = {}) {
   const config = {
     production,
     devLogin: devLoginRequested && !production,
+    localMode: localMode && !production,
+    host,
     port,
     appOrigin,
     googleClientId: googleClientIds[0] || '',

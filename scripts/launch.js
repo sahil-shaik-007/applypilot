@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // One-command launcher (run by start.command / start.cmd): detects this machine, installs and
 // builds only what changed, then starts Offerglide exactly once.
-//   node scripts/launch.js [--status | --stop | --foreground | --rebuild | --help]
+//   node scripts/launch.js [--web] [--restart | --status | --stop | --foreground | --rebuild | --install-command | --help]
 'use strict';
 
 const fs = require('fs');
@@ -25,6 +25,7 @@ const MIN_NODE = 24;
 const WIN = process.platform === 'win32';
 
 const flags = new Set(process.argv.slice(2));
+const WEB_MODE = flags.has('--web'); // start-web.command / start-web.cmd: the web app instead of the desktop app
 const say = (msg) => { console.log(msg); log(msg); };
 const readJson = (p) => { try { return JSON.parse(fs.readFileSync(p, 'utf8')); } catch { return null; } };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -142,24 +143,33 @@ function binDir() {
   return path.join(os.homedir(), '.local', 'bin');
 }
 
-function installCommand() {
+// `offerglide` runs start.command / start.cmd; `offerglide-web` runs start-web.command / start-web.cmd.
+function commandSpec(web) {
+  return web
+    ? { name: 'offerglide-web', script: WIN ? 'start-web.cmd' : 'start-web.command', what: 'open the Offerglide web app in your browser (starts it if needed)' }
+    : { name: 'offerglide', script: WIN ? 'start.cmd' : 'start.command', what: 'start Offerglide (or bring it to the front)' };
+}
+
+function installCommand(web) {
+  const { name, script, what } = commandSpec(web);
   const dir = binDir();
   fs.mkdirSync(dir, { recursive: true });
   let file;
+  const target = path.join(ROOT, script);
   if (WIN) {
-    file = path.join(dir, 'offerglide.cmd');
-    fs.writeFileSync(file, `@echo off\r\nrem Offerglide launcher shortcut (made by start.cmd --install-command)\r\nif not exist "${path.join(ROOT, 'start.cmd')}" (echo Offerglide was moved or deleted: run start.cmd --install-command from its new folder. & exit /b 1)\r\ncall "${path.join(ROOT, 'start.cmd')}" %*\r\n`);
+    file = path.join(dir, `${name}.cmd`);
+    fs.writeFileSync(file, `@echo off\r\nrem Offerglide launcher shortcut (made by ${script} --install-command)\r\nif not exist "${target}" (echo Offerglide was moved or deleted: run ${script} --install-command from its new folder. & exit /b 1)\r\ncall "${target}" %*\r\n`);
   } else {
-    file = path.join(dir, 'offerglide');
-    const target = path.join(ROOT, 'start.command').replace(/'/g, "'\\''");
-    fs.writeFileSync(file, `#!/bin/sh\n# Offerglide launcher shortcut (made by start.command --install-command)\nif [ ! -x '${target}' ]; then echo "Offerglide was moved or deleted: run start.command --install-command from its new folder." >&2; exit 1; fi\nexec '${target}' "$@"\n`, { mode: 0o755 });
+    file = path.join(dir, name);
+    const q = target.replace(/'/g, "'\\''");
+    fs.writeFileSync(file, `#!/bin/sh\n# Offerglide launcher shortcut (made by ${script} --install-command)\nif [ ! -x '${q}' ]; then echo "Offerglide was moved or deleted: run ${script} --install-command from its new folder." >&2; exit 1; fi\nexec '${q}' "$@"\n`, { mode: 0o755 });
     fs.chmodSync(file, 0o755);
   }
-  const onPath = (process.env.PATH || '').split(path.delimiter).some((p) => path.resolve(p) === path.resolve(dir));
-  say(`Installed the "offerglide" command: ${file}`);
-  say('  Use it from any folder:  offerglide            start (or bring to front)');
-  say('                           offerglide --restart  close every running copy, then open a fresh one');
-  say('                           offerglide --stop | --status | --help');
+  const onPath = (process.env.PATH || '').split(path.delimiter).some((p) => p && path.resolve(p) === path.resolve(dir));
+  say(`Installed the "${name}" command: ${file}`);
+  say(`  Use it from any folder:  ${name.padEnd(13)} ${what}`);
+  say(`                           ${name} --restart  close it, then start it fresh`);
+  say(`                           ${name} --stop | --status | --help`);
   if (!onPath) {
     const profile = process.env.SHELL && /bash/.test(process.env.SHELL) ? '~/.bashrc' : '~/.zshrc'; // read by every interactive shell, including editor terminals
     say(`  ${dir} is not on your PATH yet. Add it once (then open a new terminal):`);
@@ -167,9 +177,181 @@ function installCommand() {
   }
 }
 
-function uninstallCommand() {
-  const file = path.join(binDir(), WIN ? 'offerglide.cmd' : 'offerglide');
-  if (fs.existsSync(file)) { fs.unlinkSync(file); say(`Removed ${file}`); } else say('The "offerglide" command is not installed.');
+function uninstallCommand(web) {
+  const { name } = commandSpec(web);
+  const file = path.join(binDir(), WIN ? `${name}.cmd` : name);
+  if (fs.existsSync(file)) { fs.unlinkSync(file); say(`Removed ${file}`); } else say(`The "${name}" command is not installed.`);
+}
+
+// ------------------------------------------------------------------ web app (start-web)
+// The web app runs on this computer only: the cloud server in local mode (loopback interface,
+// email sign-in) serving the built PWA, with its database in the user's own data folder.
+const WEB_DIR = path.join(ROOT, 'web');
+const WEB_CLIENT = path.join(WEB_DIR, 'client');
+const WEB_LOG = path.join(STATE_DIR, 'web.log');
+const WEB_BUILD_MARK = path.join(STATE_DIR, 'web-build.json');
+const DEFAULT_WEB_PORT = 8787;
+
+function webDataDir() {
+  if (process.env.OFFERGLIDE_WEB_DATA) return path.resolve(process.env.OFFERGLIDE_WEB_DATA);
+  if (WIN) return path.join(process.env.LOCALAPPDATA || path.join(os.homedir(), 'AppData', 'Local'), 'Offerglide', 'web');
+  if (process.platform === 'darwin') return path.join(os.homedir(), 'Library', 'Application Support', 'Offerglide Web');
+  return path.join(process.env.XDG_DATA_HOME || path.join(os.homedir(), '.local', 'share'), 'offerglide-web');
+}
+const webStateFile = () => path.join(webDataDir(), 'server.json');
+
+async function http(url, timeout = 2500) {
+  try {
+    const res = await fetch(url, { signal: AbortSignal.timeout(timeout) });
+    return res.ok ? await res.json().catch(() => null) : null;
+  } catch { return null; }
+}
+
+// Our local server answers /api/config with localMode: true; anything else on the port is not ours.
+async function webServerAt(port) {
+  const cfg = await http(`http://127.0.0.1:${port}/api/config`);
+  return !!(cfg && cfg.localMode);
+}
+
+function portFree(port) {
+  return new Promise((resolve) => {
+    const srv = require('net').createServer();
+    srv.once('error', () => resolve(false));
+    srv.listen(port, '127.0.0.1', () => srv.close(() => resolve(true)));
+  });
+}
+
+function webServerPids() {
+  const entry = path.join(WEB_DIR, 'server', 'index.js').toLowerCase();
+  const fromState = (readJson(webStateFile()) || {}).pid;
+  const pids = new Set(processes().filter((r) => r.pid !== process.pid && r.cmd.toLowerCase().includes(entry)).map((r) => r.pid));
+  if (fromState && alive(fromState)) pids.add(fromState);
+  return [...pids];
+}
+
+async function webRunning() {
+  const st = readJson(webStateFile());
+  if (st && st.port && (await webServerAt(st.port))) return st;
+  return null;
+}
+
+function openBrowser(url) {
+  if (flags.has('--no-browser')) return;
+  const opts = { detached: true, stdio: 'ignore', windowsHide: true };
+  const child = WIN ? spawn('rundll32', ['url.dll,FileProtocolHandler', url], opts)
+    : process.platform === 'darwin' ? spawn('open', [url], opts) : spawn('xdg-open', [url], opts);
+  child.on('error', () => say(`  Open ${url} in your browser.`));
+  child.unref();
+}
+
+function ensureWebDependencies(m) {
+  const cli = npmCli();
+  for (const dir of [WEB_DIR, WEB_CLIENT]) {
+    const rel = path.relative(ROOT, dir);
+    const hash = hashOf([path.join(rel, 'package.json'), path.join(rel, 'package-lock.json')]);
+    const markFile = path.join(dir, 'node_modules', '.offerglide-install.json');
+    const mark = readJson(markFile);
+    const reasons = [];
+    if (!fs.existsSync(path.join(dir, 'node_modules'))) reasons.push('first run');
+    else if (!mark) reasons.push('no record of a previous install');
+    else {
+      if (mark.lockHash !== hash) reasons.push('package-lock.json changed');
+      if (mark.platform !== m.platform || mark.arch !== m.arch) reasons.push(`installed on ${mark.machine || 'another machine'} (${mark.platform}-${mark.arch})`);
+    }
+    if (flags.has('--rebuild')) reasons.push('--rebuild');
+    if (!reasons.length) continue;
+    if (!cli) throw new Error('npm was not found next to Node.js. Reinstall Node.js 24+ from nodejs.org.');
+    run(`Installing ${rel === 'web' ? 'the web server' : 'the web app'} (${reasons.join(', ')})`, [cli, 'ci', '--no-audit', '--no-fund'], 'Check your internet connection and try again.', dir);
+    fs.writeFileSync(markFile, JSON.stringify({ lockHash: hash, platform: m.platform, arch: m.arch, machine: m.name, at: new Date().toISOString() }, null, 1));
+  }
+  say('  • Web app packages are ready');
+}
+
+function ensureWebBuild() {
+  const inputs = [
+    'web/client/index.html', 'web/client/vite.config.js', 'web/client/package.json', 'web/client/package-lock.json',
+    'web/client/capacitor.config.json', 'electron/data/profile-schema.json', 'electron/apply/answers.js', 'electron/apply/dom.js',
+    ...listFiles('web/client/src'), ...listFiles('web/client/public'), ...listFiles('web/client/scripts'), ...listFiles('web/shared'),
+    ...listFiles('web/mobile-autofill/src'), ...listFiles('extension'),
+  ];
+  const hash = hashOf(inputs);
+  const fresh = fs.existsSync(path.join(WEB_CLIENT, 'dist', 'index.html')) && (readJson(WEB_BUILD_MARK) || {}).hash === hash;
+  if (fresh && !flags.has('--rebuild')) return say('  • The web app is already built');
+  run('Building the web app', [path.join('scripts', 'gen-icons.mjs')], '', WEB_CLIENT);
+  run('Building the web app (bundle)', [path.join(WEB_CLIENT, 'node_modules', 'vite', 'bin', 'vite.js'), 'build'], '', WEB_CLIENT);
+  fs.writeFileSync(WEB_BUILD_MARK, JSON.stringify({ hash, at: new Date().toISOString() }, null, 1));
+}
+
+async function choosePort() {
+  const saved = (readJson(webStateFile()) || {}).port;
+  // Keep the same port across runs: the browser keeps the signed-in session per address.
+  for (const p of [saved || DEFAULT_WEB_PORT, ...Array.from({ length: 12 }, (_, i) => DEFAULT_WEB_PORT + 1 + i)]) {
+    if (await portFree(p)) return p;
+    if (await webServerAt(p)) return p;
+  }
+  throw new Error(`Ports ${DEFAULT_WEB_PORT}-${DEFAULT_WEB_PORT + 12} are all in use by other programs. Close one and try again.`);
+}
+
+async function startWeb() {
+  const dataDir = webDataDir();
+  fs.mkdirSync(dataDir, { recursive: true });
+  const port = await choosePort();
+  const url = `http://localhost:${port}`;
+  if (fs.existsSync(WEB_LOG) && fs.statSync(WEB_LOG).size > 5 * 1024 * 1024) fs.renameSync(WEB_LOG, `${WEB_LOG}.1`);
+  const env = { ...process.env, OFFERGLIDE_LOCAL: '1', HOST: '127.0.0.1', PORT: String(port), APP_ORIGIN: url, DATABASE_PATH: path.join(dataDir, 'offerglide.db') };
+  delete env.NODE_ENV;
+  delete env.ELECTRON_RUN_AS_NODE;
+  const out = fs.openSync(WEB_LOG, 'a');
+  // Absolute path, so webServerPids() can also find a server whose state file was lost.
+  const child = spawn(process.execPath, [path.join(WEB_DIR, 'server', 'index.js')], { cwd: WEB_DIR, env, detached: true, stdio: ['ignore', out, out], windowsHide: true });
+  let exit = null;
+  child.on('exit', (code) => { exit = code; });
+  child.unref();
+  for (let i = 0; i < 120 && exit === null; i++) {
+    if (await webServerAt(port)) {
+      fs.writeFileSync(webStateFile(), JSON.stringify({ pid: child.pid, port, url, at: new Date().toISOString() }, null, 1));
+      say(`Offerglide web is running at ${url} (only this computer can open it).${flags.has('--no-browser') ? '' : ' Opening your browser…'}`);
+      say(`  Your data: ${dataDir}`);
+      openBrowser(url);
+      return;
+    }
+    await sleep(250);
+  }
+  const tail = fs.existsSync(WEB_LOG) ? fs.readFileSync(WEB_LOG, 'utf8').trim().split('\n').slice(-12).join('\n') : '';
+  throw new Error(`The web server did not start${exit !== null ? ` (exit code ${exit})` : ''}. Last lines of ${path.relative(ROOT, WEB_LOG)}:\n${tail}`);
+}
+
+async function mainWeb(m) {
+  const st = await webRunning();
+  const pids = webServerPids();
+  if (flags.has('--status')) {
+    console.log(`  Web app:      ${st ? `running at ${st.url} (pid ${st.pid})` : pids.length ? `server process ${pids.join(', ')} is not answering` : 'not running'}`);
+    console.log(`  Built:        ${fs.existsSync(path.join(WEB_CLIENT, 'dist', 'index.html')) ? 'yes' : 'no'}`);
+    console.log(`  Your data:    ${webDataDir()}`);
+    return;
+  }
+  if (flags.has('--stop')) {
+    if (!pids.length) return say('The Offerglide web app is not running.');
+    const r = await stopApps(pids);
+    if (r.left.length) throw new Error(`Could not stop pid ${r.left.join(', ')}.`);
+    return say('Stopped the Offerglide web app.');
+  }
+  const restart = flags.has('--restart') || flags.has('--rebuild');
+  if (st && !restart) {
+    say(`Offerglide web is already running at ${st.url}.${flags.has('--no-browser') ? '' : ' Opening it in your browser.'}`);
+    return openBrowser(st.url);
+  }
+  if (!acquireLock()) return say('Another launch is already in progress. It will open Offerglide when it is done.');
+  process.on('exit', releaseLock);
+  for (const sig of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.on(sig, () => process.exit(130));
+  if (pids.length) {
+    say('  • Stopping the running web server');
+    const r = await stopApps(pids);
+    if (r.left.length) throw new Error(`Could not stop pid ${r.left.join(', ')}.`);
+  }
+  ensureWebDependencies(m);
+  ensureWebBuild();
+  await startWeb();
 }
 
 // ------------------------------------------------------------------ install + build only when needed
@@ -178,11 +360,11 @@ function npmCli() {
   return [path.join(dir, 'node_modules', 'npm', 'bin', 'npm-cli.js'), path.join(dir, '..', 'lib', 'node_modules', 'npm', 'bin', 'npm-cli.js')].find((p) => fs.existsSync(p)) || null;
 }
 
-function run(title, args, hint) {
+function run(title, args, hint, cwd = ROOT) {
   say(`  • ${title}…`);
   const out = fs.openSync(LOG, 'a');
   const env = { ...process.env, PATH: `${path.dirname(process.execPath)}${path.delimiter}${process.env.PATH || ''}` };
-  const r = spawnSync(process.execPath, args, { cwd: ROOT, env, stdio: ['ignore', out, out], windowsHide: true });
+  const r = spawnSync(process.execPath, args, { cwd, env, stdio: ['ignore', out, out], windowsHide: true });
   fs.closeSync(out);
   if (r.status !== 0) throw new Error(`${title} failed. ${hint || ''} Details: ${path.relative(ROOT, LOG)}`);
 }
@@ -199,7 +381,9 @@ function hashOf(files) {
 function listFiles(dir) {
   const out = [];
   const walk = (d) => {
+    if (!fs.existsSync(path.join(ROOT, d))) return;
     for (const e of fs.readdirSync(path.join(ROOT, d), { withFileTypes: true })) {
+      if (['node_modules', 'dist', '.DS_Store', 'android', 'ios'].includes(e.name)) continue;
       const rel = path.join(d, e.name);
       if (e.isDirectory()) walk(rel); else out.push(rel);
     }
@@ -281,25 +465,38 @@ async function launch() {
 // ------------------------------------------------------------------ main
 async function main() {
   if (flags.has('--help') || flags.has('-h')) {
-    console.log('Usage: start.command | start.cmd | offerglide [option]\n'
-      + '  (no option)        install/build what changed, then start Offerglide (or focus it if it is open)\n'
-      + '  --restart          close every running copy (this folder, the installed app, old ApplyPilot), then open a fresh one\n'
-      + '  --status           show this machine, the install state and every running copy\n'
-      + '  --stop             close every running copy\n'
-      + '  --foreground       run attached to this window and show the app output\n'
-      + '  --rebuild          reinstall dependencies, rebuild the interface, then restart\n'
-      + '  --install-command  add an "offerglide" command that works from any folder\n'
-      + '  --uninstall-command');
+    console.log(WEB_MODE
+      ? 'Usage: start-web.command | start-web.cmd | offerglide-web [option]\n'
+        + '  (no option)        install/build what changed, start the web app on this computer and open it in your browser\n'
+        + '                     (if it is already running, just opens the browser)\n'
+        + '  --restart          stop the web server, then start it fresh and open the browser\n'
+        + '  --status           show whether it is running, its address and where your data is\n'
+        + '  --stop             stop the web server\n'
+        + '  --rebuild          reinstall packages, rebuild the web app, then restart\n'
+        + '  --no-browser       start without opening a browser tab\n'
+        + '  --install-command  add an "offerglide-web" command that works from any folder\n'
+        + '  --uninstall-command'
+      : 'Usage: start.command | start.cmd | offerglide [option]\n'
+        + '  (no option)        install/build what changed, then start Offerglide (or focus it if it is open)\n'
+        + '  --restart          close every running copy (this folder, the installed app, old ApplyPilot), then open a fresh one\n'
+        + '  --status           show this machine, the install state and every running copy\n'
+        + '  --stop             close every running copy\n'
+        + '  --foreground       run attached to this window and show the app output\n'
+        + '  --rebuild          reinstall dependencies, rebuild the interface, then restart\n'
+        + '  --install-command  add an "offerglide" command that works from any folder\n'
+        + '  --uninstall-command\n'
+        + 'The web app instead: start-web.command | start-web.cmd (see --web --help).');
     return;
   }
-  if (flags.has('--install-command')) return installCommand();
-  if (flags.has('--uninstall-command')) return uninstallCommand();
+  if (flags.has('--install-command')) return installCommand(WEB_MODE);
+  if (flags.has('--uninstall-command')) return uninstallCommand(WEB_MODE);
   fs.mkdirSync(STATE_DIR, { recursive: true });
   const m = machine();
   say(`Offerglide launcher · ${m.name} · ${m.os} · ${m.model || m.arch} · Node ${process.versions.node}`);
   log(`machine ${JSON.stringify(m)} root ${ROOT}`);
   if (Number(process.versions.node.split('.')[0]) < MIN_NODE) throw new Error(`Node.js ${MIN_NODE}+ is required (this is ${process.versions.node}). Use start.command / start.cmd, which installs it.`);
   if (m.rosetta) say('  ! Node.js is running under Rosetta (Intel build on Apple silicon). It works, but the app is slower; start.command installs the native build.');
+  if (WEB_MODE) return mainWeb(m);
 
   const restart = flags.has('--restart') || flags.has('--rebuild');
   const pids = runningApps({ all: restart || flags.has('--stop') || flags.has('--status') });

@@ -78,7 +78,7 @@ export function createApp(config, deps = {}) {
   api.use(authenticate(ctx));
 
   api.get('/health', (req, res) => res.json({ ok: true, version: config.version }));
-  api.get('/config', (req, res) => res.json({ googleClientId: config.googleClientId || null, devLogin: !!config.devLogin, version: config.version }));
+  api.get('/config', (req, res) => res.json({ googleClientId: config.googleClientId || null, devLogin: !!config.devLogin, localMode: !!config.localMode, version: config.version }));
 
   api.use(authRoutes(ctx));
   api.use(syncRoutes(ctx));
@@ -138,7 +138,7 @@ export function createApp(config, deps = {}) {
 }
 
 /** Starts an HTTP server. Resolves with { server, url, ctx, close }. */
-export function startServer(config, deps = {}, { host } = {}) {
+export function startServer(config, deps = {}, { host = config.host } = {}) {
   const { app, ctx, close } = createApp(config, deps);
   const server = http.createServer(app);
   server.headersTimeout = 30000;

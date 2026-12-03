@@ -123,6 +123,25 @@ Requires Node.js 24 or newer, for both the desktop app and the cloud server in [
 
 > npm 11 blocks install scripts by default. If Electron didn't download, run `node node_modules/electron/install.js` once.
 
+## Run the web app on your own computer (one command)
+
+No installer and no Google sign-in needed: the web app runs on your PC and opens in your browser. This is the easiest way to use Offerglide on Windows.
+
+1. Install Git once: [git-scm.com/download/win](https://git-scm.com/download/win) on Windows, `xcode-select --install` on a Mac.
+2. Get the code:
+   ```bash
+   git clone https://github.com/sahil-shaik-007/applypilot.git
+   ```
+3. Double-click **`start-web.cmd`** (Windows) or **`start-web.command`** (macOS / Linux) in the `applypilot` folder.
+
+The first run installs Node.js 24 for your user if it's missing, downloads the web app's packages (about 350 MB, a few minutes), builds it, starts it and opens your browser at `http://localhost:8787`. Later runs open in seconds. Running it again while it's open just opens the browser tab; it never starts a second copy.
+
+- **Private to this computer:** the server listens only on this computer (`127.0.0.1`), so nobody else on your network can reach it. Sign in with your email, then create your vault passphrase; your profile, resumes and applications are encrypted.
+- **Your data** lives in your user folder, not in the project folder: `%LOCALAPPDATA%\Offerglide\web` on Windows, `~/Library/Application Support/Offerglide Web` on macOS, `~/.local/share/offerglide-web` on Linux. `git pull` and reinstalling never touch it.
+- **Options:** `--restart` · `--stop` · `--status` · `--rebuild` · `--no-browser`. Run `start-web.cmd --install-command` once to get an `offerglide-web` command that works from any folder (on Windows it's on PATH straight away).
+- **Updates:** `git pull` in the folder, then `offerglide-web --restart` (it rebuilds only what changed).
+- The desktop app's auto-apply engine isn't part of the web app; for filling forms in your own browser, add the Offerglide extension from Settings → Browser helper.
+
 ## Build the Windows installer
 
 ```bash

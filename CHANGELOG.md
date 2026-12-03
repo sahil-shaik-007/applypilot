@@ -6,6 +6,7 @@ All notable changes to Offerglide. Format based on [Keep a Changelog](https://ke
 
 ### Added
 - **`--restart`** for the launcher: closes every running copy of the app (this folder, other checkouts, the installed Offerglide.app / Offerglide.exe / AppImage, old ApplyPilot builds; never the test suites' copies), waits up to 10 s for each to quit and save, forces any that don't, then opens one fresh window. `--stop` and `--status` now cover all those copies too.
+- **Web app on your own computer with one command:** `start-web.cmd` (Windows) / `start-web.command` (macOS, Linux) installs Node.js if needed and only the web app's packages, builds it when its code changed, starts the server in a new local mode and opens the browser; run again, it just opens the tab. Local mode (`OFFERGLIDE_LOCAL=1`) listens on `127.0.0.1` only (refuses any other address and production), signs in by email ("Offerglide on this computer"), and keeps the database in the user's data folder. `--restart`, `--stop`, `--status`, `--rebuild`, `--no-browser`, and an `offerglide-web` command via `--install-command`. Server tests cover the local-mode rules; the mobile E2E (36/36) passes against a local-mode server, and a fresh clone with no desktop packages starts it.
 - **`--install-command`** / `--uninstall-command`: an `offerglide` command that works from any folder (`~/.local/bin` on macOS/Linux, `%LOCALAPPDATA%\Microsoft\WindowsApps` on Windows); it notices when the project folder has moved.
 
 ## [1.11.0] — 2026-12-03

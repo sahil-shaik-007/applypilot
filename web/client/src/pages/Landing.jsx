@@ -103,12 +103,14 @@ export default function Landing() {
             {cfg.devLogin && (
               <form className="col" style={{ gap: 8 }} onSubmit={(e) => { e.preventDefault(); if (email.trim()) signIn('/auth/dev', { email: email.trim() }); }} data-testid="dev-login">
                 {cfg.googleClientId && <div className="row" style={{ gap: 10 }}><hr className="hr grow" /><span className="tiny dim">or dev login</span><hr className="hr grow" /></div>}
-                <span className="label" style={{ margin: 0 }}>Developer sign-in (local only)</span>
+                <span className="label" style={{ margin: 0 }}>{cfg.localMode ? 'Offerglide on this computer' : 'Developer sign-in (local only)'}</span>
                 <div className="search-wrap"><Mail size={16} /><input className="input" type="email" inputMode="email" autoComplete="email" placeholder="you@example.com" value={email} onChange={(e) => setEmail(e.target.value)} aria-label="Email" /></div>
                 <Button type="submit" variant="primary" size="lg" loading={busy} block>Continue with email</Button>
               </form>
             )}
-            <div className="tiny dim" style={{ textAlign: 'center', lineHeight: 1.6 }}>We only receive your Google name, email and picture. Your profile, resumes and applications are encrypted before they leave your device.</div>
+            <div className="tiny dim" style={{ textAlign: 'center', lineHeight: 1.6 }}>{cfg.localMode
+              ? 'Runs only on this computer: enter your email to name your profile. Your profile, resumes and applications are encrypted and stay on this PC.'
+              : 'We only receive your Google name, email and picture. Your profile, resumes and applications are encrypted before they leave your device.'}</div>
           </div>
         </motion.div>
 
